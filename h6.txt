@@ -1,0 +1,3321 @@
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA
+BOLTZMANN’S KINETIC THEORY
+YU DENG, ZAHER HANI, AND XIAO MA
+Abstract. In this paper, we rigorously derive the fundamental PDEs of fluid mechanics, such as the com-
+pressible Euler and incompressible Navier-Stokes-Fourier equations, starting from the hard sphere particle
+systems undergoing elastic collisions. This resolves Hilbert’s sixth problem, as it pertains to the program of
+deriving the fluid equations from Newton’s laws by way of Boltzmann’s kinetic theory. The proof relies on
+the derivation of Boltzmann’s equation on 2D and 3D tori, which is an extension of our previous work [26].
+Contents
+1.
+Introduction
+1
+1.1.
+Hilbert’s sixth problem
+1
+1.2.
+From Newton to Boltzmann
+4
+1.3.
+From Newton to Euler and Navier-Stokes
+7
+1.4.
+Ideas of the proof
+11
+1.5.
+Plan for the rest of this paper
+14
+Acknowledgements
+15
+2.
+Summary of concepts from [26]
+15
+2.1.
+Molecules and associated notions
+15
+2.2.
+Cutting operations
+17
+3.
+Treating the integral
+18
+3.1.
+Integrals for elementary molecules
+18
+3.2.
+Definition of excess
+28
+3.3.
+The main combinatorial proposition
+30
+4.
+Proof of Proposition 3.8
+30
+4.1.
+The cutting algorithm: general case
+31
+4.2.
+The cutting algorithm: special case
+37
+5.
+Proof of Theorem 1
+43
+References
+46
+1. Introduction
+1.1. Hilbert’s sixth problem. In his address to the International Congress of Mathematics in 1900, David
+Hilbert proposed a list of problems as challenges for the mathematics of the new century. Of those problems,
+the sixth problem asked for an axiomatic derivation of the laws of physics. In his description of the problem,
+Hilbert says:
+"The investigations on the foundations of geometry suggest the problem:
+To treat in the
+same manner, by means of axioms, those physical sciences in which already today
+mathematics plays an important part; in the first rank are the theory of probabilities
+and mechanics."
+Broadly interpreted, this problem can encompass all of modern mathematical physics.
+However, in his
+1
+arXiv:2503.01800v1  [math.AP]  3 Mar 2025
+
+2
+YU DENG, ZAHER HANI, AND XIAO MA
+followup article [35], which describes and elaborates on the list of problems, Hilbert specified two concrete
+questions under this sixth problem. The first concerns the axiomatic foundation of probability, which was
+settled in the first half of the twentieth century. The second question was described as follows:
+"...Boltzmann’s work on the principles of mechanics suggests the problem of developing
+mathematically the limiting processes, there merely indicated, which lead from the
+atomistic view to the laws of motion of continua."
+In this question, Hilbert suggests a program, referred to as Hilbert’s program below, which aims at
+giving a rigorous derivation of the laws of fluid motion, starting from Newton’s laws on the atomistic level,
+using Boltzmann’s kinetic theory as an intermediate step. More precisely, this refers to giving a rigorous
+justification of the following diagram:
+Figure 1. From Newton to Boltzmann to fluid equations
+In this paper we will complete Hilbert’s program and justify the limiting process in Figure 1. We start
+by describing the scope of this program and its two steps, as well as the historical accounts.
+In the first step of this program, one gives a rigorous derivation of Boltzmann’s kinetic theory starting from
+Newton’s laws, taken as axioms, on a microscopic system formed of N particles of diameter ε undergoing
+elastic collisions. This is done by taking the kinetic limit in which N →∞, ε →0, and we aim to show
+that the one-particle density of the particle system is well-approximated by the solution n(t, x, v) to the
+Boltzmann equation:
+(∂t + v · ∇x)n(t, x, v) = αQ(n, n).
+(1.1)
+Here Q(n, n) is the hard-sphere collision kernel defined below in (1.15), and α := Nεd−1 stands for the
+collision rate of the particle system, which is kept constant in this kinetic limit. The necessity of this scaling
+relation between N and ε, which corresponds to the setting of dilute gases, was discovered by Grad [31], and
+is referred to as the Boltzmann-Grad limit. In the second step, called the hydrodynamic limit, one derives
+the equations of fluid mechanics (like compressible Euler, incompressible Euler, incompressible Navier-Stokes
+etc.) as appropriate limits of Boltzmann’s kinetic equation when the collision rate α is taken to infinity (i.e.
+the Knudson number, or the length of mean free path, is taken to zero).
+To complete Hilbert’s original program, one needs to take a proper combination of these two limits, to
+pass from the atomistic view of matter to the laws of motion of continua, as Hilbert put it in his own words.
+Crucially, here we note that establishing the link between these two limits requires deriving the Boltzmann
+equation as stated above on time intervals of length O(1), which corresponds (by rescaling t and x) to
+solutions of the α = 1 Boltzmann equation that exist on time intervals of length ≳α. Since α →∞in the
+hydrodynamic limit, it is thus necessary to obtain long time derivation of the Boltzmann equation.
+In the two limits, the first (kinetic) limit turned out to be more challenging. In fact, it even took some
+time to properly clarify it as a concrete mathematical question. This was eventually done by Grad [31]
+who specified the precise Boltzmann-Grad scaling law Nεd−1 = O(1) mentioned above, which is assumed
+between the number of particles N and their diameter ε, in order for Boltzmann’s kinetic theory to be
+valid in the limit N →∞, ε →0. Following several pioneering works of Grad [31] and Cercignani [18],
+the first major landmark in the derivation of Boltzmann’s equation happened in 1975, when Lanford [42]
+first completed this derivation for sufficiently small times. After Lanford’s work, the problem of deriving
+Boltzmann’s equation has attracted a tremendous amount of research interest from various angles and
+perspectives [41, 40, 45, 46, 47, 38, 49, 54, 56, 52].
+We single out particularly the progress in the past
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+3
+fifteen years which reinvigorated the effort of fully executing Hilbert’s program, thanks to the deep works
+of various subsets of the following authors: Bodineau, Gallagher, Pulvirenti, Saint Raymond, Simonella,
+Texier [28, 50, 51, 5, 6, 7, 8, 9, 10, 11, 13, 12]. We note that all those results are restricted to either short
+times, or small (near-vaccuum) solutions, or various linearized settings. Such restrictions represented, for the
+longest time, the major obstruction to fully executing Hilbert’s program, which requires accessing long-time
+solutions of the Boltzmann equation, as described in the above paragraph.
+This barrier was finally broken in the authors’ recent work [26] which gave the rigorous derivation of
+Boltzmann’s equation on Rd(d ≥2) for arbitrarily long times, namely as long as the strong solution to
+Boltzmann’s equation exists.
+Compared to the first kinetic limit, the second hydrodynamic limit was better understood earlier on. The
+rough idea here, which was explained by Hilbert himself in [36], is that the local Maxwellians
+M = M(t, x, v) =
+ρ(t, x)
+(2πT(t, x))d/2 e−|v−u(t,x)|2
+2T (t,x)
+,
+are approximate solutions to the Boltzmann equation, in the limit α →∞, provided that the macroscopic
+quantities (ρ, u, T) solve a corresponding hydrodynamic equation. The results in this direction can be split
+according to whether they address strong or weak solutions. In the case of strong solutions, we mention the
+works of Nishida [48] and Caflisch [17] for the incompressible and compressible Euler limit and the works of
+DeMasi-Esposito-Liebowitz [20], Bardos-Ukai [4], Guo [32] for the incompressible Euler and Navier-Stokes
+limits. Below we also rely on the more recent works of Gallagher and Tristani [29] for the incompressible
+Navier-Stokes limit, and of Guo-Jang-Jiang [34] and Jiang-Luo-Tang [39] for the compressible Euler limit. In
+the case of weak solutions, we mention the works of Bardos-Golse-Levermore [2, 3], Lions-Masmoudi [43, 44],
+Golse-Saint Raymond [30], and refer the reader to the textbook treatment in [53].
+The purpose of this work is twofold. First we extend the derivation of Boltzmann’s equation in [26] to the
+periodic setting Td (d = 2, 3). Second, we connect this kinetic limit to the hydrodynamic limit in the above-
+cited works, to obtain a full derivation of the fluid equations starting from Newton’s laws on the particle
+system, thereby completing Hilbert’s original program. We summarize the main theorems as follows:
+• Theorem 1:
+Derivation of the Boltzmann equation on Td (d = 2, 3).
+Starting from a
+Newtonian hard-sphere particle system on the torus Td (d = 2, 3) formed of N particles of diameter
+ε undergoing elastic collisions, and in the Boltzmann-Grad limit Nεd−1 = α, we derive the Boltzmann
+equation (1.1) as the effective equation for the one-particle density function of the particle system.
+• Theorem 2: Derivation of the incompressible Navier-Stokes-Fourier system from New-
+ton’s laws. Starting from the same Newtonian hard-sphere particle system on the torus Td (d = 2, 3)
+close to global equilibrium, and in an iterated limit where first N →∞, ε →0 with α = Nεd−1
+fixed and then α →∞separately (there are also other variants, see Theorem 2), we derive the
+incompressible Navier-Stokes-Fourier system as the effective equation for the macroscopic density
+and velocity of the particle system.
+• Theorem 3: Derivation of the compressible Euler equation from Newton’s laws. Starting
+from the same Newtonian hard-sphere particle system on the torus Td (d = 2, 3), and in an iterated
+limit where first N →∞, ε →0 with α = Nεd−1 fixed and then α →∞separately (there are also
+other variants, see Theorem 3), we derive the compressible Euler equation as the effective equation
+for the macroscopic density, velocity, and temperature of the particle system.
+A fundamental intriguing question is the justification of the passage from the time-reversible microscopic
+Newton’s theory to the time-irreversible mesoscopic Boltzmann theory. It is well-known (see [55] for smooth
+data and [33] for L∞data, also [27] for large-amplitude renormalized solutions) that solutions to Boltzmann’s
+equation are global-in-time near any Maxwellian, and the celebrated Boltzmann H-theorem indicates the
+increase of physical entropy and time irreversibility in the Boltzmann theory. Since Theorem 1 covers the
+full lifespan of the Boltzmann solution, it could be viewed as a justification of the emergence of the time
+irrevsesible Boltzmann theory from the time reversible Newton’s theory near Maxwellian.
+
+4
+YU DENG, ZAHER HANI, AND XIAO MA
+We shall give the precise statement of Theorems 1–3 in the next sections, together with the proofs of
+Theorems 2 and 3 which will follow directly by combining Theorem 1 with the existing results on the
+hydrodynamic limit. The proof of Theorem 1 follows the same lines as the Euclidean setting in [26], except
+for one particular part of the proof which requires substantial modifications. For this, a different algorithm
+is introduced to deal with a particular set of collision histories that can arise in the periodic setting. The
+key difference, which necessitates both new algorithms and new integral estimates in the latter setting, is
+the absence of upper bound on the number of collisions that can happen among a fixed number of particles
+(in contrast with the Euclidean case where the particles eventually move away from each other).
+1.2. From Newton to Boltzmann. We start by describing the microscopic hard-sphere particle dynamics,
+and the Boltzmann equation which describes the limits of the s-particle density functions determined by such
+dynamics.
+1.2.1. The hard sphere dynamics. Throughout this paper, we fix the periodic torus Td = Rd/Zd in dimen-
+sion d ∈{2, 3}. For x ∈Td, define |x|T to be the distance between x and the origin 0; if we view x as a
+vector in Rd (understood modulo Zd), then
+|x|T = min
+
+|x −y| : y ∈Zd	
+.
+(1.2)
+If x ∈Td satisfies |x|T < 1/2, then x is represented by a unique vector ex ∈Rd satisfying |ex| = |x|T < 1/2 in
+the Euclidean norm of Rd. Below we will always identify this ex with x (and do not distinguish it with x in
+writing) without further explanations.
+Definition 1.1 (The hard-sphere dynamics [1]). We define the hard sphere system of N particles with
+diameter ε < 1/2, in dimension d ∈{2, 3}.
+(1) State vectors zj and zN. We define zj = (xj, vj) ∈Td × Rd and zN = (zj)1≤j≤N, where xj and vj
+are the center of mass and velocity of particle j; this zj and zN are called the state vector of the
+j-th particle and the collection of all N particles, respectively.
+(2) The domain DN. We define the non-overlapping domain DN as
+DN :=
+
+zN = (z1, · · · , zN) ∈TdN × RdN : |xi −xj|T ≥ε (∀i ̸= j)
+	
+.
+(1.3)
+(3) The hard-sphere dynamics zN(t). Given initial configuration z0
+N = (z0
+1, · · · , z0
+N) ∈DN, we define
+the hard sphere dynamics zN(t) = (zj(t))1≤j≤N as the time evolution of the following dynamical
+system:
+(a) We have zN(0) = z0
+N.
+(b) Suppose zN(t′) is known for t′ ∈[0, t]. If |xi(t) −xj(t)|T = ε for some (i, j), then we have
+
+
+
+
+
+
+
+xi(t+) = xi(t),
+xj(t+) = xj(t),
+vi(t+) = vi(t) −
+ (vi(t) −vj(t)) · ω
+
+ω,
+ω := (xi(t) −xj(t))/ε ∈Sd−1;
+vj(t+) = vj(t) +
+ (vi(t) −vj(t)) · ω
+
+ω.
+(1.4)
+Here t+ indicates right limit at time t, see Figure 2. Note that xj(t) are always continuous in
+t; in this definition we also always require vj(t) to be left continuous in t, so vj(t) = vj(t−).
+(c) If for certain i there is no j such that the scenario in (3b) happens, then we have
+d
+dt(xi, vi) = (vi, 0).
+(1.5)
+Here (and same below) the dxi/dt in (1.5) is understood as the time evolution of a suitable Rd
+representative of xi ∈Td.
+(4) The flow map HN(t) and flow operator SN(t). We define the flow map HN(t) by
+HN(t) : DN →DN,
+HN(t)(z0
+N) = zN(t)
+(1.6)
+where zN(t) is defined by (3). Define also the flow operator SN(t), for functions f = f(zN), by
+(SN(t)f)(zN) = f
+ (HN(t))−1zN
+
+.
+(1.7)
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+5
+Figure 2. An illustration of the hard sphere dynamics (Definition 1.1 (3b)): (vi(t), vj(t)) =
+(vi(t−), vj(t−)) and (vi(t+), vj(t+)) are incoming and outgoing velocities, and εω is the
+vector connecting the centers of the two colliding particles, which has length ε.
+(5) Collision. We define a collision to be an instance that (1.4) in (3b) occurs. Note that these collisions
+exactly correspond to the discontinuities of vj(t).
+Proposition 1.2. Up to some closed Lebesgue zero subset of DN, the time evolution defined by the hard
+sphere system (Definition 1.1 (3)) exists and is unique, and satisfies that
+(1) No two collisions happen at the same time t;
+(2) The flow maps HN(t) defined in Definition 1.1 (4) are measure preserving diffeomorphisms from DN
+to itself, and satisfy the flow or semi-group property HN(t + s) = HN(t)HN(s) for t, s ≥0.
+Proof. This is the same as Proposition 1.2 in [26]. Note that unlike the Euclidean case [26], there is
+no upper bound on the number of collisions.
+□
+1.2.2. The grand canonical ensemble. Define the grand canonical domain D := S
+N DN, so z ∈D always
+represents z = zN ∈DN for some N. We can define the hard sphere dynamics z(t) and the flow map
+H(t) on D, by specifying them to be the zN(t) and HN(t) in Definition 1.1 (3)–(4), for initial configuration
+z0 = z0
+N ∈DN.
+The grand canonical ensemble is defined by a density function W0 : D →R≥0 (or equivalently a sequence
+of density functions W0,N : DN →R≥0), which determines the law of the random initial configuration for
+the hard-sphere system, as follows.
+Definition 1.3 (The grand canonical ensemble). Fix 0 < ε ≪1 and α > 0, and a nonnegative function
+n0 = n0(z) with
+´
+n0(z) dz = 1. We define the grand canonical ensemble as follows.
+(1) Random configuration and initial density. Assume z0 ∈D is a random variable, whose law is given
+by the initial density function (W0,N), in the sense that
+P
+ z0 = z0
+N ∈A ⊆DN
+
+= 1
+N!
+ˆ
+A
+W0,N(zN) dzN
+(1.8)
+for any N and any A ⊆DN, where (W0,N) is given by
+1
+N!W0,N(zN) := 1
+Z
+(α · ε−(d−1))N
+N!
+N
+Y
+j=1
+n0(zj) · 1DN (zN).
+(1.9)
+Here, 1DN is the indicator function of the set DN, and the partition function Z is defined to be
+Z := 1 +
+∞
+X
+N=1
+(α · ε−(d−1))N
+N!
+ˆ
+TdN×RdN
+N
+Y
+j=1
+n0(zj) · 1DN (zN) dzN.
+(1.10)
+(2) Evolution of random configuration. Let z0 ∈D be the random variable defined in (1) above, and
+let z(t) = H(t)z0 be the evolution of initial configuration z0 by hard sphere dynamics, defined
+
+6
+YU DENG, ZAHER HANI, AND XIAO MA
+in Definition 1.1 (3)–(4), then z(t) is also a D-valued random variable.
+We define the density
+functions WN(t, zN) for the law of the random variable z(t) by the relation
+P
+ z(t) = zN(t) ∈A ⊆DN
+
+= 1
+N!
+ˆ
+A
+WN(t, zN) dzN.
+(1.11)
+Then it is easy to see (using the volume preserving property in Proposition 1.2) that
+WN(t, zN) := (SN(t)W0,N)(zN).
+(1.12)
+(3) The correlation function fs(t). Given s ∈N, we define the s-particle (rescaled) correlation function
+fs(t, zs) by the following formula
+fs(t, zs) := (α−1εd−1)s
+∞
+X
+n=0
+1
+n!
+ˆ
+Tdn×Rdn Ws+n(t, zs+n) dzs+1 · · · dzs+n,
+(1.13)
+where we abbreviate zs = (z1, · · · , zs) and zs+n = (z1, · · · , zs+n) similar to zN.
+(4) The Boltzmann-Grad scaling law.
+The definition (1.9), and particularly the choice of the factor
+(α · ε−(d−1))N, implies that
+E(N) · εd−1 ≈α
+(1.14)
+up to error O(ε), where z0 ∈D is the random initial data defined in (1) and N is the random
+variable (i.e. number of particles) determined by z0 = z0
+N ∈DN. If α is a constant, then we are
+considering the hard sphere dynamics with ≈α · ε−(d−1) particles (on average). This is referred to
+as the Boltzmann-Grad scaling law.
+1.2.3. The Boltzmann equation. The kinetic theory predicts that the one-particle correlation function f1(t, z) =
+f1(t, x, v) should solve the Boltzmann equation in the kinetic limit ε →0, which is defined as follows.
+Definition 1.4 (The hard-sphere Boltzmann equation). We define the Cauchy problem for the Boltzmann
+equation for hard sphere collisions, with initial data n(0, z) = n0(z) where z = (x, v) ∈Td × Rd, as follows:
+
+
+
+(∂t + v · ∇x)n = α ·
+ˆ
+Rd
+ˆ
+Sd−1
+ (v −v1) · ω
+
++ · (n′n′
+1 −nn1) dωdv1;
+n(0, x, v) = n0(x, v).
+(1.15)
+The right hand side of (1.15) is referred to as the collision operator, where
+ (v −v1) · ω
+
++ is the positive
+part of (v −v1) · ω, and we denote
+n = n(x, v),
+n1 = n(x, v1),
+n′ = n(x, v′),
+n′
+1 = n(x, v′
+1),
+v′ = v −
+ (v −v1) · ω
+
+ω,
+v′
+1 = v1 +
+ (v −v1) · ω
+
+ω.
+1.2.4. Main result 1. We now state the first main result of this paper.
+Theorem 1. Fix d ∈{2, 3} and β > 0. Let (α, A, tfin) be three parameters that satisfy
+max(1, α) · max(1, A) · max(1, tfin) ≪(log | log ε|)1/2,
+(1.16)
+where the implicit constant in (1.16) depends only on (β, d). Let n0 = n0(z) be a nonnegative function with
+´
+n0(z) dz = 1, and suppose the solution n(t, z) to the Boltzmann equation (1.15) exists on the time interval
+[0, tfin], such that
+e2β|v|2n(t)
+
+L∞
+x,v ≤A, ∀t ∈[0, tfin];
+e2β|v|2∇xn0
+
+L∞
+x,v ≤A.
+(1.17)
+Consider the d dimensional hard sphere system of diameter ε particles (Definition 1.1), with random initial
+configuration z0 given by the grand canonical ensemble (Definition 1.3), under the Boltzmann-Grad scaling
+law (1.14). Let ε be small enough depending on (β, d) and the implicit constant in (1.16). Then, uniformly
+in t ∈[0, tfin] and in s ≤| log ε|, the s-particle correlation functions fs(t) defined in (1.9)–(1.13), satisfy that
+fs(t, zs) −
+s
+Y
+j=1
+n(t, zj) · 1Ds(zs)
+
+L1(Tds×Rds)
+≤εθ,
+(1.18)
+where θ > 0 is an absolute constant depending only on the dimension d.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+7
+Remark 1.5. We make a few remarks concerning Theorem 1.
+(1) For simplicity of the proof, we have restricted to dimension d ∈{2, 3} in Theorems 1–3. For d ≥4
+we believe the result should still be true, but both the algorithm and the integral parts of the proof will get
+considerably more sophisticated for larger d, see Remark 1.9.
+(2) In (1.16) we have assumed tfin ≪(log | log ε|)1/2. Improving this bound amounts to allowing for a
+wider range of δ in the limit in Theorems 2–3. However, such an improvement seems to be hard with our
+methods, see Part 7 of Section 5.
+(3) Note that (1.17) requires one more derivative on n0 than the L1 bound we can prove in (1.18). This
+loss of derivatives can easily be reduced to |∇|a for any small constant a or log⟨∇⟩, by exactly the same
+proof; it can also be eliminated (i.e. a = 0), but one will need to assume the (α, A, tfin) to be independent
+of ε instead of allowing the growth in (1.16).
+1.3. From Newton to Euler and Navier-Stokes. It is well known [17, 20, 29, 30] that in suitable limits
+where α →∞, solutions to the Boltzmann equation (1.15) that have local Maxwellian form (i.e. being
+Gaussian in v) can be described by solutions to the corresponding fluid equations, which is referred to as
+the hydrodynamic limit in the literature.
+Now, by combining Theorem 1 with such results, we can obtain these fluid limits from the colliding particle
+systems in Definitions 1.1 and 1.3, via the Boltzmann equation (1.15). We consider only two examples in
+this subsection, which correspond to the incompressible Navier-Stokes-Fourier and the compressible Euler
+equations.
+1.3.1. Main result 2: the incompressible Navier-Stokes-Fourier limit. We first recall the following hydrody-
+namic limit result in Gallagher-Tristani [29]; see also Bardos-Ukai [4].
+Proposition 1.6 ([29]). Let d ∈{2, 3}, consider the coupled incompressible Navier-Stokes-Fourier equations
+on Td:
+
+
+
+
+
+∂tu + u · ∇u −µ1∆u = −∇p,
+∂tρ + u · ∇ρ −µ2∆ρ = 0,
+div(u) = 0,
+(1.19)
+where µ1 and µ2 are two positive absolute constants depending on d; for exact expressions see [29]. Here
+the (u, ρ) in (1.19) is valued in Rd × R, and have zero mean in x (which is preserved by (1.19)). We fix a
+smooth solution (u, ρ) to (1.19) on an arbitrary time interval [0, Tfin] with initial data (u0, ρ0), and also fix
+an initial perturbation gR = gR(x, v) such that it has zero mean in x for each v, and
+sup
+|µ|,|ν|≤2d
+⟨v⟩2d∂µ
+x∂ν
+v gR
+
+L∞≤1.
+(1.20)
+Now, for sufficiently small δ > 0, consider the Boltzmann equation (1.15) with α = δ−1, and (well
+prepared) initial data given by
+n0(x, v) =
+1
+(2π)d/2 e−|v|2
+2
+
+1 + δ ·
+2 + d −|v|2
+2
+· ρ0(x) + v · u0(x)
+
++ δ4 · e
+|v|2
+4 gR(x, v)
+
+≥0.
+(1.21)
+Note that we may choose gR to make n0(x, v) nonnegative, and it also satisfies
+´
+n0(z) dz = 1 by (1.21).
+Then, for t ∈[0, δ−1Tfin], we have
+n(t, x, v) =
+1
+(2π)d/2 e−|v|2
+2
+
+1 + δ ·
+2 + d −|v|2
+2
+· ρ(δt, x) + v · u(δt, x)
+
++ h(δt, x, v),
+(1.22)
+where the remainder h = h(τ, x, v) satisfies the following estimate uniformly in τ ∈[0, Tfin]:
+e|v|2/4 · h(τ, x, v)
+
+L∞
+x,v +
+e|v|2/4 · ∇xh(τ, x, v)
+
+L∞
+x,v ≲δ3/2.
+(1.23)
+Proof. This is the same as the proof of Theorem 1.1 in [29]. We only make a few remarks here:
+(1) In [29] the Navier-Stokes-Fourier system (1.19) is stated in terms of three unknown functions (u, ρ, θ),
+but also with the restriction ρ + θ ≡0, which makes it equivalent to the current formulation (1.19).
+
+8
+YU DENG, ZAHER HANI, AND XIAO MA
+(2) The initial data (1.21) corresponds to the well-prepared case in the notion of [29], plus a small remainder
+term δ4e−|v|2/4gR. It is clear, by examining the proof in [29], that this perturbation does not affect any of
+the linear and bilinear estimates there, thus the same proof in [29] carries out and leads to the same result
+(1.22).
+(3) Finally, the explicit convergence rate (1.23) also follows from the same proof in [29] (at least when the
+solution (u, ρ) is smooth), see Remark 1.4 in [29].
+□
+Now we can state our second main result, concerning the passage from colliding particle systems to the
+incompressible Navier-Stokes-Fourier equation:
+Theorem 2. Let d ∈{2, 3}, consider two small parameters ε, δ > 0. Also fix a smooth solution (u, ρ) to
+the Navier-Stokes-Fourier equation (1.19) on an arbitrary time interval [0, Tfin]. Here we understand that,
+if the solution (u, ρ) is global in time, then Tfin is allowed to grow to infinity as ε, δ →0; otherwise it is
+independent of (ε, δ), and in any case we assume the following relation between the parameters
+max(1, δ−1) · max(1, δ−1Tfin) ≪(log | log ε|)1/2
+(1.24)
+with the same implicit constant as in (1.16). We also fix gR as in (1.20).
+Now, consider the hard sphere system of diameter ε particles (Definition 1.1), with random initial config-
+uration z0 given by the grand canonical ensemble (Definition 1.3), where α = δ−1 and n0 = n0(x, v) defined
+as in (1.21). Note that this corresponds to the (expected) number of particles
+E(N) ≈ε−(d−1) · δ−1
+(1.25)
+which is the Boltzmann-Grad scaling (1.14) when δ is constant, or barely more dense than that when δ is a
+negative power of log | log ε| (see (1.24)). Let f1 = f1(t, x, v) be the 1-particle correlation function defined in
+(1.9)–(1.13) with s = 1. Then we have the followings:
+(1) Uniformly in t ∈[0, δ−1Tfin], we have
+f1(t, x, v) −
+1
+(2π)d/2 e−|v|2
+2
+
+1 + δ ·
+2 + d −|v|2
+2
+· ρ(δt, x) + v · u(δt, x)
+
+L1x,v
+≲δ3/2;
+(1.26)
+as a consequence, we also have the following limit results (with κ = θ/4 and θ as in Theorem 1)
+lim
+ε,δ→0
+1
+δ
+ˆ
+|v|≤ε−κ f1(t, s, v) · v dv = u(δt, x),
+lim
+ε,δ→0
+1
+δ
+ ˆ
+|v|≤ε−κ f1(t, s, v) dv −1
+
+= ρ(δt, x).
+(1.27)
+Here in (1.27), the limit ε, δ →0 is taken arbitrarily under the assumption (1.24) (or is taken as the
+iterated limit with ε →0 first followed by the δ →0 limit), and is measured in the L∞
+t L1
+x space.
+(2) Let ψ(x) be any test function in x. For each fixed t ∈[0, δ−1Tfin], consider the random variables
+uem[ψ] := 1
+δ · 1
+N
+N
+X
+j=1
+1|vj(t)|≤ε−κ · ψ(xj(t)) · vj(t),
+ρem[ψ] := 1
+δ ·
+ 1
+N
+N
+X
+j=1
+1|vj(t)|≤ε−κ · ψ(xj(t)) −
+ˆ
+Td ψ(x) dx
+
+,
+(1.28)
+associated with the hard sphere system under the random initial configuration assumption. Then,
+in the limit ε, δ →0 as described in (1) above, we have the convergence
+(uem[ψ], ρem[ψ])
+prob.
+−−−−→
+ε,δ→0
+ˆ
+Td ψ(x) · (u(δt, x), ρ(δt, x)) dx
+(1.29)
+in probability.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+9
+Remark 1.7. The equalities (1.27) and (1.29) show that the fluid parameters u and ρ can be obtained by
+directly taking limits of the associated statistical quantities coming from the hard sphere dynamics. The
+velocity truncation |v| ≤ε−κ in (1.27) (and similarly the |vj(t)| ≤ε−κ in (1.28)) is merely for technical
+reasons, and is also natural from the physical point of view, as the probability of a particle having high
+velocity (> ε−κ) is negligible in the kinetic limit, which easily follows from our proof.
+Proof. (1) First, by Proposition 1.6 we get the estimates (1.22)–(1.23) for the solution n = n(t, x, v) to the
+Boltzmann equation. Using this information and the assumption (1.24), we see that the assumption (1.16)
+in Theorem 1 is satisfied with (say) β = 1/10. Now for fixed t ∈[0, δ−1Tfin], by applying Theorem 1 we get
+∥f1(t, x, v) −n(t, x, v)∥L1x,v ≤εθ,
+(1.30)
+which also implies that
+
+ˆ
+|v|≤ε−κ |f1(t, x, v) · v −n(t, x, v) · v| dv
+
+L1x
+≤εκ,
+(1.31)
+where κ = θ/4. The desired bound (1.26) then follows from (1.30) and (1.22)–(1.23), where we note that
+the L1
+x,v norm is trivially controlled by the norm in (1.23) in which h is bounded. As for (1.27), we just use
+(1.31), the estimate
+
+ˆ
+Rd |h · v| dv
+
+L1x
+≤δ3/2
+(1.32)
+which trivially follows from (1.23), and the fact that
+ˆ
+Rd
+1
+(2π)d/2 e−|v|2
+2
+
+1 + δ ·
+2 + d −|v|2
+2
+· ρ(τ, x) + v · u(τ, x)
+
+· v dv = δ · u(τ, x)
+(1.33)
+(with the corresponding integral in |v| > ε−κ being trivially bounded by ε10 in L1
+x) to get
+
+1
+δ
+ˆ
+|v|≤ε−κ f1(t, s, v) · v dv −u(δt, x)
+ ≲εκδ−1 + δ1/2,
+(1.34)
+which implies the first limit in (1.27). The second limit follows in the same way.
+(2) We only consider uem[ψ], as the proof for ρem[ψ] is the same. Define
+λ :=
+ˆ
+|v|≤ε−κ n(t, x, v) · ψ(x)v dxdv = δ ·
+ˆ
+Td ψ(x)u(δt, x) dx + O(δ3/2),
+(1.35)
+then we calculate
+E
+uem[ψ] −δ−1λ
+2 = δ−2
+
+λ2 −2λ
+ˆ
+|v|≤ε−κ ψ(x)v · f ∗
+1 (t) dxdv + 1
+N
+ˆ
+|v|≤ε−κ ψ(x)2 · f ∗
+1 dxdv
++ N −1
+N
+ˆ
+|v1|,|v2|≤ε−κ ψ(x1)ψ(x2) · f ∗
+2 (t) dx1dv1dx2dv2
+
+,
+(1.36)
+where f ∗
+s (t, zs) is the actual s-particle density function associated with the random hard sphere dynamics,
+defined similar to (1.13) but with different coefficients:
+f ∗
+s (t, zs) = (α−1εd−1)s
+∞
+X
+n=0
+1
+n!
+
+s
+Y
+j=1
+αε−(d−1)
+n + j
+
+·
+ˆ
+Ws+n(t, zs+n) dzs+1 · · · dzs+n.
+(1.37)
+Now s ∈{1, 2}. If we sum over |n −αε−(d−1)| ≥αε−(d−1)+θ in (1.37), then we can simply control the L1
+zs
+norm of the resulting expression, using the L1 conservation property of SN(t) and the initial configuration
+(1.9)–(1.10). On the other hand, if we sum over |n −αε−(d−1)| ≤αε−(d−1)+θ in (1.37), then the difference
+between the coefficients in (1.37) and (1.13) gains an extra power εθ. This then leads to
+∥f ∗
+s (t) −fs(t)∥L1
+x,v ≤εθ;
+(1.38)
+now by combining (1.38) with (1.18) in Theorem 1 and plugging into (1.36), we obtain that
+E
+uem[ψ] −δ−1λ
+2 ≤δ−2εθ →0,
+(1.39)
+
+10
+YU DENG, ZAHER HANI, AND XIAO MA
+which implies the desired convergence of uem[ψ]. The proof for ρem[ψ] is the same.
+□
+1.3.2. Main result 3: the compresible Euler limit. We apply the compressible Euler limit result of Caflisch
+[17], later extended by Guo-Jang-Jiang [34] and Jiang-Luo-Tang [39], stated as follows:
+Proposition 1.8 ([17, 34, 39]). Let d ∈{2, 3}, consider the compressible Euler equations in Td:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+∂tρ + ∇· (ρu) = 0,
+∂t(ρu) + ∇· (ρu ⊗u) + ∇p = 0,
+∂t
+
+ρ
+dT + |u|2
+2
+
++ ∇·
+
+ρu
+dT + |u|2
+2
+
++ ∇· (pu) = 0,
+p = ρ · T.
+(1.40)
+Here the (ρ, u, T) in (1.40) is valued in R+ × Rd × R+. We fix a smooth solution (ρ, u, T) to (1.40) on an
+arbitrary time interval [0, Tfin] with initial data (ρ0, u0, T0), and also fix an initial perturbation FR = FR(x, v).
+Define the Maxwellian
+M = M(t, x, v) =
+ρ(t, x)
+(2πT(t, x))d/2 e−|v−u(t,x)|2
+2T (t,x)
+,
+(1.41)
+and subsequently define the Hilbert expansion terms (F0, · · · , F6) as in [17]:
+F0 = M,
+Fn = L−1
+
+(∂t + v · ∇x)Fn−1 −
+n−1
+X
+i=1
+Q(Fi, Fn−i)
+
++ M ·
+
+ρn · 1
+ρ + un · v −u
+ρT
++ Tn · |v −u|2 −dT
+2dρT 2
+
+.
+(1.42)
+Here (ρ, u, T) etc. are functions of (t, x), and (ρn, un, Tn) are solutions to certain explicit linearized com-
+pressible Euler systems, see [17] for the exact expressions. Moreover Q is the bilinear collision operator
+on the right hand side of (1.15) (without the pre-factor α = δ−1), and the linear operator L is defined by
+LF = Q(M, F) + Q(F, M). Define the initial data F 0
+j (x, v) = Fj(0, x, v).
+Now, for sufficiently small δ > 0, consider the Boltzmann equation (1.15) with α = δ−1, and initial data
+given by
+n0(x, v) =
+6
+X
+j=0
+δj · F 0
+j (x, v) + δ3 · FR(x, v) ≥0,
+(1.43)
+where FR(x, v) satisfies the bound that
+sup
+|µ|,|ν|≤2d
+M−1/2⟨v⟩2d∂µ
+x∂ν
+v FR
+
+L∞≤1.
+(1.44)
+Note that we may choose the initial data of (ρn, un, Tn) and FR suitably, to make n0(x, v) nonnegative and
+satisfy
+´
+n0(z) dz = 1. Then, for t ∈[0, Tfin], we have
+n(t, x, v) =
+6
+X
+j=0
+δj · Fj(t, x, v) + h(t, x, v),
+(1.45)
+where the remainder h = h(t, x, v) satisfies the following estimate uniformly in t ∈[0, Tfin]:
+M−1/2 · h(t, x, v)
+
+L∞
+x,v +
+M−1/2 · ∇xh(t, x, v)
+
+L∞
+x,v ≲δ3/2.
+(1.46)
+Proof. This is contained in [34]. Note that [34] make an extra technical assumption
+sup
+(t,x)
+T(t, x) < 2 · inf
+(t,x) T(t, x),
+but this can be removed by more refined analysis, for example by adapting the methods in [39] in the
+boundary layer case.
+□
+Now we can state our third main result, concerning the passage from colliding particle systems to the
+compressible Euler equation:
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+11
+Theorem 3. Let d ∈{2, 3}, consider two small parameters ε, δ > 0. Also fix a smooth solution (ρ, u, T)
+to the Euler equation (1.19) on an arbitrary time interval [0, Tfin]. Assume Tfin is independent of (ε, δ), and
+otherwise make the same assumptions for these parameters as in Theorem 2, including (1.24). We also fix
+FR as in (1.44).
+Now, consider the hard sphere system of diameter ε particles with random initial configuration, in the
+same way as in Theorem 2 (in particular we also have the scaling law (1.25)), with α = δ−1 and n0(x, v)
+defined as in (1.43) which has integral 1. Let f1 = f1(t, x, v) be the 1-particle correlation function. Then we
+have the followings:
+(1) Uniformly in t ∈[0, Tkin], we have
+f1(t, x, v) −
+ρ(t, x)
+(2πT(t, x))d/2 e−|v−u(t,x)|2
+2T (t,x)
+
+L1x,v
+≲δ;
+(1.47)
+as a consequence, we also have the following limit results (with κ = θ/4 as in Theorem 2):
+lim
+ε,δ→0
+ˆ
+|v|≤ε−κ f1(t, s, v) dv = ρ(t, x),
+lim
+ε,δ→0
+ˆ
+|v|≤ε−κ f1(t, s, v) · v dv = u(t, x),
+lim
+ε,δ→0
+ˆ
+|v|≤ε−κ f1(t, s, v) · |v|2 −d
+d
+dv = T(t, x).
+(1.48)
+Here in (1.48), the limit is taken in the same way as in Theorem 2.
+(2) Let ψ(x) be any test function in x. For each fixed t ∈[0, Tfin], consider the random variables
+ρem[ψ] := 1
+N
+N
+X
+j=1
+1|vj(t)|≤ε−κ · ψ(xj(t)),
+uem[ψ] := 1
+N
+N
+X
+j=1
+1|vj(t)|≤ε−κ · ψ(xj(t)) · vj(t),
+Tem[ψ] := 1
+N
+N
+X
+j=1
+1|vj(t)|≤ε−κ · ψ(xj(t)) · |vj(t)|2 −d
+d
+,
+(1.49)
+associated with the hard sphere system under the random initial configuration assumption. Then,
+in the limit ε, δ →0 as described in (1) above, we have the convergence
+(ρem[ψ], uem[ψ], Tem[ψ])
+prob.
+−−−−→
+ε,δ→0
+ˆ
+Td ψ(x) · (ρ(t, x), u(t, x), T(t, x)) dx
+(1.50)
+in probability.
+Proof. The proof is the same as Theorem 2 so we will not repeat here. The only thing to note is that due
+to the presence of the local Maxwellian M instead of the global Maxwellian e−|v|2/2, in applying Theorem
+1, the value of β > 0 should depend on the value inf(t,x,v) T. However, by our assumption, this value will
+not depend on (ε, δ) in the limit ε, δ →0, so the same proof in Theorem 2 still carries out here without any
+change.
+□
+1.4. Ideas of the proof. Most parts of the proof of Theorem 1 is identical to the proof in [26] for the Rd
+case; in particular, we will rely on the same layered cluster forest and layered interaction diagram expansions
+(Sections 3–6 in [26]) and the same molecule analysis (Section 7–11 in [26]). See Section 5 for a sketch of
+the parts of the proof that are identical to [26]. In this paper we will focus on the new ingredients needed to
+address the torus case. These are due to the new possible sets of collisions that are allowed in the periodic
+setting but not in the Rd setting. More precisely, we have that:
+
+12
+YU DENG, ZAHER HANI, AND XIAO MA
+(1) It is possible for two particles to collide twice (or more times) in a row, which is impossible in Rd.
+This corresponds to the case of double bonds (or more genrally, two ov-segments intersecting at two
+atoms) in terms of molecules, and this absence of double bonds in Rd is needed a few times in the
+proof in [26]. These parts (and only these parts) need to be modified in the torus case, but the
+modification is simple, by noticing that
+• If the two particles with state vectors (x, v) and (x′, v′) ovelap/collide twice on their trajectories,
+then v −v′ must be almost parallel to some nonzero integer vector of length essentially O(1).
+This is because the two overlaps must happen in two different fundamental domains of Td = Rd/Zd
+which are translations of each other by an integer vector m ̸= 0, so the relative velocity must be
+almost parallel to m, and also |m| is essentially O(1) as it can be controlled by the sizes of (v, v′)
+and time length tfin.
+It is then clear, see Proposition 3.2 (4), that the above condition restricts v−v′ to a set of measure
+O(εd−1) which leads to the gain in volume calculations that is enough to close the estimates. For
+more details, see Section 5, Part 4.
+(2) It is possible for a fixed number of partiles to collide arbitrarily many times, compared to the Rd case
+where the number of collisions is bounded by an absolute constant depending only on the number of
+particles (see Burago-Ferleger-Kononenko [16]). This is a more substantial difficulty, but fortunately
+it only affects Section 13 (i.e. the estimate for f err
+s ) in [26]. In fact, the only place where the result of
+[16] is used in [26], is in Proposition 13.2 in Section 13.3 in [26], which is used to control the number
+of collisions in some set that involves a bounded number of particles.
+In order to compensate for the absence of the Burago-Ferleger-Kononenko (BFK) upper bound,
+we will need a new method to control the probability of these pathological collision sets. This include
+new sets of elementary molecules and new integral and volume estimates, as well as new components
+of the algorithm. We will focus on these modifications in the rest of this subsection.
+1.4.1. Long bonds and new elementary molecules. For the rest of this subsection, we will assume that the
+upper bound in [16] is violated, i.e. there exist q particles that produce at least G(q) collisions, where G(q) is
+sufficiently large depending on q (see (4.1)). These collisions form a molecule M; in the same way as Sections
+13.1–13.2 in [26], we only need to prove that the integral J (M) associate with M (see (2.3)), which essentially
+represents the normalized probability that all the collisions in M occur for some random configuration, is
+bounded by |J (M)| ≲εθ for some θ > 0.
+We shall prove the desired estimate of J (M) by performing the cutting operations (Definition 2.4) to
+cut M into elementary molecules Mj (Definition 2.6), such that J (M) ≲Q
+j J (Mj).
+It is easy to see
+that J (Mj) ≲1 for all but one Mj, while for the exceptional molecule (i.e. the {4}-molecule) we have
+J (Mj) ≲ε−(d−1). Moreover, some of these estimates can be improved, which is the key to bounding J (M).
+It is convenient to define the notion of excess for each Mj, which is essentially the best power of ε by which
+the above trivial estimate can be improved, see Definition 3.6.
+As such, the goal becomes to find a suitable cutting sequence that cuts M into elementary molecules Mj,
+such that the total excess of these molecules is bounded by εd−1+θ for some θ > 0. See Proposition 4.4 for
+the precise statement. Note that the actual proposition used in the proof of Theorem 1 is Proposition 3.8,
+but this prpoosition follows from Proposition 4.4 and the same proof as in Section 13.3 in [26], which we
+recall in Section 4.1 for the reader’s convenience.
+The key to the proof of Proposition 4.4 is the following: it is pointed out in [28] and [26] that the worst
+case scenario is the short-time collisions, when a number of particles stay close to each other at distance
+O(ε), and thus collides many times within a time period O(ε). However, even though the total number
+of collisions can be unbounded on torus, the number of collisions happening in any short time period (and
+thus in the short-time collision scenario) does have an absolute upper bound. This is because within a short
+time period, the particles will stay in some fundamental domain of Td, thus making the short-time dynamics
+identical with the dynamics on Rd, for which the BFK theorem is applicable. In other words, if the number
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+13
+of collisions is too large compared to the number q of particles, then there must exist some adjacent collisions
+which are O(1)-separated in time. This O(1) separation is the basic property that substitutes the BFK upper
+bound, and allows one to avoid the short-time collisions scenario.
+Motivated by the above, we define a long bond in a molecule M to be a bond e between two atoms n1 and
+n2, such that we make the restriction |tn1 −tn2| ≥O(1) for the times tnj of the collision nj (for the precise
+definition see Section 4.2). We then have the following result, which plays a fundamental role in our proof:
+(♣) Assume d ∈{2, 3}. Consider any {33A}-molecule M that contains a long bond. Then this molecule
+has excess ≤εd−1−θ for any θ > 0.
+For the proof of (♣), see Proposition 3.3 (3).
+It is known that in the worst case scenario, i.e. short-time collisions, a {33A}-molecule generally have
+excess ε1−, see for example Proposition 3.3 (2) with λ ∼1. Now in the (harder) case of dimension d = 3,
+the long-bond condition allows us to improve this ε1−to ε2−, which is almost enough for our goal.
+Remark 1.9. There are basically two reasons why the proof of Theorem 1 in dimensions 4 and higher would
+require more effort. The first reason is because (♣) is no longer true in higher dimensions, and one would
+need more non-degeneracy conditions to guarantee the (optimal) εd−1−excess; see the proof of Proposition
+3.3 (3) below. The second reason is due to our choice of the new algorithm, which is explained in Section
+1.4.2 below.
+Now, suppose we can find one {33A}-molecule with a long bond (this requires the new algorithm, see
+Section 1.4.2). Then (♣) ensures that we are already arbitrarily close to the goal of total excess εd−1+,
+and only need to fill a sub-polynomial gap. As such, we only need to find one more good component (i.e.
+component with nontrivial excess) among Mj, in order to finish the proof of Theorem 1.
+In fact, the algorithm tells us that, either we obtain one more {33A}-component other than the one
+with long bond (which is obviously sufficient), or we get a three-atom molecule that extends our long-bond
+{33A}-molecule, which has the form of either a {333A}-molecule or a {334T}-molecule, see Definition 2.6
+and Figure 5.
+These molecules are extensions of the long-bond {33A}-molecule, in the sense that they
+contain one more collision which makes them more restrictive than the {33A}-molecule alone, leading to a
+better excess of (say) εd−1+(1/4), which is sufficient for Theorem 1.
+The proof for the {333A}- and {334T}-molecules are contained in Proposition 3.4. They are a bit involved
+but are still maganeable without computer assisted calculations.
+1.4.2. The new algorithm. With the discussions in Section 1.4.1, we now describe our new algorithm that
+leads to the desired structure of elementary molecules. As discussed above, we would like to find a {33A}-
+molecule with a long bond; however this is not always possible, and there are cases where we need to find
+two separated {33A}-molecules (each with excess ε1−) which also provides the same (or better) excess in
+dimensions d ∈{2, 3}. Note that this again does not match the goal in dimensions d ≥4, suggesting that a
+refinement of the algorithm is needed in these cases.
+First, we shall assume our molecule M has a two-layer structure M = MU ∪MD, see Proposition 4.14
+for the precise description. This two-layer structure has significant similarity and difference with the UD-
+molecules which is fundamental in the molecular analysis in [26] (for example the MU and MD are not
+required to be forests here), but the key feature here is that any bond connecting an atom in MU and an
+atom in MD is a long bond. The reduction of Proposition 4.4 to Proposition 4.14 is an easy process, which
+involves the BFK theorem for short time (in order to obtain the long bonds), an induction argument on
+the number of particles q to guarantee the connectedness of MU and MD, and a special argument involving
+{334T}-molecules (Lemma 4.13) that treats the case of a triangle with long bond. This proof is presented
+in Section 4.2.
+Now, suppose M = MU ∪MD as above. We start by choosing a highest atom m0 in MD. Note that
+m0 has two parent nodes m+
+j (j = 1, 2) in MU, and m0 becomes deg 2 if both of them are cut; this can
+be guaranteed by the assumption that each particle line intersects both MU and MD, see Proposition 4.14.
+
+14
+YU DENG, ZAHER HANI, AND XIAO MA
+Suppose we choose the cutting sequence such that both m+
+j are cut before m0, then we would get a long
+bond {33A}-molecule if the m+
+j that is cut after the other has deg 3 when it is cut. To achieve this, a natural
+idea is to cut m+
+1 (or m+
+2 ) first, and proceed along a path connecting m+
+1 and m+
+2 in MU until reaching m+
+2 .
+A natural candicate of this path is the following: note that m0 belongs to two particle lines, say p1 and p2,
+where pj contains m+
+j . Then we consider the first collision (which we call n0) in MU that connects the two
+particles p1 and p2 (i.e. bring them to the same cluster). In this case, let Pj be the particles (equivalently
+particle lines) that are connected to pj before n0, and let Aj be the set of collisions among particles in Pj
+before n0, see Proposition 4.15 for details. The natural path going from m+
+2 to m+
+1 is given by concatenating
+the paths from m+
+2 to n0 in A2, and the path from n0 to m+
+1 in A1.
+We then have the following dichotomy, as shown in Proposition 4.15: either
+(i) one of the sets Aj (say j = 1) does not contain a recollision within it, or
+(ii) each set Aj contains a recollision within it.
+In fact, we will specify this recollision (i.e.
+cycle) to have a specific form called a canonical cycle, see
+Proposition 4.16.
+In case (i), we can apply the plan stated above, where we start by cutting m+
+2 and follow the path from
+m+
+2 to n0 in A2 (cutting all atoms in A2 in this process), and then follow the path from n0 to m+
+1 in A1. The
+fact that A1 does not contain a canonical cycle then implies that m+
+1 has deg 3 when it is cut, which leads
+to a {33A}-component with a long bond. This already guarentees εd−1−θ excess by (♣); in order to improve
+this, we notice that M contains many more recollisions other than the one provided by the {33A}-component
+(say X), and a simple argument suffices to show that either there exists another {33A}-component other
+than X, or X is contained in some {333A}- or {334T}-component. In each case the desired excess estimate
+follows from Propositions 3.3 and 3.4. For the detailed proof, see Proposition 4.16.
+In case (ii), if we apply the same argument in case (i), then the atom m+
+1 would also have deg 2 when it
+is cut; this means that a {33A}-component occurs earlier in the cutting process, which may not contain a
+long bond. However, note that each Aj contains a canonical cycle, which in particular implies that each Aj
+contains a {33A}-component in a suitable cutting sequence. Since it is known that each {33A}-component
+(without long bond) provides excess ε1−, and that we only need to obtain excess ε2+ in dimension d = 3
+(the d = 2 case is much easier), we see that these two {33A}-components are already almost sufficient.
+It remains to improve the excess a little bit upon ε2−.
+This is similar to case (i) but slightly more
+complicated; the idea is to locate a remaining atom that belongs to a particle line other than the ones in
+P1 and P2. This atom is then cut as deg 3, and some subsequent atom will be cut as deg 2 (due to the
+many recollisions), leading to a third {33A}-component which provides the needed gain. This is contained
+in Proposition 4.17. Finally, if there is no such atom belonging to any “new” particle line, then either the
+canonical cycle is not a triangle (in which case an extra gain is possible, see the proof of Proposition 4.17),
+or the molecule has an essentially explicit form which contains exactly 3 + 3 = 6 particle lines. In this last
+scenario, it is not hard to develop a specific cutting sequence (using the fact that we have exactly 6 particle
+lines) that guarantees at least three {33A}-molecules, which is again sufficient. This then finishes the proof
+of the excess estimate, which completes Theorem 1.
+1.5. Plan for the rest of this paper. In Section 2 we summarize the relevant concepts and notations
+from [26], especially those related to molecules and cuttings, that are needed in this paper. In Section 3 we
+state and prove the integral and volume estimates needed in the torus case. These are similar to those in
+Section 9.1 in [26] but involve more complicated calculations. We also state Proposition 3.8, which is the
+main estimate proved in this paper, and the new ingredient that will come into the proof of Theorem 1. In
+Section 4 we prove Proposition 3.8 using the integral estimates in Section 3 and the full algorithm, which
+consists of the same arguments in Section 13.3 in [26] (see Section 4.1) and a new algorithm for the torus
+case (see Section 4.2). Finally, in Section 5 we prove Theorem 1. The proof mostly follows the same lines
+in [26] which is also sketched here; the new ingredients are the modifications in the algorithm due to double
+bonds (see Part 4), and the estimate for the f err
+s
+term in [26] which relies on Proposition 3.8, see Part 6.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+15
+Acknowledgements. The authors are partly supported by a Simons Collaboration Grant on Wave Tur-
+bulence. The first author is supported in part by NSF grant DMS-2246908 and a Sloan Fellowship. The
+second author is supported in part by NSF grants DMS-1936640 and DMS-2350242. The authors would like
+to thank Isabelle Gallagher, Yan Guo, and Lingbing He for their helpful suggestions.
+2. Summary of concepts from [26]
+2.1. Molecules and associated notions. We recall the definition of molecules and some associated notions
+in [26]. Since the main proofs in the current paper (Sections 3–4) only requires molecules formed solely by C-
+atoms, we will only review the relevant definitions involving C-atoms here. For the full definitions involving
+both C- and O-atoms and empty ends etc., see Definitions 7.1–7.3 in [26].
+Definition 2.1 (Molecules). We define a (layered) molecule to be a structure M = (M, E, P), see Figure
+3, which satisfies the following requirements.
+(1) Atoms, edges, bonds and ends. Assume M is a set of nodes referred to as atoms, and E is a set of
+edges consisting of bonds and ends to be specified below.
+(a) Each atom n ∈M is marked as a C-atom, and is assigned with a unique layer ℓ[n] which is a
+positive integer.
+(b) Each edge in E is either a directed bond (n →n′), which connects two distinct atoms n, n′ ∈M,
+or a directed end, which is connected to one atom n ∈M. Each end is either incoming (→n)
+or outgoing (n →), and is also marked as either free or fixed.
+(2) Serial edges. The set P specifies the particle line structure of M (cf. Definition 2.2 (5)). More
+precisely, P is a set of maps such that, for each atom n, P contains a bijective map from the set of
+2 incoming edges at n to the set of 2 outgoing edges at n. Given an incoming edge e+ and its image
+e−under this map, we say e+ and e−are serial or on the same particle line at n.
+(3) (M, E) satisfies the following requirements.
+(a) Each atom has exactly 2 incoming and 2 outgoing edges.
+(b) There does not exist any closed directed path (which starts and ends at the same atom). Note
+that unlike the Euclidean case [26], double bonds are allowed in M.
+(c) For any bond n →n′, we must have ℓ[n] ≥ℓ[n′].
+Figure 3. Illustration of a C-atom in the molecule M in Definition 2.1. Here the C-atom
+is represented by a black diamond shape, the arrow indicates the direction of an edge, and
+we always require that this direction goes from top to bottom (cf. Definition 2.2). Serial
+edges are indicated by the same color, and each edge can be either a free or fixed end, or a
+bond connecting to another C-atom (not drawn in the picture).
+Definition 2.2 (More on molecules). We define some related concepts for molecules.
+(1) Full molecules. If a molecule M has no fixed end, we say M is a full molecule.
+(2) Parents, children and descendants. Let M be a molecule. If two atoms n and n′ are connected by
+a bond n →n′, then we say n is a parent of n′, and n′ is a child of n. If n′ is obtained from n by
+iteratively taking parents, then we say n′ is an ancestor of n, and n is a descendant of n′ (this
+
+16
+YU DENG, ZAHER HANI, AND XIAO MA
+includes when n′ = n).
+(3) The partial ordering of nodes. We also define a partial ordering between all atoms, by defining
+n′ ≺n if and only if n′ ̸= n and is a descendant of n. In particular n′ ≺n if n′ is a child of n. Using
+this partial ordering, we can define the lowest and highest atoms in a set A of atoms, to be the
+minimal and maximal elements of A under the partial ordering (such element need not be unique).
+(4) Top and bottom edges. We also refer to the incoming and outgoing edges as top and bottom edges.
+(5) Particle lines.
+For any M, we define a particle line of M to be a sequence of distinct edges
+(e1, · · · , eq) (together with all atoms that are endpoints of these edges), such that e1 is a top (free
+or fixed) end, eq is a bottom (free or fixed) end, and (ej, ej+1) are serial (Definition 2.1 (2)) at some
+atom for each 1 ≤j < q.
+(6) Sets E∗and E−
+end. Define E∗to be the set of all bonds and free ends. Define also the sets Eend (resp.
+E−
+end) to be the set of all ends (resp. all bottom ends).
+(7) Degree and other notions. Define the degree (abbreviated deg) of an atom n to be the number of
+bonds and free ends at n (i.e. not counting fixed ends). We also define Sn to be the set of descendants
+of n. Finally, for a subset A ⊂M, define ρ(A) := |B(A)| −|A| + |F(A)|, where where B(A) is the
+set of bonds between atoms in A, and F(A) is the set of components of A (where A is viewed as a
+subgraph of M).
+It is clear, with the definition of particle lines in (5), that each edge belongs to a unique particle line,
+and each particle line contains a unique bottom end and a unique top end, so the set of particle lines is in
+one-to-one correspondence with the set E−
+end of bottom ends and also with the set of top ends.
+In the next definition, we define the integral J (M) associated with a molecule M. Note that for the
+purpose of this paper, the more relevant notion here is the J (M) in Definition 2.3 (4), which is the same
+as the one occurring in Section 9.1 in [26] (see also the eI(M′) in Proposition 8.10 in [26]), instead of the
+IN(M, H, H′) in Definition 7.3 in [26].
+Definition 2.3 (The integral J (M) for molecules M). Consider the molecule M = (M, E, P), we introduce
+the following definitions.
+(1) Associated variables zE and tM. We associate each node n ∈M with a time variable tn and each
+edge e ∈E with a position-velocity vector ze = (xe, ve). We refer to them as associated variables
+and denote the collections of these variables by zE = (ze : e ∈E) and tM = (tn : n ∈M).
+(2) Associated distributions ∆n. Given a C-atom n ∈M, let (e1, e2) and (e′
+1, e′
+2) be are two bottom
+edges and top edges at n respectively, such that e1 and e′
+1 (resp. e2 and e′
+2) are serial. We define the
+associated distribution ∆n = ∆= ∆(ze1, ze2, ze′
+1, ze′
+2, tn) by
+∆(ze1, ze2, ze′
+1, ze′
+2, tn) := δ
+ xe′
+1 −xe1 + tn(ve′
+1 −ve1)
+
+· δ
+ xe′
+2 −xe2 + tn(ve′
+2 −ve2)
+
+× δ
+ |xe1 −xe2 + tn(ve1 −ve2)|T −ε
+
+·
+
+(ve1 −ve2) · ω
+
+−
+× δ
+ ve′
+1 −ve1 + [(ve1 −ve2) · ω]ω
+
+· δ
+ ve′
+2 −ve2 −[(ve1 −ve2) · ω]ω
+
+,
+(2.1)
+where ω := ε−1(xe1 −xe2 + tn(ve1 −ve2)) is a unit vector, and z−= −min(z, 0).
+(3) The associated domain D. The associated domain D is defined by
+D :=
+
+tM = (tn) ∈(R+)|M| : (ℓ′ −1)τ < tn < ℓ′τ if ℓ[n] = ℓ′; tn < tn+ if n+ is parent of n
+	
+.
+(2.2)
+Here 1 ≫τ > (log | log ε|)−1/2 is a small parameter (for the exact choice see Section 5, Part 7).
+(4) The integral J (M). Let M = (M, E, P) be a molecule (which may or may not be full), with relevant
+notions as in Definitions 2.1–2.2, and Q be a given nonnegative function. We define the integral
+J (M) by
+J (M) := ε−(d−1)(|E∗|−2|M|)
+ˆ
+Td|E∗|×Rd|E∗|×R|M|
+Y
+n∈M
+∆(ze1, ze2, ze′
+1, ze′
+2, tn) · Q(zE, tM)dzE∗dtM.
+(2.3)
+Here in (2.3), |E∗| and |M| are the cardinalities of E∗and M with E∗as in Definition 2.1 (note
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+17
+E∗= E if M is a full molecule), and zE∗is defined similar to zE in (1). We will assume that Q is
+supported in the set tM ∈D, with possibly other restrictions on its support to be specified below.
+2.2. Cutting operations. We next recall the notion of cutting in [26]. Like in Section 2.1, we will only
+consider the case of cuttings involving C-atoms. For the full definition involving cutting both C- and O-atoms,
+see Definition 8.6 (and related properties in Section 8.2) in [26].
+Definition 2.4. Let M be a molecule formed solely by C-atoms and A ⊆M be a set of atoms. Define the
+operation of cutting A as free, where for each bond between n ∈A and n′ ∈M\A is turned into a free end
+at n and a fixed end at n′. Note that each free end efree formed after this cutting (at atoms in A) is uniquely
+paired with a fixed end efix formed after this cutting (an atoms in M\A), and this pair is associated with a
+unique bond e before the cutting, see Figure 4 for an illustration. We also define cutting A as fixed to be
+the same as cutting M\A as free.
+Given a molecule M, we define a cutting sequence to be a sequence of cutting operations, each applied
+to the result of the previous cutting in the sequence, starting with M. In considering cutting sequences
+below, we will adopt the following convention. Note that after cutting any A as free or fixed from M, the
+atom set of M remains unchanged, but M is divided into two disjoint molecules, M1 with atom set A and
+M2 with atom set M\A. Now depending on the context, we may tag M1 as protected, in which case we
+will not touch anything in M1 and will only work in M2 in subsequent cuttings. Throughout this process we
+will abuse notations and replace M by M2.
+Figure 4. An illustration of cutting operation in Definition 2.4, when n ∈A and n′ ∈Ac
+are C-atoms. The relevant notations also correspond to those in Definition 2.4.
+Next we define a natural linear ordering ≺cut among all connected components of the resulting molecule
+after any cutting sequence, see Proposition 8.8 in [26].
+Definition 2.5. Let M be a full molecule, and M′ be the result of M after any cutting sequence. Then,
+with M, M′ and the cutting sequence fixed, we can define an ordering between the components of M′:
+(1) If the first cutting in the sequence cuts M into M1 with atom set A and M2 with atom set M\A,
+where A is cut as free, then each component of M′ with atom set contained in A shall occur in the
+ordering before each component of M′ with atom set contained in M\A.
+(2) The ordering between the components with atom set contained in A, and the ordering between
+the components with atom set contained in M\A, are then determined inductively, by the cutting
+sequence after the first cutting.
+Denote the above ordering by ≺cut, where X ≺cut Y means X occurs before Y in this ordering.
+Finally we introduce the notion of elementary molecules (or components), see Definition 8.9 in [26].
+However, here we only consider those formed solely by C-atoms; moreover, in view of the new estimates
+needed in the current paper, we need to extend the list of elementary molecules in [26] to include two new
+ones, namely the {333A}- and {334T}- molecules, see Definition 2.6 below.
+Definition 2.6. We define a molecule M formed by C-atoms to be elementary, if it satisfies one of the
+followings:
+
+18
+YU DENG, ZAHER HANI, AND XIAO MA
+(1) This M contains only one atom that has deg 2, 3 or 4; we further require that the two fixed ends are
+not serial, and are either both top or both bottom for C-atom.
+(2) This M contains only two atoms connected by a bond, and their degs are either (3, 3) or (4, 4).
+(3) This M contains only three atoms, such that two of them have deg 3 and are connected by one bond,
+and the third atom either has deg 3 and is connected to one of them, or has deg 4 and is connecte
+to both of them.
+For those M in (1) and (2) we shall denote it by {2}-, {3}-, {4}-, {33}- and {44}-molecules in the obvious
+manner; for those M in (3) we shall denote it by {333A}- or {334T}-molecules (where T stands for “triangle”).
+Moreover, for a {33}-molecule M, we denote it by {33A} if we can cut one atom as free, such that the other
+atom has 2 fixed ends that are be both top or both bottom; otherwise denote it by {33B} (note that a {33}
+molecule is {33B} if and only if there is one top fixed end at the higher atom and one bottom fixed end at
+the lower atom). For {333A}- and {334T}-molecules, we also require that the first 2 atoms n1 and n2 form
+a {33A}-molecule with two fixed ends being both bottom or both top, and that the 2 fixed ends at the third
+atom n3, after cutting {n1, n2} as free, must be both top or both bottom. For an illustration see Figure 5.
+Suppose applying a cutting sequence to M generates a number of elementary components, plus the rest
+of the molecule M whose atoms are not cut by this cutting sequence, then we define #{2} and #{33} etc. to
+be the number of {2}- and {33}- etc. components generated in this cutting sequence. We also understand
+that, when any elementary component is generated in any cutting sequence, this component is automatically
+tagged as protected.
+Figure 5. An example of {33A}, {33B}-, {333A}- and {334T}-molecules (Definition 2.6).
+Here the ends marked by e1 and e7, and the one marked by e10 in the {333A} case are fixed,
+and the other ends are free.
+3. Treating the integral
+3.1. Integrals for elementary molecules. In this subsection we recall the estimates in Section 9.1 in [26]
+concerning the integral J (M) (Definition 2.3) for elementary molecules M; in addition, we also prove some
+improvements of these estimates and some new estimates involving the new elementary molecules defined in
+the current paper. Throughout this section we will assume our molecules only consist of C-atoms; the case
+of O-atoms will have similar results with simpler proofs, and we will not elaborate on them.
+Let M be an elementary molecule as in Definition 2.6, and consider the integral
+J (M) := ε−(d−1)(|E∗|−2|M|)
+ˆ
+Td|E∗|×Rd|E∗|×R|M|
+Y
+n∈M
+∆(ze1, ze2, ze′
+1, ze′
+2, tn) · Q(zE, tM) dzE∗dtM
+(3.1)
+as defined in (2.3) in Definition 2.3 (4). Note that for fixed ends e of M, the variable ze is not integrated in
+(3.1) and acts as a parameter in this integral. The time variable at nj (1 ≤j ≤3) in (3.1) will be denoted
+by tj. When M contains only one atom, we will also denote (e′
+1, e′
+2) by (e3, e4); when M contains two (resp.
+three) atoms, we may also denote the edges by ej for 1 ≤j ≤7 (resp. 1 ≤j ≤10) depending on the context.
+The variable zej is then abbreviated as zj = (xj, vj).
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+19
+Remark 3.1. Throughout this paper we will use C to denote a large sonstant depending only on (β, d), and
+C∗be any large quantity such that C ≪C∗≪| log ε|θ, where 0 < θ ≪1 is a small constant depending
+only on d. Below we always assume that the Q in (3.1) is nonnegative and supported in |ve| ≤| log ε|C∗for
+each e ∈E (thanks to the Maxwellian decay of the Boltzmann density (1.17)) and tn ∈[(ℓ[n] −1)τ, ℓ[n]τ]
+for each n ∈M, where ℓ[n] is a fixed integer for each n. We may make other restrictions on the support of
+Q, which will be discussed below depending on different scenarios; such support may also depend on some
+other external parameters such as (x∗, v∗, t∗), which will be clearly indicated when they occur below.
+Proposition 3.2. Let J (M) be defined as in (3.1), where M contains only one atom.
+(1) If M is a {2}-molecule as in Definition 2.6, i.e. the two fixed ends are either both bottom or both
+top, by symmetry we may assume (e1, e2) are fixed and (e3, e4) are free. Then we have
+J (M) =
+X
+t1:|x1−x2+t1(v1−v2)|T=ε
+(v1−v2)·ω≤0
+Q.
+(3.2)
+Here in (3.2), the summation is taken over the (discrete) set of t1 that satisfies the following equation:
+|x1 −x2 + t1(v1 −v2)|T = ε,
+(v1 −v2) · ω ≤0,
+(3.3)
+where ω := ε−1(x1 −x2 +t1(v1 −v2)) is a unit vector. Moreover Q is the same function in (3.1) with
+input variables (z1, z2, z3, z4, t1), where (each choice of) t1 is a function of (z1, z2) defined above, and
+(z3, z4) is also some function of (z1, z2), which is defined via (1.4) conjugated by the free transport
+(x, v) ↔(x −t1v, v).
+Note that all the values of t1 occurring in the summation in (3.2) can be indexed by a variable
+m ∈Zd with |m| ≤| log ε|C∗, which represents different fundamental domains of Td within Rd. The
+number of choices of m is ≤| log ε|C∗, and this allows to decompose
+J (M) =
+X
+|m|≤| log ε|C∗
+Jm(M),
+0 ≤Jm(M) ≤Q,
+(3.4)
+where for each m, the variables in Q in (3.4) is defined as above with t1 being the solution to (3.2)
+indexed by m.
+(2) If M is a {3}-molecule as in Definition 2.6, by symmetry we may assume e1 is fixed and (e2, e3, e4)
+are free. Then
+J (M) =
+ˆ
+R×Sd−1×Rd
+
+(v1 −v2) · ω
+
+−· Q dt1dωdv2.
+(3.5)
+Here in (3.5) the input variables of Q are (z1, z2, z3, z4, t1), where (similar to (1.4))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+x2 = x1 + t1(v1 −v2) −εω,
+x3 = x1 + t1
+
+(v1 −v2) · ω
+
+ω,
+v3 = v1 −
+
+(v1 −v2) · ω
+
+ω,
+x4 = x1 + t1
+
+v1 −v2 −((v1 −v2) · ω)ω
+
+−εω,
+v4 = v2 + [(v1 −v2) · ω
+
+ω.
+(3.6)
+In the integral (3.6) the domain of integration can be restricted to t1 ∈[(ℓ[n] −1)τ, ℓ[n]τ] and
+|v2| ≤| log ε|C∗, which has volume ≤| log ε|C∗. The same logarithmic upper bound also holds for
+the weight
+
+(v1 −v2) · ω
+
+−.
+In addition, assume Q is supported in some set depending on some external parameters (x∗, t∗),
+and the support satisfies
+min(|xi −xj|T, |vi −vj|) ≤λ
+or
+min(|t1 −t∗|, |vj −v∗|, |xj −x∗|T) ≤λ
+(3.7)
+for some ε ≲λ ≲1, where i ̸= j in the first case in (3.7) and j ̸= 1 in the second case. Then in
+each case, the domain of integration in (3.5) can be restricted to a set of (t1, ω, v2) that depends on
+(x1, v1) and the external parameters, which has volume ≤λ · | log ε|C∗.
+
+20
+YU DENG, ZAHER HANI, AND XIAO MA
+(3) If M is a {4}-molecule as in Definition 2.6, and we still consider the same J (M) in (3.1), then
+J (M) = ε−(d−1)
+ˆ
+R×Sd−1×(Rd)3
+
+(v1 −v2) · ω
+
+−· Q dt1dωdx1dv1dv2,
+(3.8)
+where the inputs (z1, z2, z3, z4, t1) of Q are as in (3.6). In the integral (3.8) the domain of integration
+can be restricted to t1 ∈[(ℓ[n] −1)τ, ℓ[n]τ] and |vj| ≤| log ε|C∗(j ∈{1, 2}), which has volume
+≤| log ε|C∗. The same logarithmic upper bound also holds for the weight
+
+(v1 −v2) · ω
+
+−.
+In addition, assume Q is supported in the set (depending on some external parameters x∗)
+min(|xi −xj|T, |vi −vj|) ≤λ
+or
+min(|t1 −t∗|, |vj −v∗|, |xj −x∗|T) ≤λ
+(3.9)
+for some ε ≲λ ≲1 and i ̸= j, then in this case, the domain of integration in (3.8) can be restricted to
+a set of (t1, ω, x1, v1, v2) that depends on the external parameters, which has volume ≤λ · | log ε|C∗.
+(4) In (2) and (3) above, suppose we do not assume (3.7) or (3.9). Instead, we assume that Q is supported
+in the set where, for the vectors (xj, vj) and (xj+1, vj+1) with some j ∈{1, 3}, there exist at least two
+different values t1 such that the equality (3.3) holds. Then, we can restrict the domain of integration
+in (3.5) (and (3.8)) to a set of (t1, ω, v2) that depends on (x1, v1) (or a set of (t1, ω, x1, v1, v2)) which
+has volume ≤εd−1 · | log ε|C∗.
+(5) In (4) above, suppose M is a {4}-molecule of one C-atom, and assume that Q is supported in the set
+where for both vector pairs ((x1, v1), (x2, v2)) and ((x3, v3), (x4, v4)), there exist at least two different
+values t1 such that the equality (3.3) holds. Then we can restrict the domain of integration in (3.8)
+to a set of (t1, ω, x1, v1, v2)) which has volume ≤εd · | log ε|C∗.
+(6) In (2) above, suppose we do not assume (3.7). Instead, we assume that Q is supported in the set
+(depending on some external parameters (x∗, v∗))
+inf
+|t|≤| log ε|C∗|xj −x∗−t(vj −v∗)|T ≤µ
+(3.10)
+for some ε ≲µ ≲1 and j ̸= 1, and max(|x1 −x∗|T, |v1 −v∗|) ≳µ′ for some µ ≲µ′ ≲1. Then the
+domain of integration in (3.5) can be restricted to a set of (t1, ω, v2) that depends on (x1, v1) and
+the external parameters, which has volume ≤µ · (µ′)−1 · | log ε|C∗.
+Proof. (1) By (3.1), we have
+J (M) :=
+ˆ
+T2d×R2d×R
+∆(z1, z2, z3, z4, t1) · Q dz3dz4dt1.
+(3.11)
+By fixing some Rd representative of xj ∈Td (1 ≤j ≤2) we may assume xj ∈Rd, then we have
+δ
+ |x1 −x2 + t1(v1 −v2)|T −ε
+
+=
+X
+m∈Zd
+δ
+ |x1 −x2 + t1(v1 −v2) −m| −ε
+
+,
+(3.12)
+where | · | is the norm in Rd. Inserting into (2.1), we get
+∆(z1, z2, z3, z4, t1) =
+X
+m∈Zd
+∆m(z1, z2, z3, z4, t1),
+(3.13)
+∆m(z1, z2, z3, z4, t1) := δ
+ x3 −x1 + t1(v3 −v1)
+
+· δ
+ x4 −x2 + t1(v4 −v2)
+
+× δ
+ |x1 −x2 + t1(v1 −v2) −m| −ε
+
+·
+
+(v1 −v2) · ω
+
+−
+× δ
+ v3 −v1 + [(v1 −v2) · ω]ω
+
+· δ
+ v4 −v2 −[(v1 −v2) · ω]ω
+
+.
+(3.14)
+Therefore, we have the same decomposition for J (M):
+J (M) =
+X
+|m|≤| log ε|C∗
+Jm(M),
+(3.15)
+where |m| ≤| log ε|C∗follows from the bound of xj and vj in the integral J (M), and Jm(M) is given by
+Jm(M) :=
+ˆ
+T2d×R2d×R
+∆m(z1, z2, z3, z4, t1) · Q dz3dz4dt1.
+(3.16)
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+21
+Now note that Jm(M) is exactly the same as the J (M) in [26], up to translation by m, see equations
+(7.1) and (9.1) in [26]. By Proposition 9.1 (1) in [26], we get
+Jm(M) = 1col (z1, z2) · Q =
+X
+t1m
+1|x1−x2+t1m(v1−v2)−m|=ε ∧(v1−v2)·ω≤0 · Q,
+(3.17)
+which then implies (3.2)–(3.4) as desired. This proves (1).
+(2) Note that z1 = (x1, v1) is fixed, and |x1 −x2 + t1(v1 −v2)|T = ε, so by our convention (see Section
+1.2.1) we can identify the vector x1 −x2 + t1(v1 −v2) with its unique Rd representative that has Euclidean
+length ε. Then we can introduce the variable ω ∈Sd−1 such that x1 −x2 + t1(v1 −v2) = εω, and make the
+change of variable x2 ↔ω, just as in the proof of Proposition 9.1 (2) in [26]. We carefully note that this
+substitution changes the integral in x2 ∈Td to the integral in ω ∈Sd−1, without introducing the fundamental
+domain decomposition (3.4). The rest of the proof then follows the same arguments as in Proposition 9.1
+(2) in [26], which leads to (3.5)–(3.6).
+The proof of the extra volume bound ≤λ · | log ε|C∗under the assumption (3.7) also follows from similar
+arguments as in Proposition 9.1 (2) in [26]; if Q is supported in |t1 −t∗| ≤λ or |vj −v∗| ≤λ or |vi −vj| ≤λ,
+then we already gain this factor λ from the t1 or v2 integral in (3.5); if Q is supported in |xj −x∗|T ≤λ
+(or |xi −xj|T ≤λ which is similar) then we get |(x1 −x∗) + t1(v1 −vj)|T ≲λ. By making the fundamental
+domain decomposition (3.4) and dyadic decompositions for |t1| (or |v1 −vj|), and gaining from both the t1
+and v2 integrals in (3.5), we get the desired volume bound ≤λ · | log ε|C∗.
+(3) This follows from the proof of (2) by adding the extra integrations in x1 and v1.
+(4) The two conclusions here are related to (2) and (3) respectively. We only prove the one related to (2),
+as the other one follows by adding the extra integrations in x1 and v1.
+By (3.5), we get
+J (M) =
+ˆ
+R×Sd−1×Rd
+
+(v1 −v2) · ω
+
+−· Q dt1dωdv2,
+(3.18)
+and we need to show that (t1, ω, v2) belongs to a set of volume ≤εd−1 · | log ε|C∗. The assumption on the
+support of Q implies that in the set of (t1, ω, v2), there must exist t1 ̸= t2 such that for some j ∈{1, 3}, we
+have
+|xj −xj+1 + ti(vj −vj+1) −mi| = ε,
+∀i ∈{1, 2}.
+(3.19)
+Moreover, since t1 ̸= t2 we must also have m1 ̸= m2 in (3.19), as under the assumption (v1 −v2) · ω ≤0 (or
+(v3 −v4) · ω ≥0), there exists at most one solution ti to (3.19) with fixed mi.
+Now, from (3.19) we deduce that
+|(t1 −t2)(vj −vj+1) −(m1 −m2)| ≤2ε ⇒|(vj −vj+1) × (m1 −m2)| ≤ε| log ε|C∗.
+(3.20)
+Note that m1 −m2 is a nonzero integer vector (which we may fix up to a | log ε|C∗loss). If j = 1 then (3.20)
+obviously restricts v1 −v2 (and thus restricts v2 with fixed v1) to a set of volume ≤εd−1 · | log ε|C∗. If j = 3,
+then v3 −v4 is restricted to a set of volume ≤εd−1 · | log ε|C∗, and so is v1 −v2 (with fixed ω) as v3 −v4 is
+the reflection of v1 −v2 with respect to the orthogonal plane of ω, and this reflection preserves volume. This
+allows us to bound the volume of the set of v2 by εd−1 · | log ε|C∗for each fixed (t1, ω), which proves (4).
+(5) By the same arguments as in (4), from the assumptions on the support of Q we obtain that
+|(v1 −v2) × m′| ≤ε| log ε|C∗,
+|(v3 −v4) × m′′| ≤ε| log ε|C∗
+(3.21)
+for some nonzero integer vectors m′ and m′′. From the inequality for v1 −v2, we already know that v1 −v2
+(and hence v2 with fixed v1) belongs to a set of volume ≤εd−1 · | log ε|C∗. Moreover, using the inequality for
+v3 −v4, and the fact that v3 −v4 = Rω(v1 −v2) is the reflection of v1 −v2 with respect to the orthogonal
+plane of ω, we get that
+|Rωm′′ × (v1 −v2)| ≤ε| log ε|C∗.
+(3.22)
+Note also that |v1 −v2| ≥| log ε|−1 by the first inequality in (3.20) (with j = 1), we conclude that for fixed
+values of m′′ and v1 −v2, the condition (3.22) restricts ω to a subset of Sd−1 of volume ≤ε · | log ε|C∗. In
+fact, let u1 and u2 be the unit vector in the directions of m′′ and v1 −v2 respectively, then (3.20) implies
+
+22
+YU DENG, ZAHER HANI, AND XIAO MA
+that |Rωu1 −u2| ≤ε| log ε|C∗, and thus |ω · (u1 + u2)| ≤ε| log ε|C∗and |η · (u1 −u2)| ≤ε| log ε|C∗for any
+vector η ⊥ω. The desired volume bound then follows from the first inequality if |u1 + u2| ≥1 and from the
+second inequality if |u1 −u2| ≥1.
+By putting together the volume bound for v1 −v2 which is independent of ω, and the volume bound for
+ω with fixed v1 −v2, we have proved (5).
+(6) We know j ∈{2, 3, 4} and Q is supported in the set where (3.10) holds. From (3.10), and using also
+that |(xj + t1vj) −(x1 + t1v1)|T = O(ε) due to the collision, it follows that, after shifting the fundamental
+domain by some m ∈Zd which we may fix at a loss of | log ε|C∗, we get (note that ε ≲µ)
+|(xj −x∗)×(vj −v∗)| ≤µ| log ε|C∗|vj −v∗| ⇒|(x1 −x∗+t1(v1 −vj))×(vj −v∗)| ≤µ| log ε|C∗|vj −v∗|. (3.23)
+Let vj −v1 := uj, then (3.23) implies that
+|w × uj −p| ≤µ| log ε|C∗|vj −v∗| ≤µ| log ε|C∗,
+(3.24)
+where w := x1 −x∗+ t1(v1 −v∗) and p is a constant 2-form depending only on (x1, v1, x∗, v∗). By a dyadic
+decomposition we may assume |w| ∼µ′′ for some dyadic µ′′ ∈[µ, µ′] (or |w| ≲µ if µ′′ = µ, or |w| ≳µ′
+if µ′′ = µ′). Note that for fixed w, the inequality (3.24) restricts uj to a tube in Rd with size ≤| log ε|C∗
+in one direction and size µ(µ′′)−1| log ε|C∗in all other (d −1) directions; let this tube by X. Denote also
+v2 −v1 := u, then uj ∈{u, (u · ω)ω, u −(u · ω)ω} (corresponding to j ∈{2, 3, 4} respectively).
+We first claim that: for fixed t1 (hence fixed w), the condition uj ∈X restricts (u, ω) to a subset of
+Rd × Sd−1 with measure ≤µ(µ′′)−1| log ε|C∗(of course, with v1 fixed, (v2, ω) is then restricted to a set of
+the same measure). In fact, if j = 2 this is trivial using the volume of X. If j ∈{3, 4}, for fixed ω we can
+represent u ∈Rd by the new coordinates uω := u · ω ∈R and u⊥:= u −uω · ω ∈Π⊥
+ω (where Π⊥
+ω is the plane
+orthogonal to ω). Denote also u◦:= uω · ω. If j = 3, then by a simple Jacobian calculation, we see that the
+restriction u◦∈X implies that (uω, ω) belongs to a set whose measure is bounded by
+ˆ
+X
+|u◦|−(d−1) du◦≲µ(µ′′)−1| log ε|C∗
+with the verification of the last inequality being straightforward (the choice of u⊥only increases the volume
+by a factor | log ε|C∗).
+Finally, if j = 4 and dimension d = 2, then the same argument applies with ω
+replaced by ω′ which is the π/2 rotation of ω; if j = 4 and dimension d = 3, we may first fix ω and uω, then
+u⊥∈Π⊥
+ω ∩X, and it is easy to see that the measure of the two dimensional set Π⊥
+ω ∩X ⊂Πω is bounded
+by µ(µ′′)−1| log ε|C∗. This proves the first claim in either case.
+We next claim that: for fixed µ′′, the condition |w| ∼µ′′ restricts t1 to a subset of R with measure
+≤µ′′(µ′)−1 log ε|C∗. In fact, recall w = x1 −x∗+ t1(v1 −v∗). if |v1 −v∗| ≥µ′| log ε|−1, then the desired
+bound follows by solving a linear inequality in t1; if |v1 −v∗| ≤µ′| log ε|−1.
+then by the assumption
+max(|x1 −x∗|, |v1 −v∗|) ≳µ′, we know that |x1 −x∗| ≳µ′, and hence µ′′ ∼|w| ≳µ′, in which case the
+desired bound becomes obvious (the set of t1 is trivially bounded by | log ε|C∗). This proves the second claim.
+By putting the above two claims together (and summing over µ′′ which loses at most a logarithm and can
+be absorbed by | log ε|C∗), we then conclude that (t1, ω, v2) belongs to a set of volume
+≤
+X
+µ′≤µ′′≤µ
+µ(µ′′)−1 · | log ε|C∗· µ′′(µ′)−1 · | log ε|C∗= µ(µ′)−1 · | log ε|C∗,
+which proves (6).
+□
+Proposition 3.3. Consider the same setting as in Proposition 3.2, but now M is an elementary molecule
+with two atoms (n1, n2), where n1 is a parent of n2, which satisfies one of the following assumptions:
+(a) Suppose M is a {33A}-molecule with atoms (n1, n2). Let (e1, e7) be the two fixed ends at n1 and n2
+respectively. Assume that either (i) ℓ[n1] ̸= ℓ[n2] for the two atoms n1 and n2, or (ii) Q is supported
+in the set
+max(|x1 −x7|T, |v1 −v7|) ≥λ
+or
+|t1 −t2| ≥µ
+(3.25)
+for some ϵ ≲λ, µ ≲1, where (xj, vj) = zej as above.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+23
+(b) Suppose M is a {33B}-molecule. Assume that Q is supported in the set
+|t1 −t2| ≥λ,
+|vi −vj| ≥λ
+for any edges ei ̸= ej at the same atom,
+(3.26)
+for some ε ≲λ ≲1, where again (xj, vj) = zej.
+(c) Suppose M is a {44}-molecule with atoms (n1, n2) and (e1, e7) being two free ends at n1 and n2
+respectively, such that M becomes a {33A}-molecule after turning these two free ends into fixed
+ends. Moreover assume that Q is supported in the set (where ε ≲λ ≲1)
+max(|x1 −x7|T, |v1 −v7|) ≤λ.
+(3.27)
+Then, in any of the above cases, we can decompose (similar to (3.4)) that J (M) = P
+m Jm(M), such that
+for each m, we have
+0 ≤Jm(M) ≤κ ·
+ˆ
+Ω
+Q dw ≤κ ·
+ˆ
+Ω′ Q dw.
+(3.28)
+Here w ∈Ωand Ω⊆Ω′ (in fact Ω= Ω′ in cases (b) and (c)) are opens set in some Rp, and Ωdepends
+on (xe, ve) for fixed ends e while Ω′ does not, and the input variables of Q are explicit functions of w and
+(xe, ve) for fixed ends e. We also have |Ω′| ≤| log ε|C∗(which is true in case (a) even without assuming (i)
+or (ii)). As for Ω, we have the folowing estimates:
+(1) In case (a) assuming (i), we have |κ| · |Ω| ≤ε1/2 · | log ε|C∗;
+(2) In case (a) assuming max(|x1 −x7|T, |v1 −v7|) ≥λ in (ii), we have |κ| · |Ω| ≤ε · λ−1 · | log ε|C∗;
+(3) In case (a) assuming |t1 −t2| ≥µ in (ii), we have |κ| · |Ω| ≤εd−1 · µ−d · | log ε|C∗;
+(4) In case (b), we have |κ| · |Ω| ≤εd−1 · λ−2d · | log ε|C∗;
+(5) In case (c), we have |κ| · |Ω| ≤ε−2(d−1) · λ2d · | log ε|C∗.
+Proof. First note that the statements other than (1)–(5) are obvious.
+For example, the decomposition
+J (M) = P
+m Jm(M) can be proved by inserting (3.12) into the expression of J (M). The construction of Ω′
+such that |Ω′| ≤| log ε|C∗is the same as the proof of Proposition 9.2 in [26]. Below we focus on the proof
+of (1)–(5). Also we may fix one choice of the fundamental domain m, but by a suitable shift (similar to the
+proof of Proposition 3.2) we can omit this m and work on Rd.
+(1) To calculate J (M), we first fix the values of t1 and all zf for edges f at n1, and integrate in t2 and all
+zf for all the free ends f at n2. By assumption, we know that n2 becomes a deg 2 atom with two top fixed
+ends after cutting n1 as free. Let the inner integral be J ({n2}), then we can apply (3.2) in Proposition 3.2
+to get an explicit expression of J ({n2}).
+Let the bond between n1 and n2 be e, denote the edges at n1 by (e1, · · · , e4) as in Proposition 3.2, then
+e = ej for some j ∈{2, 3, 4}. After plugging in the above formula for the inner integral J ({n2}), we can
+reduce J (M) by an integral of form J ({n1}) as described in (2) of Proposition 3.2, namely
+J (M) =
+ˆ
+R×Sd−1×Rd
+
+(v1 −v2) · ω
+
+−· 1col(zj, z7) · Q dt1dωdv2,
+(3.29)
+where the input variables of Q are explicit functions of (t1, ω, v2) and (z1, z7) using Proposition 3.2 and the
+fact that zj satisfies (3.6).
+Note that the integral (3.29) has the same form as (3.5) in Proposition 3.2 (2) and (6), and the indicator
+function 1col(zj, z7) restricts (t1, ω, v2) to a set which satisfies (3.10) in Proposition 3.2 6). with (x∗, v∗)
+replaced by (x7, v7).
+Then, by the same argument as in the proof of Proposition 3.2 6), we can define
+w := x1 −x7 + t1(v1 −v7) and assume |w| ∼µ′′ ∈[ε, 1], such that for fixed t1 (hence fixed w) the volume of
+the set of (ω, v2) is bounded by ε(µ′′)−1| log ε|C∗.
+Suppose |t1 −t2| ∼ν, by assmption (i) in case (a), we know that |t1 −t∗| ≤|t1 −t2| ≲ν for some fixed
+value t∗(which is either (ℓ[n1] −1)τ or ℓ[n1]τ), so t1 belongs to an interval of length ≲ν, which leads to the
+first upper bound for the volume of the set of (t1, ω, v2), namely εν(µ′′)−1| log ε|C∗.
+On the other hand, by assumption we have
+|x1 −xj + t1(v1 −vj)| ≤ε,
+|x7 −xj + t2(v7 −vj)| ≤ε,
+|x1 −x7 + t1(v1 −v7)| = |w| ∼µ′′.
+(3.30)
+
+24
+YU DENG, ZAHER HANI, AND XIAO MA
+By taking a linear combination, this implies that |t1 −t2| · |v7 −vj| ≲µ′′, which means that vj (and hence
+vj −v1) belongs to a fixed ball of radius ≲µ′′ν−1. By the same proof as in Proposition 3.2 6), we know
+that this restricts (ω, v2) to a set with volume ≤µ′′ν−1 · | log ε|C∗, which is the second upper bound on the
+volume of the set of (t1, ω, v2).
+Summing up, we then know that (t1, ω, v2) is restricted to a set whose volume is bounded by
+min(εν(µ′′)−1| log ε|C∗, µ′′ν−1 · | log ε|C∗) ≤ε1/2| log ε|C∗,
+which proves (1).
+(2) In this case, all the discussions leading to (3.29) are the same as in (1), and the inequality (3.10) is also
+the same as in (1), with (x∗, v∗) replaced by (x7, v7). Moreover, we also have max(|x1 −x7|T, |v1 −v7|) ≳λ,
+so by directly applying Proposition 3.2 (6), we get that (t1, ω, v2) is restricted to a set whose volume is
+bounded by ελ−1| log ε|C∗. This proves (2).
+(3) We adopt the same notations for ej etc. as in (1), which again leads to (3.29) as in (1) and (2). Now
+using the condition |t1 −t2| ≥µ, we will perform a different change of coordinates. Define u := v2 −v1,
+y = v3 −v1 = (u · ω)ω and w = v4 −v1 = u −(u · ω)ω, then from (3.29) we have
+J (M) ≤
+ˆ
+R×Sd−1×Rd |y| · 1col(zj, z7) · Q dt1dωdu,
+(3.31)
+where the values of (zj, z7) are determined by the fixed ends and the values of (t1, ω, u), and 1col(zj, z7) is
+the indicator function that the two particles with state zj and z7 collide. To prove (3), it suffices to show
+that
+J :=
+ˆ
+|y| · 1col(zj, z7) dt1dωdu ≤εd−1 · µ−d · | log ε|C∗,
+(3.32)
+where all the conditions on the support of Q are imposed in the integral in (3.32) without explicit mentioning
+(same below). Here, if necessary, we may perform a dyadic decomposition on the size of |y| to replace it by
+a constant in order to match the form (3.28); this leads to at most logarithmic loss which can be absorbed
+into | log ε|C∗.
+Note that the function 1col(zj, z7) depends on vj −v1, and vj −v1 ∈{u, y, w} depending on the cases of
+j ∈{2, 3, 4}. By using polar coordinates in y and a simple Jacobian calculation, we have
+|y| dωdu = |y|−(d−2)dΠ⊥
+y (w)dy = |y|−(d−3)δ(y · w)dwdy,
+(3.33)
+where Π⊥
+y is the plane orthogonal to y and dΠ⊥
+y is the Hausdorff measure on that plane. Below, if j = 2
+(so vj −v1 = u), we shall keep the |y| dωdu in (3.31); if j ∈{3, 4} (so vj −v1 ∈{y, w}), we shall substitute
+|y| dωdu by (3.33). One easy case is when |vj −v1| ≲µ−1ε; this implies either |y| ≲µ−1ε or |w| ≲µ−1ε. In
+either case, note that dimension d ∈{2, 3}, we can prove (3.32) by direct integration in y and w, by using
+(3.33) and exploiting the symmetry between y and w if necessary.
+Next we will assume |vj −v1| ≫µ−1ε and analyze the factor 1col(zj, z7). In the support of this factor,
+there exists unique (t2, ω2) ∈R × Sd−1 such that
+xj + t2vj −(x7 + t2v7) = x1 −x7 + t1(v1 −v7) + σεω −(t1 −t2)(vj −v7) = εω2,
+(3.34)
+where σ ∈{0, 1} depending on whether j = 3 or j ∈{2, 4}, and ω = y/|y|. We would like to substitute the
+variable vj −v1 by (t2, ω2); indeed, using equations (7.1) and (7.10) in [26], we have
+1col(zj, z7) =
+ˆ
+R
+[(vj −v7) · ω2]+δ(|x1 −x7 + t1(v1 −v7) + σεω −(t1 −t2)(vj −v7)| −ε) dt2,
+(3.35)
+where ω2 is as in (3.34). Now, using polar coordinates in the vector
+vj −v1 −(t1 −t2)−1[x1 −x7 + t2(v1 −v7) + σεω] := −ρω2,
+we can rewrite the δ function in (3.35) as the two Dirac function δ((t1 −t2)ρ −ε) and δ(|ω2| −1) (which
+leads to integration in ω2 ∈Sd−1). In this way, we get the following upper bounds for (3.32):
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+25
+• If j = 2, then we directly get
+J ≲εd−1
+ˆ |(v2 −v7) · ω2| · |y|
+|t1 −t2|d
+dt1dt2dωdω2.
+(3.36)
+• If j = 3, then σ = 0 in (3.34), in particular subsequent expressions do not depend on ω; using the
+second expression in (3.33), we get
+J ≲εd−1
+ˆ |(v3 −v7) · ω2|
+|y| · |t1 −t2|d dt1dt2dω2dΠ⊥
+y (w),
+(3.37)
+where y = v3 −v1 is determined by (t2, ω2) as above.
+• If j = 4, then σ = 1 in (3.34), which complicates things a bit. In this case we have
+w = w∗+
+εω
+t1 −t2
+,
+w∗:= x1 −x7 + t2(v1 −v7) −εω2
+t1 −t2
+,
+(3.38)
+and note that |w| ∼|w∗| ≫µ−1ε by our assumption. Now we use the second expression in (3.33),
+and write
+δ(y · w) dy = |w∗|−1δ
+ w∗
+|w∗| · y + λ|y|
+
+;
+λ :=
+ε
+(t1 −t2) · |w∗| (|λ| ≪1).
+Note that the δ function is comparable to the Hausdorff measure on the cone
+w∗
+|w∗| · y + λ|y| = 0.
+We denote this cone (or two rays if d = 2) by Γ⊥
+w∗and its Huausdorff measure by dΓ⊥
+w∗(y), which is
+bounded on bounded sets. This leads to
+J ≲εd−1
+ˆ |(v4 −v7) · ω2|
+|w∗| · |t1 −t2|d dt1dt2dω2dΓ⊥
+w∗(y).
+(3.39)
+• Note also that (3.37) and (3.39) can be written in the unified manner
+J ≲εd−1
+ˆ |(vj −v7) · ω2|
+|z| · |t1 −t2|d dt1dt2dω2deΠ⊥
+z (z′),
+(3.40)
+where either (j, z, z′) = (3, y, w) and eΠ⊥
+y = Π⊥
+z , or (j, z, z′) = (4, w∗, y) and eΠ⊥
+z = Γ⊥
+w∗.
+Now we are ready to prove (3.32). In fact, we may fix t1 and ω2. The integral in ω in (3.36) and the
+integral in z′ in (3.40) is trivially bounded by | log ε|C∗. As for the integral in t2, since |t1 −t2| ≥µ, we only
+need to worry about the denominator |z| in (3.40). However the numerator |vj −v7| ≲|z| + |v1 −v7|, and
+the |z| term cancels the denominator; as for the |v1 −v7| factor, note that w∗is given by (3.38) (and the
+same for y when j = 3), so the |v1 −v7| cancels the coefficient before t2 and yields
+ˆ
+|z|≳ε
+|z|−1 dt2 ≤| log ε|
+(for example, we may perform a dyadic decomposition in |z| and use that the measure for the set of t2
+satisfying |z| ∼ν is bounded by min(1, ν|v1 −v7|−1)). This proves (3.32).
+(4) This is the same as Proposition 9.2 (2) in [26]. The proof is tedious and not much related to the rest
+of this paper, so we omit it here and refer the reader to [26].
+(5) Note that, if we fix the variables (x1, v1, x7, v7), then J (M) essentially reduces to the same integral
+expression but for a {33A}-molecule. Therefore, by adding the extra integration over (x1, v1, x7, v7) in (3.29),
+we get
+J (M) = ε−2(d−1)
+ˆ
+dx1dx7dv1dv7
+ˆ
+R×Sd−1×Rd
+
+(v1 −v2) · ω
+
+−· 1col(zj, z7) · Q dt1dωdv2.
+(3.41)
+According to the support assmption of Q in (3.27), we know that
+J (M) = ε−2(d−1)
+ˆ
+1max(|x1−x7|T,|v1−v7|)≤λdx1dx7dv1dv7
+ˆ
+R×Sd−1×Rd
+
+(v1−v2)·ω
+
+−·1col(zj, z7)·Q dt1dωdv2.
+This then proves (5), by noticing that κ = ε−2(d−1) and vol ({max(|x1 −x7|T, |v1 −v7|) ≤λ}) ≤λ2d.
+□
+
+26
+YU DENG, ZAHER HANI, AND XIAO MA
+Proposition 3.4. Consider the same setting as in Proposition 3.2, but now M is an elementary molecule
+with three atoms (n1, n2, n3) as in Definition 2.6, where n1 is a parent of n2, which satisfies one of the
+following assumptions:
+(1) Suppose M is a {333A}-molecule with atoms (n1, n2, n3). Let tj = tnj and (e1, e7, e10) be the three
+fixed ends at (n1, n2, n3) respectively. Assume Q is supported in the set that
+|t1 −t2| ≳µ,
+min
+i̸=j∈{1,7,10}(|xi −xj|T, |vi −vj|) ≳µ′
+(3.42)
+for some ε ≲µ, µ′ ≲1, and that
+inf
+|t|≤| log ε|C∗|x1 −x7 + t(v1 −v7)|T ≥µ′
+(3.43)
+for the same µ′ as above, where (xj, vj) = zej.
+(2) Suppose M is a {334T}-molecule with atoms (n1, n2, n3). Let tj = tnj and (e1, e7) be the two fixed
+ends at n1 and n2 respectively. Assume Q is supported in the set that
+|t1 −t2| ≳µ,
+min(|x1 −x7|T, |v1 −v7|) ≳µ′
+(3.44)
+for some ε ≲µ, µ′ ≲1, and that
+|x1 −x7 + t2(v1 −v7)|T ≥µ′
+(3.45)
+for the same µ′ as above, where (xj, vj) = zej.
+Then in each case, we can decompose (similar to (3.4)) that J (M) = P
+m Jm(M), such that for each m, we
+have
+0 ≤Jm(M) ≤κ ·
+ˆ
+Ω
+Q dw ≤κ ·
+ˆ
+Ω′ Q dw.
+(3.46)
+Here the κ and (Ω, Ω′) are as in Proposition 3.3 (so Ωdepends on (xe, ve) for fixed ends e while Ω′ does not,
+etc.), except that the estimate for Ωshould be replaced by |κ| · |Ω| ≤εd−1/2 · (µ · µ′)−2d · | log ε|C∗.
+Proof. For {333A}-molecules, at the expense of a factor of at most | log ε|C∗, we can bound each single
+Jm(M) individually, which allows us to lift to the Euclidean covering and assume that the spatial domain is
+Rd. For {334T}-molecules, we can still do this for the two atoms {n1, n2} which forms the {33A}-molecule.
+We adopt the same convention regarding ej etc. as in Proposition 3.3; in particular we assume (xj, vj) has
+collision with (x7, v7) at atom n2 with j ∈{3, 4}. Moreover, we can distinguish three cases:
+(a) When M is {333A}-molecule with n3 adjacent with n2; in this case we define ek (with k ∈{8, 9} and
+and associated zek = (xk, vk)) to be the bond between n2 and n3, where e8 is serial with ej and e9
+is not.
+(b) When M is {334T}-molecule; in this case we define ek (with k ∈{8, 9}) as in (a), and define eℓ(with
+ℓ∈{3, 4}) to be the bond between n1 and n3. Note that {j, ℓ} = {3, 4}.
+(c) When M is {333A}-molecule with n3 adjacent with n1; in this case we define eℓ(with ℓ∈{3, 4}) as
+in (b).
+Arguing as in the proof of Proposition 3.3 (3), we only need to prove that
+J :=
+ˆ
+|y| · 1col(zj, z7) · 1col(z∗, z∗) dt1dωdu ≤εd−1/2 · (µ · µ′)−2d · | log ε|C∗,
+(3.47)
+where (u, y, w) = (v2 −v1, v3 −v1, v4 −v1). The second indicator function equals 1col(zk, z10) in case (a),
+and 1col(zk, zℓ) in case (b), and 1col(zℓ, z10) in case (c). We may assume µ · µ′ ≫ε1/2, otherwise (3.47)
+is trivial. Note that we have |x1 −x7 + t2(v1 −v7)| ≥µ′ by either (3.43) or (3.45); using also (3.34), this
+implies that |vj −v1| ≳µ′ ≫µ−1ε. Now, following the same arguments as in the proof of Proposition 3.3
+(3) (i.e. analyzing the {33A}-molecule formed by n1 and n2), we get the following expression (corresponding
+to (3.40)):
+J ≲εd−1
+ˆ |(vj −v7) · ω2|
+|z| · |t1 −t2|d · 1col(z∗, z∗) dt1dt2dω2deΠ⊥
+z (z′),
+(3.48)
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+27
+where either (j, z, z′) = (3, y, w) and eΠ⊥
+y = Π⊥
+z , or (j, z, z′) = (4, w∗, y) and eΠ⊥
+z = Γ⊥
+w∗, with the relvant
+notations same as in the proof of Proposition 3.3 (3). Now we consider the three different cases.
+• Case (a) ({333A}-molecule with n3 connected to n2). In this case we have that z10 = (x10, v10) is
+fixed. We will fix t1 in (3.48) (i.e. integrate it after all the other variables) and control the measure
+of the set of (t2, ω2) (note that |z|−1 ≲(µ′)−1, also the z′ integral is uniformly bounded). The factor
+1col(zk, z10) implies that there exists t3 ∈R such that
+|xk + t3vk −x10 −t3v10| = ε,
+(3.49)
+which combined with the fact that xk + t2vk = x7 + t2v7 + O(ε) (due to the collision n2) gives that
+|(x7 + t2v7 −x10 −t2v10) + (t2 −t3)(v10 −vk)| ≤2ε.
+(3.50)
+Denote X := x7 + t2v7 −x10 −t2v10, then we have |X × (v10 −vk)| = O(ε). Note also that
+vk −v7 ∈{vj −v7 −((vj −v7) · ω2)ω2, ((vj −v7) · ω2)ω2}
+corresponding to k ∈{8, 9}, and that vj −v7 = z + v1 −v7 + O(ε). This implies that v10 −vk =
+v10 −v7 −z′′ up to O(ε), where
+z′′ ∈{z + v1 −v7 −((z + v1 −v7) · ω2)ω2, ((z + v1 −v7) · ω2)ω2}.
+(3.51)
+Note that by (3.34) and (3.43) we have
+|(t1 −t2)(z + v1 −v7)| ≥|x1 −v7 + t1(v1 −v7) + O(ε)| ≳µ′.
+Let |X| ∼σ for some dyadic σ, then t2 belongs to an interval of length min(1, σ(µ′)−1)| log ε| since
+|v7−v10| ≳µ′. Moreover, with t2 fixed, by the inequality |X×(v10−vk)| = O(ε), we know the z′′ given
+by (3.51) belongs to a tube X of size | log ε|C∗in one dimension and min(1, εσ−1) in all other (d −1)
+dimensions. With t1 and t2 fixed, the value of z is also fixed (up to perturbation O(ε)) as in (3.38).
+Note that the z′′ defined by (3.51) belongs to a sphere of radius ρ = |z + v1 −v7|/2 ≳µ′| log ε|−1
+which is parametrized by ω2. The intersection of the tube X with this sphere equals a subset of the
+sphere with diameter O(min(1, ε1/2σ−1/2ρ1/2)), which implies that ω2 belongs to a set of measure
+≲min(1, ε1/2σ−1/2(µ′)−1/2)| log ε|. Putting together the above estimates for t2 and ω2, we have
+proved (3.47). Note the order of integration here is: z′, then ω2, then t2, then t1.
+• Case (b) ({334T}-molecule). This case is similar to (a), except that (xk, vk) collides with (xℓ, vℓ)
+instead of (x10, v10). We shall fix t2 and control the measure of the set of (t1, ω2, z′). Let |z+v1−v7| =
+|vj −v7| ∼ν for some dyadic ν, then |x1 −x7 + t1(v1 −v7)|T ≲ν| log ε|, so t1 belongs to an interval
+of length min(1, ν(µ′)−1)| log ε|. Now we fix t1. This also fixes ez = (x1 −x7 + t2(v1 −v7))/(t1 −t2)
+and we have z = ez + O(εµ−1). Note that both z and the set eΠ⊥
+z ∋z′ depend on ω2, but with fixed
+ω2, the z′ ∈eΠ⊥
+z can be mapped to some ez′ = z′ + O(εµ−1) ∈Π⊥
+ez at a uniformly bounded Jacobian,
+and the variable ez′ belongs to a set Π⊥
+ez which is independent of ω2, so we are allowed to integrate in
+ω2 with fixed ez′. Then vℓ= v1 + ez′ + O(εµ−1) and xℓare both fixed up to error O(ε).
+Now we can repeat the discussion in (a) with (xℓ, vℓ) in place of (x10, v10).
+Note that now
+|z + v1 −v7| = |vj −v7| ∼ν in comparison with (a); moreover, the X in (a) should be replaced by
+e
+X = x7 = t2v7 −xℓ−t2vℓwhich equals (t1 −t2)ez′ + X′ + O(εµ−1) where X′ depends only on t1
+and t2, so if |X′| ∼σ as in (a) then ez′ belongs to a set of measure ≲min(1, σµ−1) with t1 and t2
+fixed. Finally, with (t1, t2, ez′) fixed, the same proof in (a) yields that ω2 belongs to a set of measure
+≲min(1, ε1/2σ−1/2ν−1/2)| log ε|. Putting together the above estimates for t1 and ez′ and ω2, we have
+proved (3.47). The order of integration here: ω2, then ez′ (mapped from z′), then t1, then t2.
+• Case (c) ({333A}-molecule with n3 connected to n1). In this case, we have that (xℓ, vℓ) collides with
+(x10, v10). We shall fix ω2 and control the measure of the set of (t1, t2, z′). By the same calculation as
+above, we get |X×(vℓ−v10)| ≲ε, where now X := x1−x10+t1(v1−v10). Let |X| ∼σ, then t1 belongs
+to an interval of length min(1, σ(µ′)−1)| log ε|. Now we fix t1 so X is also fixed. Then vℓ(and hence
+vℓ−v1 = z′) belongs to a fixed tube X (similar to (a) and (b) above) in the direction of X, which
+
+28
+YU DENG, ZAHER HANI, AND XIAO MA
+has thickness εσ−1 in the orthogonal direction of X. On the other hand, with ω2 fixed, we know that
+z′ belongs to eΠ⊥
+z which is close to Π⊥
+ez (and is integrated according to the corresponding Hausdorff
+measure) where ez = (x1 −x7 + t2(v1 −v7))/(t1 −t2). Let |(X/|X|) × (ez/|ez|)| ∼ν for some dyadic
+ν, then with z2 fixed, this forces z′ to belong to a set in eΠ⊥
+z of measure ≤| log ε|C∗min(1, εσ−1ν−1).
+Finally, if |(X/|X|) × (ez/|ez|)| ∼ν, then we have
+(X/|X|) × (x1 −x7) + t2(X/|X|) × (v1 −v7)
+ ≲ν| log ε|2.
+It is then easy to see that |(X/|X|) × (v1 −v7)| ≳(µ′)2 (if not, then |(X/|X|) × (v1 −v7)| ≪(µ′)2
+also, hence |(x1 −x7)| × (v1 −v7)| ≪(µ′)2, contradicting (3.43)), and thus with t1 fixed, t2 must
+belong to an interval of length min(1, ν(µ′)−2)| log ε|C∗. Putting together all the above estimates for
+t1, t2 and z′, we have proved (3.47). The order of integration here: z′, then t2, then t1, then ω2.
+□
+3.2. Definition of excess. Suppose M is reduced to M′ that contains only elementary components, after
+certain cutting sequence. By the same discussion in Section 9.3 in [26], we may put certain restrictions on
+the support of the function Q occurring in (2.3) (and also (3.1)), by inserting certain indicator functions
+that form a partition of unity. If such a indicator function is fixed, we may then say that the integral (2.3)
+(or (3.1)) is restricted to a certain set, which is specified by indicator function.
+Now we recall the definition of good, normal and bad components of M′, see Definition 9.5 in [26]. In
+the current paper, we will need an extension of these definitions, as well as a more quantitative description of
+the gain for each good component, in the form of excess in Definition 3.6 below. Note that these definitions
+depend on both the structure of M′, and also the restrictions (i.e. support conditions of Q), hence they
+depend on the specific choice of the indicator functions described above.
+Definition 3.5. The following components are normal:
+(1) Any {2}-component.
+(2) Any {3}-component, except those described in (5) below.
+(3) Any {33A} component, except those described in (6) below.
+The following components are bad:
+(4) Any {4}-component, except those described in (9) below.
+The following components are good:
+(5) Any {3}-component X = {n}, which occurs in some restriction in the following sense. The integral
+(3.1) is restricted to the set where one of the following two assumptions hold:
+min(|vei −vej|, |xei −xej|T) ≤ε1/(8d)
+or
+min(|tn −tn′|, |xe −xe′|T, |ve −ve′|) ≤ε1/(8d);
+(3.52)
+for the vectors zei = (xei, vei) and zej = (xej, vej), there exists at least
+two different values of t1 such that the equality (3.3) holds.
+(3.53)
+Here in (3.52) we assume that (i) (ei, ej) are two different ends at n; (ii) e is a free end at n, while
+n′ is an atom in a component Y with Y ≺cut X in the sense of Definition 2.5, and e′ is a free end or
+bond at n′. In (3.53) we assume that (ei, ej) are two different ends at n which are both bottom or
+both top. Note that if ei (or ej) is the fixed end, then zei equals ze′
+i where e′
+i is the free end paired
+with ei in the sense of Definition 2.4, so (3.52) can still be expressed as a condition of zE∗; same with
+(6)–(9) below.
+(6) Any {33A}-component X = {n1, n2}, and we assume that either (i) in Proposition 3.3 (a) is satisfied,
+or the integral (3.1) is restricted to the set where
+max(|xe1 −xe7|T, |ve1 −ve7|) ≥ε1−1/(8d)
+or
+|tn1 −tn2| ≥ε1/(8d),
+(3.54)
+where (e1, e7) are the two fixed ends at n1 and n2 respectively.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+29
+(7) Any {33B}-component X = {n1, n2}, and the integral (3.1) is restricted to the set where
+|vei −vej| ≥ε1/(8d),
+|tn1 −tn2| ≥ε1/(8d),
+(3.55)
+for any two distinct edges (ei, ej) at the same atom.
+(8) Any {44}-component X = {n1, n2}, and the integral (3.1) is restricted to the set where
+max(|xe1 −xe7|T, |ve1 −ve7|) ≤ε1−1/(8d),
+(3.56)
+where (e1, e7) are two free ends at n1 and n2 respectively, such that M becomes a {33A}-molecule
+after turning these two free ends into fixed ends.
+(9) Any {4}-component X = {n}, and the integral (3.1) is restricted to the set where one of the following
+two assumptions hold:
+min(|vei −vej|, |xei −xej|T) ≤ε1/(8d)
+or
+min(|tn −tn′|, |xe −xe′|T, |ve −ve′|) ≤ε1/(8d);
+(3.57)
+for the vectors zei = (xei, vei) and zej = (xej, vej), there exists at least
+two different values of t1 such that the equality (3.3) holds.
+(3.58)
+Here in (3.57) and (3.58), we make the same assumptions on (e, e′) and (ei, ej) as in (3.52) and (3.53)
+in (5).
+Definition 3.6. Let M be any elementary molecule as in Definition 2.6; note that here we are allowed to
+add various restrictions to the support of Q as in Propositions 3.2–3.4. Let J (M) be as in (3.1). For dyadic
+number σ ≲1, we say M has excess σ, if J (M) (or each component Jm(M) of J (M) as in Proposition 3.3)
+can be bounded by an integral of form (3.28), i.e.
+0 ≤Jm(M) ≤κ ·
+ˆ
+Ω
+Q dw ≤κ ·
+ˆ
+Ω′ Q dw,
+(3.59)
+Here the κ and (Ω, Ω′) are as in Proposition 3.3 (so Ωdepends on (xe, ve) for fixed ends e and possibly on
+the external parameters while Ω′ does not, etc.), except that the estimate for Ωshould be replaced by
+|κ| · |Ω| ≤σ · | log ε|C∗.
+(3.60)
+If M is a good {4}-molecule, then the inequality (3.60) should be replaced by (cf. (3.8))
+|κ| · |Ω| ≤ε−(d−1) · σ · | log ε|C∗.
+(3.61)
+Proposition 3.7. The following results are true:
+(1) If M is a good component in the sense of Definition 3.5, then it has excess ε1/(8d).
+(2) If M is a {3}- or {4}-component as in Proposition 3.2 (2) and (3) that satisfies either (3.7) or (3.9) with
+some ε ≲λ ≲1, then M has excess λ. If M is a {3}- or {4}-component as in in Proposition 3.2 (4),
+then M has excess εd−1. If M is a {4}-component as in Proposition 3.2 (5), then M has excess εd. If
+M is a {3}-component as in Proposition 3.2 (6) that satisfies (3.10) and max(|x1−x∗|T, |v1−v∗|) ≳µ′
+with some ε ≲µ ≲µ′ ≲1, then M has excess µ · (µ′)−1.
+(3) If M is a {33A}-component as in Proposition 3.3 (a) that satisfies max(|x1 −x7|T, |v1 −v7|) ≥λ in
+(3.25) with some ε ≲λ ≲1, then it has excess ε · λ−1. If it satisfies |t1 −t2| ≥µ in (3.25) with some
+ε ≲µ ≲1, then it has excess εd−1 · µ−d.
+(4) If M is a {333A} or {334T}-component as in Proposition 3.4 that satisfies either (3.42)–(3.43) or
+(3.44)–(3.45) with some ε ≲µ, µ′ ≲1, then it has excess εd−1/2 · (µ · µ′)−2d.
+Proof. By Definition 3.6, we see that (1) follows from Definition 3.5 using Propositions 3.2–3.3, (2) follows
+from Proposition 3.2 (2)–(6), (3) follows from Proposition 3.3 (2) and (3), and (4) follows from Proposition
+3.4.
+□
+
+30
+YU DENG, ZAHER HANI, AND XIAO MA
+3.3. The main combinatorial proposition. Now we can finally state the main technical (combinatorial)
+ingredient of the current paper, namely Proposition 3.8 below. This proposition plays the role of Proposition
+13.1 in [26], and is in fact a refinement of the latter with the extra proofs needed in the torus case. It is also
+a major component of the proof of Theorem 1 in Section 5, see Part 6 in Section 5.
+Proposition 3.8. Let Γ be a large absolute constant depending only on the dimension d. Let M be a full
+molecule of C-atoms with all atoms in the same layer ℓ(see Definition 2.1 for layers), such that all its bonds
+form a tree of ≤| log ε|C∗atoms plus exactly γ bonds where Γ < γ < 2Γ.
+Then there exists a cutting sequence that cuts M into elementary components (Definition 2.6), such that
+(after decomposing 1 into at most C|M|| log ε|C∗indicator functions, where M is the set of atoms of M) one
+of the followings happen:
+(1) There is at least one good {44}-component, and also #{33B} = #{4} = 0.
+(2) All {33B}- and {44}- components are good, and
+1
+10d · (#good) −d · (#{4}) ≥100d2.
+(3.62)
+(3) There is exactly one {4}-component, and all the other components are {2}-, {3}-, {33A}-, {333A}-
+and {334T}-components. Moreover there exists at most 10 components, each having excess σj as in
+Definition 3.6, such that Q
+j σj ≤εd−1+1/(15d).
+4. Proof of Proposition 3.8
+From now on we focus on the proof of Proposition 3.8. We start by recalling the basic algorithm UP in
+[26] and its properties (Definition 10.1 and Proposition 10.2 in [26]).
+Definition 4.1 (The algorithm UP). Define the following cutting algorithm UP. It takes as input any
+molecule M of C-atoms which has no top fixed end. For any such M, define the cutting sequence as follows:
+(1) If M contains any deg 2 atom n, then cut it as free, and repeat until there is no deg 2 atom left.
+(2) Choose a lowest atom n in the set of all deg 3 atoms in M (or a lowest atom in M, if M only contains
+deg 4 atoms). Let Sn be the set of descendants of n (Definition 2.2).
+(3) Starting from n, choose a highest atom m in Sn that has not been cut. If m has deg 3, and either a
+parent m+ or a child m−of m (Definition 2.2) also has deg 3, then cut {m, m+} or {m, m−} as free;
+otherwise cut m as free. Repeat until all atoms in Sn have been cut. Then go to (1).
+We also define the dual algorithm DOWN, by reversing the notions of parent/child, lowest/highest,
+top/bottom etc. It applies to any molecule of C-atoms that has no bottom fixed end.
+Proposition 4.2. Let M be any connected molecule as in Definition 4.1. Then after applying algorithm
+UP to M (and same for DOWN), it becomes M′ which contains only elementary components. Moreover,
+among these elementary components:
+(1) We have #{33B} = #{44} = 0 and #{4} ≤1, and #{4} = 1 if and only if M is full. If M has no deg
+2 atom, and either contains a cycle or contains at least two deg 3 atoms, then either #{33A} ≥1 or
+M′ contains a good component (in the sense of Definition 3.5). If M has no deg 2 atom and at most
+one deg 3 atom, and is also a tree, then M′ contains (at most one) {4}-component and others are all
+{3}-components.
+(2) If M has no deg 2 atom and at most one deg 3 atom, and contains a cycle, then we can decompose
+1 into ≤C indicator functions, such that for each indicator function, M′ must contain a good
+component (possibly after cutting the {33A}-component into a {3}- and a {2}-component).
+Proof. (1) The proof is basically the same as Proposition 10.2 in [26]. The only adjustment needed is due
+to the possibility of M having double bonds, which only affects the part of the proof involving {33A}-
+components.
+More precisely, assuming M has no deg 2 atom, and either contains a cycle or contains at least two deg 3
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+31
+atoms, we need to prove that M′ has one {33A}- or good component. Suppose not, then we will show that
+M′ also cannot contain any {2}-component; this would then lead to a contradiction by repeating the same
+proof of Proposition 10.2 in [26].
+Now assume M′ has a {2}-component, let the first atom m that has deg 2 when we cut it, and consider
+the cutting operation that turns m into deg 2, which must be cutting some atom p as free. This cutting
+creates a fixed end at m, so by Definition 2.4, this p must be a parent or child of m. At the time of cutting
+p, if m has deg 3, then p must also have deg 3, which violates Definition 4.1 (3). Therefore the operation of
+cutting p must turn the deg 4 atom m into deg 2. This means that
+(⋆) p and m are connected by a double bond.
+However, with (⋆), it is easy to see that for the two bonds (ei, ej) connecting p and m (which are both
+bottom or both top), and the corresponding vectors zei = (xei, ve1) and zej = (xej, vej), there must exist
+two different values t1 that satisfy the equality (3.3). Since {p} is a {3}- or {4}-component in M′, we know
+that it must be a good component due to Definition 3.5 (5) or (9) (i.e. (3.53) or (3.58)), which leads to a
+contradiction.
+(2) The proof is basically the same as Proposition 10.2 in [26], with the same adjustments made as in (1)
+above in the case of double bonds. We omit the details.
+□
+Next, we recall the notions of strong and weak degeneracies (Propositions 10.5 and 10.16 in [26]), and
+properness and primitivity (Definition 8.2 and Proposition 10.4 in [26]).
+Definition 4.3. We define the following notions.
+(1) Strong degeneracy. Define a pair of atoms {n, n′} to be strongly degenerate if they are adjacent,
+and there exist edges (e, e′) at n and n′ respectively, such that cutting {n, n′} as free in M and
+turning (e, e′) into fixed ends results in a {33A}-component, and we have the restriction (by indicator
+functions) that |xe −xe′| ≤ε1−1/(8d) and |ve −ve′| ≤ε1−1/(8d).
+(2) Weak degeneracy. Define the atom pair {n, n′} to be weakly degenerate if they are adjacent, and
+we have the restriction (by indicator functions) that |tn −tn′| ≤ε1/(8d). Define also one atom n to
+be weakly degenerate if we have the restriction |ve −ve′| ≤ε1/(8d) for two distinct edges (e, e′) at n.
+(3) Primitivity. Define an atom pair {p, p′} in M to be primitive if p is a parent of p′ (but they are not
+connectedby a double bond), and the other parent of p′ is not a descendant of p.
+(4) Properness. Define a molecule M to be proper, if it is a forest, contains only deg 3 and 4 atoms,
+with the distance (i.e. length of shortest undirected path) between any two deg 3 atoms being at
+least 3.
+4.1. The cutting algorithm: general case. A major part of the proof of Proposition 3.8 is the same as
+in Section 13.3 in [26], but the torus case involves one new difficulty, namely that the number of collisions
+between a fixed number of particles now has no absolute upper bound, unlike the Euclidean case due to [16].
+This difficulty then requires one new ingredient, which is treated in Proposition 4.4 below.
+Proposition 4.4. Define the function
+G(q) = (2q + 1)10 ·
+q
+2
+
+· (32q3/2)q2
+(4.1)
+for positive integers q. Suppose M satisfies the following properties:
+(1) M is a full molecule, has at most q bottom free ends and at least G(q) atoms;
+(2) M does not contain double bonds;
+(3) M does not contain any strongly degenerate primitive pair as defined in Definition 4.3;
+Then, for this M, there exists a cutting sequence such that Proposition 3.8 (3) holds true.
+The proof of Proposition 4.4 is contained in Section 4.2 below. In the rest of this subsection we shall prove
+Proposition 3.8 under the assumption of Proposition 4.4. The proof is essentially the same as in Section 13.3
+in [26]; for the reader’s convenience we still include it here.
+
+32
+YU DENG, ZAHER HANI, AND XIAO MA
+Definition 4.5. Let M be a full molecule of C-atoms, and A ⊆M is an atom set. We say A is transversal,
+if we can decompose M\A into two disjoint subsets A+ and A−, such that no atom in A−is parent of any
+atom in A ∪A+, and no atom in A is parent of any atom in A+.
+For any transversal set A, define the set X0(A) such that, an atom n ∈X0(A) if and only if n ̸∈A and
+n has two bonds connected to two atoms in A. Then define the set X(A) inductively as follows: an atom
+n ∈X(A) if and only if n ̸∈A and n has two bonds connected to two atoms in X(A) ∪A.
+Proposition 4.6. Let A be a connected transversal subset and M is a connected molecule.
+(1) We can always choose (A+, A−) in Definition 4.5 such that each component of A+ has at least one
+bond connected to A.
+(2) Let X±
+0 (A) = X0(A) ∩A± and X±(A) = X(A) ∩A±, then n ∈X±
+0 (A) if and only if n ̸∈A and n
+has two children (or two parents) in A. Similarly, the sets X±(A) can be defined in the same way
+as X(A), but with the sentence “n has two bonds connected to two atoms in X(A) ∪A” replaced by
+“n has two children (or two parents) in X±(A) ∪A”.
+(3) The set X(A) ∪A is also connected and transversal. Moreover any atom in M\(X(A) ∪A) has at
+most one bond with atoms in X(A) ∪A, so X0(X(A) ∪A) = ∅.
+(4) Recall ρ(A) defined in Definition 2.2. Then there exists a connected transversal set B ⊇A, such
+that ρ(B) = ρ(A), and either B = M or X0(B) ̸= ∅.
+Proof. (1) Suppose A+ has a component U that is not connected to A by a bond, then we replace A+ by
+A+\U and A−by A−∪U, which still satisfies the requirements for (A+, A−) in Definition 4.5, but the
+number of components of A+ decreases by 1. Repeat until component of A+ is connected to A by a bond
+(or A+ becomes empty).
+(2) If an atom n ∈X0(A) belongs to A±, then n must have two children (or two parents) in A. Now
+suppose n ∈X(A) has two adjacent atoms n1 and n2 in X0(A) ∪A. If n1 belongs to A±, then n must be a
+parent (or child) of n1, and the same holds for n2. This means that either both n1, n2 ∈A+ ∪A and both
+are children of n (so n ∈A+), or both n1, n2 ∈A−∪A and both are parents of n. Repeating this discussion,
+we get the desired splitting X(A) = X+(A) ∪X−(A).
+(3) Connectedness is obvious by definition. To prove transversality, we simply decompose M\(A∪X(A)) =
+B+ ∪B−, where B = A+\X+(A) and B−= A−\X−(A). This then satisfies the requirements (using the
+fact that any child (or parent) of any atom n ∈X±(A) must belong to X±(A) ∪A). The second statement
+follows from the definition of X(A) in Definition 4.5.
+(4) Suppose A is connected and transversal; we may assume A ̸= M and X0(A) = ∅(otherwise choose
+B = A). Since M is connected, there must exist an atom n ∈M\A that is either a parent or child of an atom
+in A. We may assume it is a parent, and then choose a lowest atom n ∈M\A among these parents. Since
+X0(A) = ∅, we know that n has only one bond with atoms in A; let A1 = A ∪{n}, then A1 is connected
+and ρ(A1) = ρ(A).
+Now we claim that A1 is transversal. To see this, define C to be the set of atoms m ∈A+\{n} that are
+descendants of n, and decompose M\A1 = A+
+1 ∪A−
+1 , where A+
+1 = A+\(C ∪{n}) and A−
+1 = A−∪C. Clearly
+no atom in A1 can be parent of any atom in A+
+1 , and no atom in A−can be parent of any atom in A1 ∪A+
+1 .
+If an atom m ∈C is parent of some atom p ∈A+
+1 , then p ∈A+\C, but m ∈C and p is child of m, so we also
+have p ∈C, contradiction. Finally if m ∈C is parent of p ∈A1 = A ∪{n}, clearly p ∈A, but then m is also
+parent of an atom in A, contradicting the lowest assumption of n.
+Now we know that A1 is also connected transversal; replacing A by A1 and repeating the above discussion,
+we eventually will reach some B such that either B = M or X0(B) ̸= ∅, as desired.
+□
+Definition 4.7 (Algorithm TRANSUP). Suppose M is connected full molecule and A is a connected
+transversal subset. We may choose (A+, A−) as in Proposition 4.6 (1). Define the following algorithm:
+(1) If A contains any deg 2 atom n, then cut it as free, and repeat until there is no deg 2 atom left.
+(2) Choose a lowest atom n in the set of all deg 3 atoms in A (or a lowest atom in A, if A only contains
+deg 4 atoms). Let Sn be the set of descendants of n in A.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+33
+(3) Starting from n, choose a highest atom m in Sn that has not been cut. If m has deg 3, and is adjacent
+to an atom p ∈X+
+0 (A) that also has deg 3, then cut {m, p} as free; otherwise cut m as free. Repeat
+until all atoms in Sn have been cut. Then go to (1).
+(4) Repeat (1)–(3) until all atoms in A have been cut. Then cut the remaining part of A+ as free and cut
+it into elementary components using UP, then cut A−into elementary components using DOWN.
+We also define the dual algorithm TRANSDN by reversing the notions of parent/child etc. Note that we
+replace A+ and X+
+0 (A) by A−and X−
+0 (A), and also replace A+ by A−in Proposition 4.6 (1).
+Proposition 4.8. Suppose M has no double bond. For the algorithm TRANSUP (and same for TRANSDN),
+we have #{33B} = #{44} = 0 and #{4} = 1, and #{33A} ≥|X+
+0 (A)|/2 −ρ(A) −1.
+Proof. It is clear, in the same way as in the proof of Proposition 4.2, that during the process, there is
+no top fixed end in (A\Sn) ∪{n} or in A+, and there is no bottom fixed end in Sn\{n} or in A−, so
+#{33B} = #{44} = 0. Moreover #{4} = 1 because no component of the remaining part of A+ after Definition
+4.7 (3) can be full when it is first cut in Definition 4.7 (4) (thanks to Proposition 4.6 (1)), and no component
+of A−can be full when it is first cut in Definition 4.7 (4) (thanks to M being connected).
+To prove the lower bound for #{33A}, note that only one atom in A belongs to a {4}-component (as A
+is connected). Let the number of atoms in A that belongs to a {2}-component be q, then by using the
+invariance of |E∗| −3|M| during cutting operations on A (where E∗is the set of all free ends and bonds at
+atoms in A, including in all the elementary components), we deduce that q ≤ρ(A). To see this, just note
+that initially |E∗| −3|M| is −ρ(A) + 1 and is finally −q + 1. Then, for each n ∈X+
+0 (A), which is connected
+to two atoms n1, n2 ∈A by two bonds, assume say n2 is cut after n1. The total number of such n2 is at least
+|X+
+0 (A)|/2 as each n2 can be obtained from at most two n. For each such n2, the corresponding n must have
+deg 3 when it is cut, so by Definition 4.7 (3), it must belong to either {4}-, or {2}-, or {33A}-component.
+Using the upper bound for the number of {4}- and {2}-components, this completes the proof.
+□
+Definition 4.9 (The function SELECT2). Let A be a connected molecule with only C-atoms, no bottom
+fixed end, and no deg 2 atoms. Let Z be the set of deg 3 atoms in A, and let Y be a subset of atoms
+in A such that A becomes a forest after removing the atoms in Y . We define the function SELECT2 =
+SELECT2(A, Z, Y ) as follows.
+(1) Consider all the components of Z ∪Y in A, which is a finite collection of disjoint subsets of A.
+(2) If any two of the subsets in (1), say U and V , have the shortest distance (within A) which is at most
+4, then we choose one shortest path between an atom in U and an atom in V , and let the atoms on
+this path be nj. Then replace the two sets U and V by a single set which is U ∪V ∪{nj}.
+(3) Repeat (2) until this can no longer be done. Next, if a single subset U contains two atoms (which
+may be the same) that are connected by a path of length at most 4 with none of the intermediate
+atoms belonging to U or any other subset, then add the atoms on this path to U. If this causes the
+shortest distance between two subsets to be ≤4, then proceed to (2) and repeat it as above.
+(4) When no scenario in (2) or (3) occurs, we output S := SELECT2(A, Z, Y ) as the union of all the
+current sets.
+Proposition 4.10. The molecule A becomes a proper forest after cutting S as free, and we also have
+|S| ≤10(|Y | + |Z| + ρ(A)).
+Proof. First A becomes a forest after cutting S as free, because Y ⊆S. Assume A is not proper (Definition
+4.3) after cutting S as free, say there exist two deg 3 atoms n and n′ of distance at most 2. As Z ⊂S, we
+know n and n′ must both have deg 4 in A, thus each of them must be adjacent to an atom in S, say m and
+m′, so the distance betwewn m and m′ is at most 4. Now consider the sets in Definition 4.9 (4) that form S.
+If m and m′ belong to two different sets among them, then we get a contradiction with the absence of the
+scenario in Definition 4.9 (2); if m and m′ belong to the same set among them, then we get a contradiction
+with the absence of the scenario in Definition 4.9 (3).
+In summary, we know A is a proper forest after cutting S as free. As for the upper bound for |S|, simply
+
+34
+YU DENG, ZAHER HANI, AND XIAO MA
+note that each single step in Definition 4.9 (2)–(3) adds at most 3 atoms to S. Moreover each single step in
+Definition 4.9 (2) decreases the number of subsets by 1 and does not decrease ρ(S), while each single step
+in Definition 4.9 (3) does not change the number of subsets, but adds one more cycle to S. In particular
+adding this cycle increases the value of ρ(S) by at least 1, while we always have ρ(S) ≤ρ(A) because S ⊆A,
+so the number of steps in Definition 4.9 (3) is bounded by a constant multiple of ρ(A), hence the result.
+□
+Definition 4.11 (Algorithm MAINTRUP). Suppose M is a connected full molecule and A is a connected
+transversal subset. We may choose (A+, A−) as in Proposition 4.6 (1). Let the number of bonds connecting
+an atom in X+(A) to an atom in A be #+
+conn. It is easy to prove that there exists a set Y0 ⊆A of at most
+ρ(A) atoms, such that A becomes a forest after cutting atoms in Y0 as free. Moreover, by decomposing 1
+into at most C|A|+ρ(A) indicator functions, we can identify a set of weakly degenerate atoms and atom pairs
+in A in the sense of Definition 4.3; let Y1 ⊆A be the atoms involved in these weak degeneracies. We define
+the following algorithm, which contains two Options that we can choose at the beginning.
+In Option 1 we do the followings:
+(1) Cut A as free, then cut it into elementary components using UP.
+(2) Then cut A+ as free and cut it into elementary components using UP, then cut A−into elementary
+components using DOWN.
+In Option 2 we do the followings:
+(1) Cut all atoms in X+
+0 (A) as free. If any atom in A becomes deg 2, also cut it as free until A has no
+deg 2 atom.
+(2) If A remains connected after the above step, let Z be the set of deg 3 atoms in A, and Y be those
+atoms in Y0 ∪Y1 that have not been cut. Define S = SELECT2(A, Z, Y ) as in Definition 4.9, then
+cut S as free and cut it into elementary components using DOWN. If A is not connected, apply
+this step to each connected component of A.
+(3) If not all atoms in X+(A) have been cut, then choose a lowest atom n in X+(A) that has not been
+cut. If n is adjacent to an atom p ∈A that has deg 3, then cut {n, p} as free; otherwise cut n as free.
+(4) If any two deg 3 atoms (r, r′) in A becomes adjacent, then cut {r, r′} as free. Repeat until no such
+instances exist.
+(5) If the distance of any two deg 3 atoms (r, r′) in A becomes 2, say r and r′ are both adjacent to some
+r′′ ∈A, then cut {r, r′, r′′} as free and then cut r as free from {r, r′, r′′}. Go to (4). Repeat until A
+becomes proper again.
+(6) Repeat (3) until all atoms in X+(A) have been cut. Then choose any deg 3 atom in A and cut it
+as free. If the distance between any two deg 3 atoms in A becomes at most 2, go to (4) and repeat
+(4)–(5) until A becomes proper again. Then choose the next deg 3 atom in A and cut it as free, and
+repeat until all atoms in A have been cut.
+(7) Finally, cut (the remaining parts of) A+ as free and cut it into elementary components using UP,
+and then cut A−into elementary components using DOWN.
+We define the dual algorithm MAINTRDN in the same way (so #+
+conn is replaced by #−
+conn etc.).
+Proposition 4.12. Suppose M has no double bond. In Option 1 of MAINTRUP in Definition 4.11 (same
+for MAINTRDN), we have
+#{33B} = #{44} = 0,
+#{4} = 1;
+#good ≥1
+10 · |Y1| −ρ(A) −1.
+(4.2)
+In Option 2 of of MAINTRUP in Definition 4.11, we have #{44} = 0 and all {33B}-components are good,
+and moreover
+#{33A} + #{33B} ≥1
+10 ·
+ #+
+conn −105(|Y1| + ρ(A) + |X+
+0 (A)|)
+
+,
+#{4} ≤|Y1| + ρ(A) + |X+
+0 (A)|.
+(4.3)
+Proof. The case of Option 1 is easy; #{33B} = #{44} = 0 is obvious by definition, and #{4} = 1 because
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+35
+A is connected and A+ satisfies the assumption in Proposition 4.6 (1), in the same way as in the proof of
+Proposition 4.8. Moreover, each atom in A belongs to a {4}- or {3}- or {2}- or {33A}-component, and
+the total number of {2}- and {33A}-components is equal to ρ(A). For any atom n that belongs to a {3}-
+component, if it is a weakly degenerate atom, or if it is part of a weakly degenerate pair and is cut after
+the other atom n′ of the pair, then {n} must be a good component by Definition 3.5 (5). This gives at least
+|Y1|/10 −ρ(A) −1 good components, as desired.
+In the case of Option 2, note that in the whole process, there is no top fixed end in A+ and no bottom
+fixed end in A−; this is because for the lowest atom n in X+(A) chosen in Definition 4.11 (3), any child of n
+must either belong to A or belong to X+(A) (and thus will have already been cut). Moreover, any n chosen
+in this step either has deg 2 and no bond connecting to A or has deg 3 and exactly one bond connecting
+to A (because all atoms in X+
+0 (A) have been cut in Definition 4.11 (1)). Also any {33}-component {n, p}
+cut in this way must be {33A}-component, and no full component can be cut (hence no {4}-component
+created) in Definition 4.11 (7). Therefore, all {33B}-component must have both atoms in A, and the only
+{4}-components created are those created in Definition 4.11 (1) (contributing at most |X+
+0 (A)| many {4}-
+components) and Definition 4.11 (2) (contributing at most |Y1| + ρ(A) many {4}-components), hence the
+upper bound #{4} ≤|Y1| + ρ(A) + |X+
+0 (A)|.
+Now we prove the lower bound on #{33}. Note that after Definition 4.11 (1), there is no bottom fixed end
+in A (and hence none in S), so we can cut S into elementary components using DOWN as in Definition
+4.11 (2). By definition of Y0 and Y1, and by Proposition 4.10, we know that after Definition 4.11 (2) is
+finished, A will become a forest which is proper, and contains no weakly degenerate atoms or atom pairs.
+Next we prove an upper bound on |S|; let Z0 be the set of atoms in A cut in Definition 4.11 (1), then
+|Z| ≤4(|Z0| + |X+
+0 (A)|) and |S| ≤10(4|Z0| + 4|X+
+0 (A)| + |Y1| + 2ρ(A)) by Proposition 4.10. By Definition
+4.11 (1), we know that each parent of each atom in Z0 must be in either Z0 or X+
+0 (A). This then leads to
+ρ(Z0) ≥|Z0| −2|X+
+0 (A)|, but also ρ(Z0) ≤ρ(A), so |Z0| ≤ρ(A) + 2|X+
+0 (A)|, thus
+|S| ≤2 · 102(ρ(A) + |Y1| + |X+
+0 (A)|).
+Now, after cutting X+
+0 (A) ∪Z0 ∪S as free, the number of bonds connecting an atom in A to an atom in
+X+(A) is still at least
+(#+
+conn)′ = #+
+conn −2(|X+
+0 (A)| + |Z0| + |S|) ≥#+
+conn −104(ρ(A) + |Y1| + |X+
+0 (A)|).
+At this point we can apply the same arguments as in the proof of Proposition 11.11 in [26] to show that
+#{33A} + #{33B} ≥1
+10 ·
+ #+
+conn −105(ρ(A) + |Y1| + |X+
+0 (A)|)
+
+.
+(4.4)
+Here the role of UD connections is played by the (#+
+conn)′ bonds connecting an atom in A to an atom in
+X+(A). Note that after cutting S as free, the number of components of A is at most
+#comp(A) ≤1 + 4(|X+
+0 (A)| + |S| + |Z0|) ≤105(ρ(A) + |Y1| + |X+
+0 (A)|),
+so among these (#+
+conn)′ bonds (we denote this set by Q), there exists a subset Q′ ⊆Q of at least (#+
+conn)′ −
+#comp(A) bonds, such that each bond in Q′ is connected to some other bond in Q via A. The same proof
+for Proposition 11.11 in [26] then applies, which leads to (4.4). This completes the proof.
+□
+Now we can finish the proof of Proposition 3.8 under the assumption of Proposition 4.4.
+Proof of Proposition 3.8 assuming Proposition 4.4. We start with two simple cases.
+Simple case 1: assume M contains at least one pair of strongly degenerate and primitive atoms (m, n).
+In this case we cut {m, n} as free and cut the rest of M into elementary components using either UP or
+DOWN (similar to the proof of Proposition 10.5 in [26]). This creates one good {44}-component and no
+{4}-component (as M is connected), which meets the requirement of Proposition 3.8 (1).
+Below we shall assume M contains no pair of strongly degenerate and primitive atoms; by the same proof
+as Proposition 10.4 in [26], we know that that each {33A}-component is either good or can be cut into one
+{2}- and one good {3}-atom. Therefore, from now on, we will treat {33A}-components as good.
+
+36
+YU DENG, ZAHER HANI, AND XIAO MA
+Simple case 2: assume M contains a double bond between two atoms n1 and n2. First assume that (say) n2
+is connected to another atom n3 by another double bond; we may assume that n1 →n2 →n3, where n →m
+means n is the parent of m. Then, we apply the following variant of the algorithm UP to M (Definition 4.1).
+We start by choosing the deg 4 atom n2 as the n in Definition 4.1 (2), and let Sn2 be the set of descendants
+of n2. We then cut all the atoms in Sn2 as in Definition 4.1 (3) with n2 being the first and n3 being the
+second, and then repeat the steps in Definition 4.1 to cut the rest of M (note in particular we cut n1 as a
+{2}-component). By slightly adjusting the proof of Proposition 4.2, we can show that M is indeed cut into
+elementary components with {n2} being a {4}-component. Since n2 has two double bonds, it is easy to see
+that {n2} satisfies the condition in Proposition 3.2 (5), so it has excess εd−1/2 by Proposition 3.7 (2). This
+meets the requirement of Proposition 3.8 (3).
+Now, assume neither n1 nor n2 has another double bond. Assume say n1 →n2, then we apply the variant
+of UP defined above, but we first choose n1 (instead of n2) as the n in Definition 4.1 (2). In this cutting
+sequence, we first cut n1 and next n2, and then repeat the remaining steps in Definition 4.1, to cut M into
+elementary components. Note that after n1 and n2 have been cut, there is no deg 2 atom in M; then by
+Proposition 4.2, the subsequent application of UP must produce either another good component, or another
+{33A}-component which is also good. Note that this good component has excess ≤ε1/(8d) by Definition 3.5
+and Proposition 3.7; moreover, since n1 has a double bond, it must satisfy condition in Proposition 3.2 (4),
+so {n1} is also good and has excess εd−1 by Proposition 3.7 (2). This meets the requirement of Proposition
+3.8 (3).
+Below we assume M has no double bond. We then consider the two main cases.
+Main case 1: assume there exists a connected transversal set A (Definition 4.5), such that |X+(A)| ≥
+G(#+
+conn(A)) (or |X−(A)| ≥G(#−
+conn(A))), where X±(A) is defined in Definition 4.5 and Proposition 4.6,
+the function G is as (4.1), and #±
+conn(A) is defined in Definition 4.11. We may assume #+
+conn(A) = q and
+|X+(A)| ≥G(q). Now we cut X+(A) as free from M, and subsequently cut X+(A) and M\X+(A) separately.
+• Concerning X+(A): it is clear from the definition of X+(A) that, after cutting X+(A) as free, every
+bottom free end of X+(A) must originally be a bond between an atom in X+(A) and an atom in A,
+so the number of these bottom free ends does not exceed #+
+conn(A) = q. Since |X+(A)| ≥G(q), and
+X+(A) does not contain any double bond or strongly degenerate primitive pair, by Proposition 4.4
+we can cut X+(A) into elementary components such that Proposition 3.8 (3) holds true.
+• Concerning M\X+(A): with Proposition 3.8 (3) for the molecule X+(A) alone already providing
+enough excess (≤εd−1+1/(15d)), we now only need to cut M\X+(A) into {2}-, {3}- and {33A}-
+components. Note that by Proposition 4.6 (1) we may assume that each component of A+ has at
+least one bond connected to A.
+Now, after cutting X+(A) as free, we know A is still connected and has at least one fixed end,
+but has no bottom fixed end. We can then cut A into the needed components using DOWN. Then,
+each component in the remaining part of A+ must have at least one fixed end, but has no top fixed
+end, so we can cut the remaining part of A+ into the needed components using UP. Finally, after
+A∪A+ has been cut, each component of A−will again have at least one fixed end but has no bottom
+fixed end, so we can cut A−into the needed components using DOWN. This completes the proof
+in Main case 1 by meeting the requirement of Proposition 3.8 (3).
+Main case 2: assume there does not exist a set A as in Main case 1 above. We start by choosing a
+connected transversal subset A1 of M which is a tree (i.e. ρ(A1) = 0) and either A1 = M or X0(A1) ̸= ∅;
+the existence of such A1 follows in the same way as in Proposition 4.6 (4) starting from a single atom with
+no children. If A1 ̸= M, let X1 = X(A1), then A1 ∪X1 is connected transversal by Proposition 4.6 (3), so we
+can find A2 ⊇A1 ∪X1 starting from A1 ∪X1, using Proposition 4.6 (4). If A2 ̸= M, then let X2 = X(A2)
+and find A3 by Proposition 4.6 (4), then define X3 = X(A3) and so on.
+Recall the function G(q) in (4.1). Define D = K1 := (60d)60d and Kj+1 = (60d · G((60dKj)60d))60d for
+j ≥1. We will assume Γ > (60d)60dKD below, and consider several different cases.
+(1) Suppose Aj exists and X0(Aj) ̸= ∅for all j ≤D. By construction ρ(Aj) = ρ(Aj−1 ∪Xj−1), so
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+37
+we can list the elements of Bj := Aj\(Aj−1 ∪Xj−1) as nj
+1, · · · , nj
+|Bj| such that nj
+1 has only one bond with
+Aj−1 ∪Xj−1 and nj
+i has only one bond with Aj−1 ∪Xj−1 ∪{nj
+1, · · · , nj
+i−1}. Similarly we can list the atoms
+in B1 := A1. Choose also an element mj ∈X0(Aj) for each j, then this mj is adjacent to two atoms in Aj,
+with at least one being in Bj. We then perform the following cutting sequence:
+Starting from j = 1, for each j, cut the atoms (nj
+i : i ≤|Bj|) as free in the increasing order of i. However,
+if nj
+i is adjacent to mj and mj has deg 3 when we cut nj
+i, then we cut {nj
+i, mj} instead of nj
+i. After all atoms
+in Bj have been cut, the atom mj will also have been cut; we then cut the remaining atoms in Xj as free
+(starting from the lowest ones; each will have deg 2 when we cut it), and proceed with Bj+1 = Aj+1\(Aj∪Xj)
+and so on.
+In this way, it is clear that each mj must belong to a {33}-component, which also has to be {33A}-
+component because mj will have two top (or two bottom) free ends when it is cut, assuming mj ∈X+
+0 (Aj)
+(or mj ∈X−
+0 (Aj)). This produces at least D many {33A}-components (which are treated as good), while
+#{4} = 1, which meets the requirement of Proposition 3.8 (2).
+(2) Suppose Aj = M for some j < D, then ρ(Aj) ≥Γ for this j. Therefore we may choose the smallest j
+such that ρ(Aj+1) ≥Kj+1. Let A = Aj, then we have
+ρ(A) < Kj,
+Kj+1 ≤ρ(Aj+1) = ρ(A ∪X(A)) ≤ρ(A) + 10|X(A)|,
+so |X(A)| ≥(20)−1 · Kj+1 (note also that |X+(A)| and ρ(Aj+1) etc. are all bounded above by ρ(M) ≤2Γ, a
+constant depending only on d). We may assume |X+(A)| ≥(40)−1 · Kj+1; consider the set X+(A), by the
+assumption of Main case 2 we then know that #+
+conn > (60d)60d · Kj in Definition 4.11. We then
+• Run algorithm TRANSUP and apply Proposition 4.8 if |X+
+0 (A)| ≥(30d)30d · Kj;
+• Run algorithm MAINTRUP, Option 1 and apply Proposition 4.12 if |Y1| ≥(30d)30d · Kj;
+• Run algorithm MAINTRUP, Option 2 and apply Proposition 4.12, if |X+
+0 (A)| ≤(30d)30d ·Kj and
+|Y1| ≤(30d)30d · Kj.
+In any case we have met the requirements of Proposition 3.8 (2), so the proof is complete.
+□
+4.2. The cutting algorithm: special case. In this subsection we prove Proposition 4.4. Fix a quantity
+ε∗:= exp(−| log ε|1/2); note that as ε →0, this ε∗vanishes slower than any power of ε and faster than any
+| log ε|−C∗. In the proof below we will use the notion of long bonds, where a long bond is a bond between
+two atoms n1 and n2 such that we have the restriction (by indicator functions) that |tn1 −tn2| ≥ε∗.
+Lemma 4.13. Proposition 4.4 is true, if M contains a triangle with a long bond.
+Proof. Assume M contains a triangle with atoms n1 →n2 →n3, where (say) |t2 −t3| ≥ε∗. We first consider
+a possible atom m1 that is common parent of n1 and n2, i.e. m1 →n1 and m1 →n2; if m1 exists we may
+then consider possible common parent m2 of m1 and n1, and common parent m3 of m2 and m1, and so on.
+Assume this stops at mr. If r ≥20, we consider all the bonds between mj and mj−1 for r −15 ≤j ≤r −5;
+note that all these atoms belong to at most 3 particle lines. Since we may assume that all the collisions
+represented by atoms in M can actually occur for some initial configurations, we know that for some initial
+configuration on T3d×R3d, these 3 particles collide at least 10 times as represented by mj (r−15 ≤j ≤r−5)
+on Td. However, we know (see for example [19]) that 3 particles can only collide 4 times in the Rd dynamics,
+so the trajectory of these particles among these 10 collisions cannot be contained in a single fundamental
+domain of Td in Rd (otherwise this portion of the Td dynamics would coincide with the Rd dynamics and
+cannot support this many collisions). Since all velocities |ve| ≤| log ε|C∗(see Remark 3.1), we conclude that
+|tmj −tmj−1| ≥ε∗for at least one such j, so we can choose the triangle with atoms (mj+1, mj, mj−1) which
+has a long bond, and the corresponding r value becomes r′ ≤r −j ≤15.
+Therefore, we can find a triangle of atoms (n1, n2, n3) that contains a long bond between n2 and n3, and
+satisfies r ≤20 with r defined as above. Now we apply the following variant of UP to M: first choose the
+deg 4 atom n1 as the n in Definition 4.1 (2), and let Sn1 be the set of descendants of n1. Then cut {n1} as
+a {4}-component; if n2 and n3 have a common child atom n4 then cut {n2, n3, n4} as a {334T}-component,
+otherwise cut {n2, n3} as a {33A}-component. Then we subsequently cut each mj as a {2}-component before
+
+38
+YU DENG, ZAHER HANI, AND XIAO MA
+returning to Sn1 and carrying out the steps in Definition 4.1 (3). Note that at this time there is still no
+top fixed end in M\Sn1 and no bottom fixed end in Sn1, which guarantees that we can return to algorithm
+UP and follow the steps in Definition 4.1 to complete the following cuttings; moreover, we either have a
+{334T}-component or have a {33A}-component.
+If we get a {334T}-component: in this case, let µ′ := ε1/(8d) and (xj, vj) = zej be as in Proposition 3.4 (2)
+associated with this {334T}-component. Note that e1 and e7 are the two fixed ends of the {334T}-component,
+and also correspond to the two bonds at n1.
+If |x1 −x7|T ≤µ′ or |v1 −v7| ≤µ′, then {n1} is a good component with excess ε1/(8d) by Definition 3.5
+(9), which meets the requirement in Proposition 3.8 (3) upon cutting {n2, n3, n4} into the {33A}-component
+{n2, n3} and the 2-component {n4}. If min(|x1 −x7|T, |v1 −v7|) ≥µ′ and |x1 −x7 + t2(v1 −v7)|T ≥µ′, then
+this {334T}-component satisfies (3.44)–(3.45), so by Proposition 3.7 (4) we get excess εd−3/4(ε∗)−2d, which
+also meets the requirement in Proposition 3.8 (3). Finally, if |x1 −x7 + t2(v1 −v7)|T ≤µ′, note also that
+|x1 −x7 + tn1(v1 −v7)|T ≤µ′ due to the collision n1, and that t2 = tn3 in the {334T}-component we get,
+and that tn1 −t2 ≥ε∗and |v1 −v7| ≥µ′. These conditions then imply that |(v1 −v7) × m| ≤µ′| log ε|C∗
+for some nonzero integer vector m with |m| ≤| log ε|C∗; therefore, by the same arguments as in the proof
+of Proposition 3.2 (4), we conclude that {n1} has excess ε1/(8d), which again meets the requirement in
+Proposition 3.8 (3).
+If we get a {33A}-component: in this case, since n4 does not exist, it can be shown that after cutting
+{n1, n2, n3} and the possible mj, there is no deg 2 atom in M but there still exists cycles in M (because the
+total number of cycles in M is ≫20 ≥r by assumption (1) in Proposition 4.4). Therefore, by the same
+proof of Proposition 4.2, the remaining cutting process following the steps in Definition 4.1 must produce
+at least one more {33A}-component, which has excess ε1/(8d). Since the first {33A}-component has excess
+εd−1(ε∗)−d by Proposition 3.7 (3) and the long bond assumption, we get total excess εd−1+1/(8d) which meets
+the requirement in Proposition 3.8 (3). This completes the proof.
+□
+From now on, we may assume that the M in Proposition 4.4 does not contain any double bond, any
+strongly degenerate primitive pair, or any triangle with a long bond. Also, throughout the proof, both q and
+|M| (the number of atoms in M) will be bounded by an absolute constant depending only on the dimension
+d, as this is all we need in the application of Proposition 4.4 in the proof of Proposition 3.8 in Section 4.1.
+As such, we may fix a time ordering of all the time variables tn at a cost of a constant factor. The next step
+in the proof is to reduce Proposition 4.4 to the case of a molecule with two sub-layers, namely the following
+proposition.
+Proposition 4.14. Suppose M is as in Proposition 4.4 and does not contain any double bond, any strongly
+degenerate primitive pair, or any triangle with a long bond. Moreover, assume M is divided into two subsets
+M = MU ∪MD, such that:
+(1) No atom in MD is parent of any atom in MU;
+(2) Each particle line intersects both MD and MU, and each of MD and MU is connected by itself;
+(3) For n ∈MU and m ∈MD, we have the restriction (by indicator functions) that |tn −tm| ≥ε∗.
+Then Proposition 4.4 holds true for this M.
+Next we prove Proposition 4.4 assuming Proposition 4.14.
+Proof of Proposition 4.4 assuming Proposition 4.14. Note that M contains at most q particle lines by as-
+sumption; define G0(q) = (2q + 1)5 ·
+ q
+2
+
+· (32q3/2)q2. We will prove Proposition 4.4 by induction on q. The
+base case is easy. Suppose Proposition 4.4 is true for values < q, now consider the case of q. Using the fixed
+time ordering of all collisions, we can define the set of “sublayers” of atoms Mj as follows: suppose Mj−1 is
+defined (or j = 0), then we add the next G0(q) atoms (in the fixed time order as above) into Mj. After this,
+we keep adding the next atom n (in the fixed time order) if and only if the time separation between n and
+its successor n′ satisfies tn −tn′ < ε∗. Repeat until all the atoms have been exhausted, so M is divided into
+subsets Mj. We then have the followings:
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+39
+(1) For each atom n ∈Mj and n′ ∈Mj′ (j′ < j) we must have tn −tn′ ≥ε∗, in particular n′ can never
+be parent of n.
+(2) We have G0(q) ≤|Mj| ≤2G0(q) for each j, so in particular the number of sublayers Mj must be
+≫1. The left hand side is obvious. For the right hand side, just notice that one cannot have G0(q)
+collisions (represented by atoms) that all happen within a time interval of length G0(q) · ε∗; in fact,
+if this happens, then the trajectories of all the (at most q) particles are contained in a ball of radius
+G0(q)·ε∗·| log ε|C∗≪1 due to the upper bound |ve| ≤| log ε|C∗, so these trajectories are contained in
+a single fundamental domain of Td in Rd, in which the Td dynamics coincides with the Rd dynamics.
+Since we may assume that all the collisions represented by atoms in M can actually occur for some
+initial configurations, we would get an initial configuration that leads to ≥G0(q) collisions in the
+Rd dynamics, which contradicts the result of [16].
+Note that by our construction, if n1 ≺n2 ≺n3 belong to the same particle line (where nj is a descendant
+of nj+1), and n1 and n3 belong to the same sublayer Mj, then we must also have n2 ∈Mj. Therefore, if we
+cut Mj as free, it will produce exactly one top free end and one bottom free end, along each particle line
+that intersects Mj. Now we consider two cases.
+In the first case, assume that there exists j such that Mj is not connected, or not all particle lines of
+M intersect Mj. In this case, choose a component M′ of Mj with largest number of atoms, then |M′| ≥
+q−1 ·G0(q) ≫G(q−1) (note that there are at most q components). Moreover this M′ intersects at most q−1
+particle lines. We cut M′ as free from M, then this M′ satisfies all the assmptions of Proposition 4.4 with q
+replaced by q −1, so we can apply induction hypothesis to cut M′ and meet the requirement of Proposition
+3.8 (3). Then we simply need to cut M\M′ into {2}-, {3}- and {33A}-components. For this, define M′′ to be
+the set of components of ∪j′<jMj′ that are connected to M′ by a bond; after cutting M′ as free, this M′′ has
+no bottom fixed end and no full component, so we can cut it using DOWN. After this, the set M\(M′ ∪M′′)
+will have no top fixed end and no full component (as originally M is connected), so we can cut it using UP.
+This allows us to prove the first case.
+In the second case, each Mj is connected and intersects each particle line of M. Now let M1 ∪M2 := M′,
+then this M′ clearly satisfies all the assumptions of Proposition 4.14 (with MD = M1 and MU = M2).
+We then cut M′ as free from M, and cut M′ under the requirement of Proposition 3.8 (3) by Proposition
+4.14. Then, since M\M′ has no top fixed end and no full component, we can cut it into {2}-, {3}- and
+{33A}-components using UP. This proves the second case and finishes the proof of Proposition 4.4.
+□
+For the rest of this subsection we will prove Proposition 4.14. This will rely on the following procedure:
+Proposition 4.15. Consider an atom m0 ∈MD that does not have a parent in MD. Let p1 and p2 be the
+two particle lines containing m0. Now choose the first atom in n0 ∈MU (in the fixed time order) such that
+p1 and p2 are connected by a path that contains only atoms in MU before and including n0 (in the fixed
+time order). Note that this corresponds to the notion of cluster (i.e. the particles representing p1 and p2
+belong to the same cluster) if we only account for the collisions in MU before and including n0.
+Now, let Pj be the set of particle lines that are connected to pj by a path that contains only atoms in
+MU before and not including n0. Then we have pj ∈Pj and P1 ∩P2 = ∅. Let Aj be the set of atoms in MU
+before and not including n0 that belongs to a particle line in Pj, then each Aj is connected, any child of an
+atom in Aj that belongs to MU must still be in Aj, and A1 and A2 are disjoint and no bond exists between
+them. Moreover Aj = ∅if and only if Pj = {pj}, in which case n0 is connected to m0 by a bond along pj;
+if Aj ̸= ∅for each j, then m0 has one parent m+
+j in each Aj, and n0 has one children n−
+j in each Aj.
+Proof. This is straightforward from the definitions of n0 and (Pj, Aj). For example, for any p, p′ ∈A1, we
+may assume p ∈p and p′ ∈p′ where p, p′ ∈P1; by definition p and p′ are connected by a path containing
+only atoms in MU before and not including n0. By definition each of these bonds in this path belongs to
+a particle line in P1, and each of these atoms in this path belongs to A1. Since also p ∈p and p′ ∈p′, we
+know that p and p′ are connected by a path containing only atoms in A1, which proves that A1 is connected.
+Moreover, if p ∈Aj and q ∈MU is a child of Aj, then the particle line containing the bond between p and q
+
+40
+YU DENG, ZAHER HANI, AND XIAO MA
+must belong to Pj (as this particle line contains p), so q ∈Aj by definition. The other statements are proved
+in similar ways.
+□
+Next, based on the setup and notions defined in Proposition 4.15, we can divide the proof of Proposition
+4.14 into a few major cases, which we treat one by one.
+Proposition 4.16. Recall the setup and notations in Proposition 4.15. Define a canonical cycle to be a
+cycle which has a unique top atom ptop and bottom atom pbot, such that the cycle can be divided into two
+paths between pbot and ptop, and each one of the two path consists of iteratively taking parents going from
+pbot to ptop.
+Then, Proposition 4.14 is true, if for some j, either Aj is empty or it does not contain a canonical cycle
+with bottom atom m+
+j (recall the atom m+
+j ∈Aj in Proposition 4.15)
+Proof. Assume A1 does not contain a canonical cycle with bottom atom m+
+1 . We also assume A1 ̸= ∅(and
+similarly A2 ̸= ∅); otherwise we shall replace m+
+1 by n0 and the proof proceeds in the same way (and is
+much easier). Define B := A1 ∪A2 ∪{m0, n0}, now we consider three possibilities.
+Case 1: assume there is no other atom adjacent to two atoms in B. In this case, we first cut B as free
+from M, and apply the algorithm UP to B but with the following modifications:
+(1) In the first step, we choose the deg 4 atom m+
+2 as the atom n in Definition 4.1 (2); also, in subsequent
+steps of Definition 4.1 (2), we always choose n to be a lowest atom in B\{m0} (i.e. excluding m0).
+Note that B\{m0} will always have a deg 3 atom in subsequent steps because it is connected in the
+beginning.
+(2) Recall Sn is the set of descendants of n chosen in Definition 4.1 (2); now in Definition 4.1 (3),
+we always choose m to be a highest atom in Sn\{m0} (i.e. excluding m0) that has not been cut.
+Moreover, if m± in Definition 4.1 (3) equals m0, we must cut this particular {33A}-component given
+by {m, m0}, instead of other possible {33A}-components containing m.
+With the above modifications, we claim that m0 must belong to the {33A}-component {m+
+1 , m0}. In fact,
+m0 becomes deg 3 after m+
+2 is cut in the first step. Now consider the atom m+
+1 ; it cannot be cut in Definition
+4.1 (1) because it has a child m0. Suppose it is cut in Definition 4.1 (3), then it must be a descendant of
+some n ∈B\{m0}. Note that since m+
+1 ∈A1, this n must belong to A1 ∪{n0}. The point is that at most
+one parent of m0 can be in Sn, otherwise there would exists a canonical cycle in A1 with bottom atom m+
+1
+and top atom n (or n−
+1 if n = n0), contradicting our assumptions. It follows that m+
+1 must be chosen as m in
+Definition 4.1 (3) when it is cut, and it must have deg 3 at this time. Since m0 also has deg 3 at this time,
+by the specification in (2) we must get a {33A}-component {m+
+1 , m0} with two fixed ends being both top.
+Note that since m+
+1 and m0 are connected by a long bond (as m0 ∈MD and m+
+1 ∈MU), we get a {33A}-
+component with excess εd−1(ε∗)−d by Proposition 3.7 (3). Now, after cutting B, we see that MU has no top
+fixed end and no full component, and MD has no bottom fixed end and no full component, so we can cut MU
+using UP and MD using DOWN. Moreover, there is no deg 2 atom after cutting B, and MD still contains
+a cycle (because it has way more collisions than particle lines due to our construction of sub-layers Mj in
+the proof of Proposition 4.4 above), so by Proposition 4.2 we get another {33A}-component in M\B which
+has excess ε1/(8d). This leads to total excess εd−1+1/(8d)(ε∗)−d, which meets the requirement of Proposition
+3.8 (3).
+Case 2: assume there is an atom p adjacent to two atoms in B\{m+
+1 , m0}. In this case, we first cut
+B ∪{p} as free from M. In the same way as Case 1, after cutting this, MU has no top fixed end and no
+full component, and MD has no bottom fixed end and no full component, so we can cut MU using UP and
+MD using DOWN. It then suffices to consider B ∪{p}; for this, we apply UP to B ∪{p} with similar
+modifications as in Case 1 above, except that we also avoid choosing p in Definition 4.1 (2)–(3), and also
+prioritize cutting the {33A}-component containing p in addition to (but with proprity lower than) the one
+containing m0.
+Now, the same proof in Case 1 still implies that {m+
+1 , m0} is cut as a {33A}-component; moreover, since
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+41
+p is connected to two atoms in B\{m+
+1 , m0}, this p must belong to a {33A}- or {2}-component. In the
+latter case, the same proof of Proposition 4.2 (1) implies that some atom adjacent to p must belong to
+a {33A}-component, and this {33A}-component cannot be the same as {m+
+1 , m0}. This means we have
+{m+
+1 , m0} (which is a {33A}-component with a long bond) and another {33A}-component, so we get total
+excess εd−1+1/(8d)(ε∗)−d same as in Case 1, which meets the requirement of Proposition 3.8 (3).
+Case 3: assume there is an atom p adjacent to one atom in {m+
+1 , m0} and one atom in B\{m+
+1 , m0} (note
+that p cannot be adjacent to both m+
+1 and m0, otherwise we get a triangle with long bond). In this case
+we cut B ∪{p} as free from M, and cut the rest of M as in Case 2 above. Then, to cut B ∪{p}, we apply
+UP to B ∪{p} with the same modification as in Case 2 above, except that: when we choose m+
+1 as the m
+in Definition 4.1 (3) (at which time both m+
+1 and m0 have deg 3, just as in Case 2), if p also have deg 3,
+then we should cut {m+
+1 , m0, p} as a {333A}-component instead of cutting {m+
+1 , m0} as a {33A}-component.
+There are then two cases:
+Case 3.1: assume p has deg 4 when we cut {m+
+1 , m0} as a {33A}-component. Then, since p is connected to
+another atom q ∈B\{m+
+1 , m0}, by the same proof in Case 2, we know that either p or q must belong to another
+{33A}-component which is different from {m+
+1 , m0}. This then leads to total excess εd−1+1/(8d)(ε∗)−d, which
+meets the requirement of Proposition 3.8 (3).
+Case 3.2: assume we have a {333A}-component {m+
+1 , m0, p} with a long bond between m+
+1 and m0. Let
+(e1, e7, e10) be as in Proposition 3.4 (1) and (xj, vj) = zej associated with this {333A}-component, then we
+consider three cases (by inserting indicator functions).
+Case 3.2.1: assume min(|xi −xj|T, |vi −vj|) ≥ε1/(8d) for i ̸= j ∈{1, 7, 10}, and
+inf
+|t|≤| log ε|C∗|x1 −x7 −t(v1 −v7)|T ≥ε1/(8d);
+(4.5)
+in this case, by Proposition 3.7 (4), we get that the excess of the {333A}-component {m+
+1 , m0, p} is bounded
+by εd−1/2+1/4(ε∗)−2d, which meets the requirement of Proposition 3.8 (3).
+Case 3.2.2: assume min(|xi −xj|T, |vi −vj|) ≥ε1/(8d) for i ̸= j ∈{1, 7, 10}, and
+inf
+|t|≤| log ε|C∗|x1 −x7 −t(v1 −v7)|T ≤ε1/(8d).
+(4.6)
+In this case we will cut {m+
+1 , m0, p} into a {33A}-component {m+
+1 , m0} (which has excess εd−1(ε∗)−d by
+Proposition 3.7 (3)) and a {2}-component {p}.
+Note that ze1 and ze7 are respectively equal to ze′
+1 and ze′
+7 where e′
+1 and e′
+7 are two free ends at elementary
+components X and Y cut before {m+
+1 , m0, p} (cf. the pairing between free and fixed ends in Definition 2.4). We
+may assume all the components cut before {m+
+1 , m0, p} are {3}-components (with only one {4}-component),
+otherwise we must have another {33A}-component which is already acceptable as in Case 2 above; moreover
+we must have X ̸= Y because no atom can be adjacent to both m+
+1 and m0.
+We may assume that X is cut before Y, and let the fixed end at Y be f7 which corresponds to a free end
+f ′
+7 in a component Z cut before Y. Note that f ′
+7 ̸= e′
+1 though it is possible that Z = X. Let |ve′
+1 −vf ′
+7| ∼µ′
+with ε1/(8d) ≲µ′ ≲1 (with ∼replaced by ≲if µ′ = ε1/(8d)), then by Proposition 3.7 (2) we know that Y has
+excess ε1/(8d)(µ′)−1 and either X or Z has excess µ′. Putting together, we get total excess εd−1+1/(8d)(ε∗)−d,
+which meets the requirement of Proposition 3.8 (3).
+Case 3.2.3: assume min(|xi −xj|T, |vi −vj|) ≤ε1/(8d) for i ̸= j ∈{1, 7, 10}. In this case, using this
+smallness condition and arguing in the same way as in Case 3.2.2 above, we can also get another component
+of excess ε1/(8d) and the same conclusion holds. This completes the proof.
+□
+Proposition 4.17. Let P be the set of all particle lines of M. Then Proposition 4.14 is true, if |P1| ̸= 3, or
+|P2| ̸= 3, or P1 ∪P2 ̸= P.
+Proof. By Proposition 4.16 we may assume each of A1 and A2 has a canonical cycle with bottom atom m+
+1
+and m+
+2 respectively (in particular |P1| ≥3 and |P2| ≥3). We may assume the dimension d = 3 (the case
+d = 2 is much easier), so it would suffice to get excess ε2+1/(10d). We consider three cases.
+Case 1: assume P1 ∪P2 ̸= P, say particle line q ∈P\(P1 ∪P2). In this case we cut A1 ∪A2 ∪{n0} as
+
+42
+YU DENG, ZAHER HANI, AND XIAO MA
+free from M, and then cut A1 as free from A1 ∪A2 ∪{n0}. Note that A1 has no fixed end, A2 ∪{n0} has
+exactly one free end, and each of them has a canonical cycle. We then cut both sets using UP; since each
+set has no deg 2 atom, at most one deg 3 atom and a cycle, by the same proof of Proposition 4.2 (2), for
+each of them we can get a {33A}-component Xj such that the two fixed ends at Xj match the two free ends
+at single-molecule ({3}- or {4}-) components Yj and Zj cut before Xj (note that it is allowed that Yj = Zj).
+Let (x1, v1) and (x7, v7) be the vectors associated with these two fixed ends, and assume |v1 −v7| ∼µ for
+some ε ∼µ ≲1 (with ∼replaced by ≲if µ = ε), then by Proposition 3.7 (2)–(3) we know that Xj has excess
+ε · µ−1 and either Yj or Zj has excess µ. Putting together we already get excess ε2.
+Next, after cutting A1 ∪A2 ∪{n0} as free, we cut all the remaining deg 2 atoms in M as free, until M
+has no more deg 2 atoms. Note that in the whole process MU has no top fixed end, and MD has no bottom
+fixed end, and all the atoms that have been cut only belong to particle lines in P1 ∪P2. We then apply UP
+to MU and apply DOWN to MD but with the twist that when the m chosen in Definition 4.1 (3) has deg
+3 and a child m−in MD of deg 3, then we cut {m, m−} as a {33A}-atom. Since at this time MD has no deg
+2 atom, and MD will have deg 2 atoms one all atoms in MU have been cut (since MD intersects the particle
+line q ∈P\(P1 ∪P2), and any highest atom in MD will become deg 2), we conclude that this application of
+UP must produce another {33A}-atom, which has excess ε1/(8d). This leads to total excess ε2+1/(8d) that
+meets the requirement of Proposition 3.8 (3).
+Below, with Case 1 proved, we can assume P1∪P2 = P, and (say) |P1| ≥4. Recall A1 contains a canonical
+cycle with bottom atom m+
+1 and some top atom r; now choose a canonical cycle C in A1 such that its bottom
+atom pbot is an ancestor of m+
+1 , the top atom ptop is a descendant of r, and the value of |tptop −tpbot| is the
+smallest. Under this assumption, it is easy to see that any atom that is both a descendant of an atom in C
+and an ancestor of an atom in C must itself belong to C. Now we consider two remaining cases.
+Case 2: assume C is not a triangle. In this case we cut A1 ∪A2 ∪{n0} as free from M, then cut A1 as
+free from A1 ∪A2 ∪{n0}, then cut C as free from A1. By the same proof in Case 1 above, we get total
+excess ε from A2 ∪{n0}. Moreover, by the properties of C stated above, we can divide A1\C into two sets
+A′
+1 and A′′
+1 (for example by choosing A′′
+1 as the set of all descendants of atoms in C) such that (i) no atom
+in A′′
+1 is parent of atom in A′
+1 and (ii) A′
+1 has no top fixed end, and A′′
+1 has no bottom fixed end or full
+component. We then deal with A1\C by cutting A′′
+1 using DOWN and then cutting A′
+1 using UP, and deal
+with M\(A1 ∪A2 ∪{n0}) as in Case 1.
+Finally, we consider C. Choose the top atom p = ptop and a child q of it, and consider the two cases
+(by inserting cutoff functions) when |tp −tq| ≥ε1/(8d) or when |tp −tq| ≤ε1/(8d). In the first case we
+start by cutting pbot and cut {p, q} as the final {33A}-component, so by Proposition 3.7 (3) we get excess
+ε3/2. in the second case we start by cutting p and the cutting q as a {3}-component, then proceed with
+the rest of C and get a {33A}-component. By the same proof as in Case 1 above, we get total excess ε for
+the {33A}-component and one previous {3}-component, however, the restriction |tp −tq| ≤ε1/(8d) provides
+excess ε1/(8d) at q which makes the total excess ε1+1/(8d). Combining with A2 ∪{n0} we get total excess
+ε2+1/(8d), which meets the requirement of Proposition 3.8 (3).
+Case 3: assume C is a triangle. Consider all the atoms that are parent or child of two atoms in C, and
+subsequent atoms that are parent or child of two chosen atoms, and so on. As seen in the proof of Lemma
+4.13, these atoms form a set of triangles piled up against each other. Let this set of atoms (including C)
+be C1; note that all these atoms only belong to three particle lines (say in a set P3). There are then a few
+sub-cases.
+Case 3.1: assume A1\C1 is a forest with each component having exactly one bond connected to C1. In
+this case, recall that A1 contains a canonical cycle with bottom atom m+
+1 , which means that m+
+1 has two
+paths reaching some atom ptop by iteratively taking parents; since each component of A1\C1 is a tree and
+has only one bond connected to C1, it is clear that we must have m+
+1 ∈C1.
+Case 3.1.1: assume n−
+1 ̸∈C1 (cf. Proposition 4.15). In this case we first cut A1 ∪A2 ∪{m0, n0} as free
+from M and cut its complement using UP and DOWN as before. Then we cut C1 as free; since C1 contains
+a triangle, by the same proof in Case 1 we get total excess ε. Then we cut A2 ∪{m0} as free; note that it
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+43
+has only one fixed end and a canonical cycle, so by the same proof in Case 1 we again get total excess ε.
+Finally, note that n0 is connected to exactly one atom in A1\C1 which belongs to a unique tree T in A1\C1,
+and T ∪{n0} will have two deg 3 atoms (and no deg 2 atoms). We then get another {33A}-component by
+Proposition 4.2 (1) which has excess ε1/(8d). This makes total excess ε2+1/(8d) that meets the requirement
+of Proposition 3.8 (3).
+Case 3.1.2: assume n−
+1 ∈C1. In this case we first cut C1 as free, and then cut A2 ∪{n0} as free; by similar
+arguments as above, we can get excess ε for components within C1 and the same within A2 ∪{n0}. After
+this, we cut all the deg 2 atoms in M (which includes m0) until no more deg 2 atom is left. Similar to the
+proof of Case 1, note that in this process A1\C1 remains the forest with each tree having only one fixed end,
+that MU\A1 has no top fixed end, and MD has no bottom fixed end. Moreover all the atoms that have been
+cut only belong to particle lines in P2 ∪P3. Since P1 ̸= P3, we can choose a particle line q ∈P1\P3.
+Then, we cut all the trees forming A1\C1 into {3}-components, and apply UP to the rest of MU and
+apply DOWN to MD, but with the twist described in Case 1 in the whole process. Since MD will have
+deg 2 atoms once all atoms in MU have been cut (since MD intersects the particle line q ∈P1\P3, and any
+highest atom in MD will become deg 2), the same proof then guarantees another {33A}-component which
+has excess ε1/(8d). This makes total excess ε2+1/(8d) that meets the requirement of Proposition 3.8 (3).
+Case 3.2: finally, assume A1\C1 is not as desctribed in Case 3.1. In this case we first cut A1 ∪A2 ∪{n0}
+as free from M and treat its complement as before. Then we cut A1 as free and cut A2 ∪{n0} as before
+to get excess ε, so now we only need to deal with A1. We cut C1 as free and get excess ε as above; for
+A1\C1, we can cut it into {2}-, {3}- and {33A}-components in the same way as in Lemma 4.13. Since at
+least one component of A1\C1 has a cycle or two deg 3 atoms by assumption, this procedure also provides
+at least one more {33A}-component which has excess ε1/(8d). This makes total excess ε2+1/(8d) that meets
+the requirement of Proposition 3.8 (3). This finishes the proof in all cases.
+□
+Finally, with Propositions 4.16 and 4.17, we can now prove Proposition 4.14.
+Proof of Proposition 4.14. By Propositions 4.16 and 4.17, we may assume A1 and A2 each has a cycle, and
+|P1| = |P2| = 3 and P1 ∪P2 = P (so |P| = 6). Now choose a lowest atom q0 in A1 (which does not have a
+child in MU); by the same procedure as in Proposition 4.15 (with m0 replaced by q0 and the roles of MU and
+MD reversed), we can define (P ′
+1, P ′
+2) and (A′
+1, A′
+2) associated with q. Again by Propositions 4.16 and 4.17,
+we may assume A′
+1 and A′
+2 each has a cycle, and |P ′
+1| = |P ′
+2| = 3 and P ′
+1 ∪P ′
+2 = P. Let p′
+1 and p′
+2 be the
+two particle lines containing q0, then by Proposition 4.15 we know p′
+1, p′
+2 ∈P1, while p′
+1 ∈P ′
+1 and p′
+2 ∈P ′
+2.
+From the above, we know that {|P1 ∩P ′
+1|, |P1 ∩P ′
+2|} = {1, 2}. Note also that the number of bonds between
+Aj and A′
+k is also equal to |Pj ∩P ′
+k| (because each such bond corresponds to a unique particle line that
+belongs to Pj ∩P ′
+k), so we may assume there is exactly one bond between A1 and A′
+1, and exactly two
+bonds between A1 and A′
+2. Now we cut as free A1, then A′
+1, then A′
+2 in this order. After these cuttings, we
+know that MU has no top fixed end and no full component, and MD has no bottom fixed end and no full
+component, so we may cut MU using UP and MD using DOWN.
+It remains to cut A1, A′
+1 and A′
+2 into elementary components to meet the requirement in Proposition 3.8
+(3). Since A1 has no fixed end and A′
+1 has one fixed end, by the same proof as in Proposition 4.17 Case 1,
+we get total excess ε for each of them. Finally, note that A′
+2 has two fixed ends, so it either has no deg 2
+atom or has only one deg 2 atom. In the first case we get a {33A}-component with A′
+2 by Proposition 4.2
+(1); in the second case, we also get a {33A}-component by applying Proposition 4.2 (1) after cutting this deg
+2 atom. In any case we get one more {33A}-atom which has excess ε1/(8d), leading to total excess ε2+1/(8d),
+which meets the requirement of Proposition 3.8 (3). This finishes the proof of Proposition 4.14.
+□
+5. Proof of Theorem 1
+In this section we present the proof of Theorem 1. Most parts of the proof are identical to the corresponding
+Rd case proof in [26], but with (i) the elementary molecule estimates in Section 9.1 in [26] replaced by those
+in Section 3.1, (ii) the arguments in Section 13 in [26] replaced by those in Section 4, and (iii) a few isolated
+
+44
+YU DENG, ZAHER HANI, AND XIAO MA
+adjustments in Sections 10–11 in [26] concerning double bonds and their generalizations (double ov-segments)
+involving O-atoms. Below we will provide an overview of the proof in [26], with explanations at each place
+where nontrivial adjustment is needed. For convenience, all section and proposition etc. numbers below refer
+to those in [26], except those italized which come from this paper.
+Part 1: Cluster forest expansions. This corresponds to Sections 3–4. Here, in the definition of the
+modified (Definition 3.1), extended (Definition 3.5) and truncated dynamics (Definition 3.7), we obviously
+replace |xM
+i (t) −xM
+j (t)| by |xM
+i (t) −xM
+j (t)|T etc., and keep the rest the same. In this way, all the proofs in
+Sections 3–4 carry out to the periodic case, with the main results (such as Propositions 4.17 and 4.21) being
+unaffected.
+Then, we can reduce Theorem 1 in this paper to Propositions 5.1–5.4 as in Sections 3–4; note also that
+Proposition 5.1 can be proved in the same way as in Section 5.3.
+Part 2: Molecules. This corresponds to Sections 6–8. Here all the main results (such as Proposition 7.8)
+remain unchanged, and the proof is essentialy identical (of course, with the necessary notational adjustments
+corresponding to the torus case). The only difference is that, in the proof of Proposition 7.8, the “=” sign
+in equation (7.8) should be replaced by “≥” to account for the possibilities that two linear trajectories of
+particles can collide or overlap for more than one time. This however does not affect the proof of Proposition
+7.8, and the rest of Sections 6–8 also stay the same.
+In this way, we can then reduce Proposition 5.3 to Proposition 7.11 with the same proof in Sections 6.4
+and 7.3.
+Part 3: Integral estimates. This corresponds to Section 9. Here the results and proof in Section
+9.2 carry out in the same way without any change. The estimates for elementary molecules in Section 9.1
+(together with the notions of good and normal molecules etc. in Section 9.3) are now replaced by those in
+Sections 3.1–3.2 in this paper. Note that the estimates in Section 9.1 essentially form a subset of those in
+Section 3.1 in this paper, and the proof of Proposition 7.11 in Section 9.3 only require the use of this subset
+(of course with suitable adaptations, plus a few extra results concerning double bonds, such as Proposition
+3.2 (4)–(5) in this paper).
+In this way, we can then reduce Proposition 7.11 to Proposition 9.7 with the same proof in Section 9.3.
+Part 4: The algorithm. This corresponds to Sections 10–11, which proves Proposition 9.7. Here the
+same proof in Sections 10–11 carry out without any change, except at places which involve double bonds
+and their generalizations with O-atoms. These (nontrivial) adjustments include:
+(1) The proof of Proposition 10.2 (1). In the C-atom only case, this is explained in the proof of Proposi-
+tion 4.2 (1) in this paper. In the case involving O-atoms, we only need to replace the double bond by
+its generalization involving O-atoms, namely the double ov-segment, which is defined as two atoms
+connected by two ov-segments (i.e. paths formed by serial edges at O-atoms, see Definition 8.2)
+along two different particle lines. In this case the condition (⋆) is replaced by
+(△) p and m are connected by a double ov-segment.
+This still leads to a good component by Definition 3.5 (5) and (9) in this paper, and the rest of the
+proof then goes in the same way as Proposition 4.2 (1) in this paper.
+(2) The proof of Proposition 10.2 (2). There is only one case that requires adjustment, namely when
+e′
+1 and e′
+2 are serial at some O-atom, where (e′
+1, e′
+2) are the two free ends that correspond to the
+two fixed ends (e1, e2) at a {33A}-component generated in the cutting process. But in this case,
+the two atoms in this {33A}-component must satisfy (△), which again leads to a good component
+by Definition 3.5 (5) and (9) in this paper, after cutting the {33A}-component into a {3}- and a
+{2}-component. The rest of the proof then goes in the same way as Proposition 4.2 (2) in this paper.
+(3) The proof of Proposition 10.9. Here, for each component A of MD that contains a cycle, we consider
+the first atom n ∈A that has deg 2 when it is cut, and the atom p which is cut in a cutting operation
+that turns n into deg 2. If p and n are not connected by a double ov-segment, then the same proof
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+45
+carries out and implies that p must belong to a {33A}-component which can be treated as good; if
+p and n are connected by a double ov-segment as in (△), then it is easy to see that p must belong to
+either a {33A}- or a good {3}- or {4}-component by Definition 3.5 (5) and (9) in this paper. The
+rest of the proof then goes in the same way.
+(4) The proof of Proposition 11.2. Here the only place that needs adjustment is when a cutting operation
+in Definition 11.1 (2)–(4) breaks two ov-segments σp and σp′ (where σp are maximal ov-segments
+containg atoms in both MU and MD, and p is the particle line containing σp), such that p ∼p′ in
+the sense that σp and σp′ intersect at an atom n ∈MD. In this case m and n must be connected by
+a double ov-segment as in (△) (where m is the atom cut in this cutting operation), which implies
+that m must belong to either a {33A}- or a good {3}- or {4}-component by Definition 3.5 (5) and
+(9) in this paper. The rest of the proof then goes in the same way.
+In this way, we can finish the proof of Proposition 9.7, and thus Proposition 5.3, as in Sections 10–11.
+Part 5: Asymptotics for f A. This corresponds to Section 12, which proves Proposition 5.2. Here the
+same proof in Section 12 carry out without any change, except at the very end of the proof of Proposition
+12.1 where we apply the DOWN algorithm to obtain a lower bound on the number of {33A}- (and good)
+components; here again extra argument is needed in the case of a double bond or double ov-segment, but
+these are essentially the same as those discussed in Part 4 above, so we omit the details.
+In this way, we can finish the proof of Proposition 5.2 as in Section 12.
+Part 6: The algorithm for f err
+s . This corresponds to Section 13, which proves Proposition 5.4. Here,
+he same arguments in Section 13.1–13.2 carry out, which allows to reduce Proposition 5.4. to the counterpart
+of Proposition 13.1, which is Proposition 3.8 in this paper. The proof in Section 13.3 is then replaced by
+those in Section 4 (Sections 4.1–4.2) in this paper; note that it is in this part that we are using the extra
+estimates in Section 3.1 in this paper that do not correspond to Section 9.1.
+In this way we can finish the proof of Proposition 5.4 and thus Theorem 1 in this paper, under the
+assumption that all parameters (such as L and C∗
+j etc. in Definition 2.2) are viewed as constants independent
+of ε. For the quantitative version of this main result with the log log upper bound, see Part 7 below.
+Part 7: the iterated log upper bound. Finally, we explain the reason for the upper bound (log | log ε|)1/2
+in Theorem 1 in this paper. Recall that in [26], the final time tfin, the norms A (and B0 and B) of the Boltz-
+mann solution, and (if applicable) the collision rate α are treated as constants independent of ε. This implies
+that the number of layers L (see Definition 2.2 (1)) and all the quantities C∗
+j and C∗(see Definition 2.2 (2))
+are also treated as constants independent of ε. Now, in this paper, we need to analyze how these quantities
+are allowed to depend on ε, as follows:
+(1) The choice of L. We choose the number of layers L = κ·(log | log ε|)1/2 for sufficiently small constant
+κ depending only on (β, d), so the length of each layer is τ = tfin · L−1. As such, for each molecule
+M with atom set M, the contribution of collisions that are not recollisions to the integral expression
+associated with M has size (recall that C is absolute constant depending only on (β, d))
+(Cα)|M| · (1 + A)|M| · τ |M| ≤
+ C · max(1, α) · max(1, A) · max(1, tfin) · L−1|M|
+(5.1)
+(see the proof of Proposition 7.11 in Section 9.3), which is convergent thanks to our choice of L and
+(1.16) in this paper, provided that the implicit constant there is small enough depending on κ.
+(2) The choice of Aℓand Λℓ(see Definition 2.2 (3)). Here we set
+AL = | log ε|;
+Λℓ= A10d
+ℓ
+,
+Aℓ−1 = Λ10d
+ℓ
+.
+(5.2)
+Clearly these parameters are bounded by
+Aj, Λj ≤(| log ε|)(10d)2L ≤| log ε|C∗
+(5.3)
+using the notation for C∗in Remark 3.1 in this paper.
+
+46
+YU DENG, ZAHER HANI, AND XIAO MA
+(3) The choice of C∗
+j (see Definition 2.2 (2)). Basically we set C∗
+1 to be a large absolute constant and
+each C∗
+j to be large enough depending on C∗
+j−1; however some caution is needed here. Note that
+in the proof of Proposition 10.10 and the layer selection process (Definition 10.12 and Proposition
+10.13), we have used the assumption that
+C∗
+10 ≫(C∗
+7)L,
+C∗
+6 ≫(C∗
+5)ΓL,
+(5.4)
+where Γ is an absolute constant depending only on d; see equations (10.9), (10.12), (10.18), (10.20),
+and the arguments in the proof of Propositions 10.10 and 10.13. Note that L is the total number of
+layers and ΓL is the total number of thin layers after the layer refinement process in Secion 10.3. For
+the other j, by examining the proof in [26], we can set C∗
+j+1 = (C∗
+j )C for some absolute constant C.
+As such, with our choice of L, it is easy to see that all the C∗
+j are bounded above by
+C∗
+j ≤CCΓL2 ≤C∗
+(5.5)
+using the notation for C∗in Remark 3.1 in this paper.
+By examining the proofs in [26], we can verify that (5.1), (5.3) and (5.5) are the only estimates we need
+to carry out these proofs quantitatively, with adjustments in Parts 1–6 above. This then allows to prove
+Theorem 1 (under the quantitative assumption (1.16)) in this paper, With the above choice of parameters.
+References
+[1] R.K. Alexander. The infinite hard sphere system. Ph.D.Thesis, Department of Mathematics, University of California at
+Berkeley (1975).
+[2] C. Bardos, F. Golse, C.D. Levermore: Fluid Dynamic Limits of the Boltzmann Equation I, J. Stat, Phys. 63 (1991),
+323–344.
+[3] C. Bardos, F. Golse, C.D. Levermore: Fluid Dynamic Limits of Kinetic Equations II: Convergence Proofs for the Boltzmann
+Equation. Comm. Pure & Appl. Math 46 (1993), 667–753.
+[4] C. Bardos, S. Ukai: The classical incompressible Navier-Stokes limit of the Boltzmann equation. Math. Models and Methods
+in the Appl. Sci. 1 (1991), 235–257.
+[5] T. Bodineau, I. Gallagher, L. Saint-Raymond. The Brownian motion as the limit of a deterministic system of hard-spheres.
+Inventiones mathematicae, 1-61 (2016).
+[6] T. Bodineau, I. Gallagher, L. Saint-Raymond. From hard sphere dynamics to the Stokes-Fourier equations: an L2 analysis
+of the Boltzmann-Grad limit. Annals of PDE, 3 (2017).
+[7] T. Bodineau, I. Gallagher, L. Saint-Raymond. Derivation of an Ornstein-Uhlenbeck process for a massive particle in a
+rarified gas of particles. Ann. IHP 19, Issue 6, 1647–1709 (2018)
+[8] T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella. One-sided convergence in the Boltzmann-Grad limit. Ann.
+Fac. Sci. Toulouse Math. (6)27 (2018), no.5, 985–1022.
+[9] T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella. Cluster expansion for a dilute hard sphere gas dynamics.
+J. Math. Phys. 63 (2022), no. 7, Paper No. 073301, 26 pp.
+[10] T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella. Statistical dynamics of a hard sphere gas: fluctuating
+Boltzmann equation and large deviations. Ann. of Math. (2) 198 (2023), no. 3, 1047–1201.
+[11] T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella. Long-time correlations for a hard-sphere gas at equilibrium.
+Comm. Pure Appl. Math. 76 (2023), no. 12, 3852–3911.
+[12] T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella. Dynamics of dilute gases: a statistical approach. EMS
+Press, Berlin, 2023, 750–795.
+[13] T. Bodineau, I. Gallagher, L. Saint-Raymond and S. Simonella. Long-time derivation at equilibrium of the fluctuating
+Boltzmann equation. Ann. Probab. 52 (2024), no. 1, 217–295.
+[14] L. Boltzmann, Weitere Studien uber das Warme gleichgenicht unfer Gasmolakular. Sitzungs-berichte der Akademie der
+Wissenschaften 66 (1872), 275–370. Translation: Further studies on the thermal equilibrium of gas molecules, in Kinetic
+Theory 2, 88–174, Ed. S.G. Brush, Pergamon, Oxford (1966).
+[15] L. Boltzmann, Lecons sur la th´eorie des gaz, Gauthier-Villars (Paris, 1902-1905). R´e-´edition Jacques Gabay, 1987.
+[16] D. Burago, S. Ferleger and A. Kononenko. Uniform Estimates on the Number of Collisions in Semi-Dispersing Billiards.
+Ann. of Math. 147 (1998), no. 3, 695–708.
+[17] R. E. Caflisch. The fluid dynamic limit of the nonlinear Boltzmann equation. Comm. Pure Appl. Math. 33 (1980), 651–666.
+[18] E. Cercignani. On the Boltzmann equation for rigid spheres. Transport Theory and Statistical Physics 2, 211-225, (1972).
+[19] E. G. D. Cohen and T. J. Murphy. Maximum number of collisions among identical hard spheres. J. Sta. Phys. 71 (1993),
+no. 5–6, 1063–1080.
+
+HILBERT’S SIXTH PROBLEM: DERIVATION OF FLUID EQUATIONS VIA BOLTZMANN’S KINETIC THEORY
+47
+[20] A. De Masi, R. Esposito and J. L. Lebowitz. Incompressible Navier-stokes and Euler limits of the Boltzmann equation.
+Comm. Pure Appl. Math. 42 (1989), no.8, 1189–1214.
+[21] Y. Deng and Z. Hani. On the derivation of the wave kinetic equation for NLS. Forum of Math. Pi. 9 (2021), e6.
+[22] Y. Deng and Z. Hani. Full derivation of the wave kinetic equation. Invent. Math. 233 (2023), no. 2, 543–724.
+[23] Y. Deng and Z. Hani. Propagation of chaos and higher order statistics in wave kinetic theory. J. Eur. Math. Soc. (JEMS),
+to appear.
+[24] Y. Deng and Z. Hani. Derivation of the wave kinetic equation: full range of scaling laws. arXiv:2301.07063.
+[25] Y. Deng and Z. Hani. Long time justification of wave turbulence theory. arXov:2311.10082.
+[26] Y. Deng, Z. Hani and X. Ma. Long time derivation of the Boltzmann equation from hard sphere dynamics. arXiv:2408.07818.
+[27] R. J. DiPerna and P. L. Lions. On the Cauchy problem for Boltzmann equations: global existence and weak stability. Ann.
+of Math. (2) 130 (1989), no. 2, 321–366.
+[28] I. Gallagher, L. Saint-Raymond and B. Texier. From Newton to Boltzmann: hard spheres and short-range potentials.
+Zurich Advanced Lectures in Mathematics Series, vol. 18. EMS, Lewes (2014).
+[29] I. Gallagher and I. Tristani. On the convergence of smooth solutions from Boltzmann to Navier-Stokes. Ann. Henri Lebesgue
+3 (2020), 561–614.
+[30] F. Golse and L. Saint-Raymond. The Navier-Stokes limit of the Boltzmann equation for bounded collision kernels. Invent.
+Math. 155 (2004), 81–161.
+[31] H. Grad, Principles of the kinetic theory of gases. Handbuch Physik, 12 , Springer (1958) pp. 205–294.
+[32] Y. Guo. Boltzmann diffusive limit beyond the Navier-Stokes approximation. Comm. Pure Appl. Math. 59 (2006), no. 5,
+626–687.
+[33] Y. Guo. Bounded solutions for the Boltzmann equation. Quart. Appl. Math. 68 (2010), no. 1, 143–148.
+[34] Y. Guo, J. Jang and N. Jiang. Local Hilbert expansion for the Boltzmann equation. Kinetic and Related Models 2 (2009),
+no. 1, 205–214.
+[35] D. Hilbert. Mathematical Problems. Bulletin of the American Mathematical Society 8 (1901), 437–479.
+[36] D. Hilbert. Begr¨undung der kinetischen Gastheorie. Math. Ann.72 (1912), 562–577.
+[37] Reinhard Illner and Mario Pulvirenti. Global validity of the Boltzmann equation for a two-dimensional rare gas in vacuum.
+Comm. Math. Phys. 105 (1986), no. 2, 189–203.
+[38] R. Illner and M. Pulvirenti. Global validity of the Boltzmann equation for two- and three-dimensional rare gas in vacuum:
+Erratum and improved result. Comm. Math. Phys. 121 (1989), no. 1, 143–146.
+[39] N. Jiang, Y. Luo and S. Tang. Compressible Euler limit from Boltzmann equation with complete boundary condition in
+half-space. arXiv:2104.11964, 2021.
+[40] Mark Kac. Foundations of Kinetic Theory. Proceedings of The third Berkeley symposium on mathematical statistics and
+probability 3 (1956), 171–197.
+[41] F. King, BBGKY hierarchy for positive potentials, Ph.D. dissertation, Dept. Mathematics, Univ. California, Berkeley,
+1975.
+[42] O.E. Lanford, Time evolution of large classical systems, Lect. Notes in Physics 38, J. Moser ed., 1–111, Springer Verlag
+(1975).
+[43] P.-L. Lions, N. Masmoudi: From Boltzmann Equation to the Navier-Stokes and Euler Equations I. Archive Rat. Mech. &
+Anal. 158 (2001), 173–193.
+[44] P.-L. Lions, N. Masmoudi: From Boltzmann Equation to the Navier-Stokes and Euler Equations II, Archive Rat. Mech. &
+Anal. 158 (2001), 195–211.
+[45] J. Marklof and A. Strombergsson. The Boltzmann-Grad limit of the periodic Lorentz gas. Annals of Mathematics 174
+(2011), 225–298.
+[46] K. Matthies and F. Theil. A Semigroup Approach to the Justification of Kinetic Theory. SIAM Journal on Mathematical
+Analysis, Vol. 44, Iss. 6 (2012).
+[47] S. Mischler and C. Mouhot. Kac’s program in kinetic theory. Invent. Math. 193, no. 1, 1–147 (2013).
+[48] T. Nishida. Fluid dynamical limit of the nonlinear Boltzmann equation to the level of the compressible Euler equation.
+Comm. Math. Phys. 61 (1978), 119–148.
+[49] S. Olla, S.R.S. Varadhan, and H.-T. Yau. Hydrodynamical limit for a Hamiltonian system with weak noise. Comm. Math.
+Phys. 155, no. 3, 523–560 (1993).
+[50] M. Pulvirenti and S. Simonella. The Boltzmann-Grad limit of a hard sphere system: analysis of the correlation error.
+Inventiones Math. 207 (2017), 1135–1127.
+[51] M. Pulvirenti, S. Simonella. A Brief Introduction to the Scaling Limits and Effective Equations in Kinetic Theory. In:
+Albi, G., Merino-Aceituno, S., Nota, A., Zanella, M. (eds) Trails in Kinetic Theory. SEMA SIMAI Springer Series, vol
+25. Springer, Cham 2021.
+[52] F. Rezakhanlou. Boltzmann-Grad Limits for Stochastic Hard Sphere Models. Comm. Math. Physics, Volume 248, pages
+553–637, (2004).
+[53] L. Saint-Raymond. Hydrodynamic limits of the Boltzmann equation. Lecture Notes in Mathematics. Springer-Verlag Berlin
+Heidelberg 2009.
+
+48
+YU DENG, ZAHER HANI, AND XIAO MA
+[54] H. Spohn, Large scale dynamics of interacting particles, Texts and Monographs in Physics, vol. 174, Springer, 1991, xi+342
+pages. 17 (1977), no.6, 385–412.
+[55] S. Ukai. On the existence of global solutions of mixed problem for non-linear Boltzmann equation. Proc. Japan Acad. 50
+(1974), 179–184.
+[56] S. Ukai and T. Yang, Mathematical theory of the Boltzmann equation, Lecture Notes Series, vol. 8, Liu Bie Ju Center for
+Mathematical Sciences, City University of Hong-Kong, 2006.
+Department of Mathematics, University of Chicago, Chicago, IL, USA
+Email address: yudeng@uchicago.edu
+Department of Mathematics, University of Michigan, Ann Arbor, MI, USA
+Email address: zhani@umich.edu
+Department of Mathematics, University of Michigan, Ann Arbor, MI, USA
+Email address: mxiao@umich.edu
