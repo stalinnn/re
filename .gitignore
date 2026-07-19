@@ -20,3 +20,8 @@ ENV/
 Thumbs.db
 *.tmp
 ~$*
+
+# 演示/网页文件不纳入版本控制
+*.pptx
+*.ppt
+*.html
