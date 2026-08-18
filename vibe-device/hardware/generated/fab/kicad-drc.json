@@ -1,0 +1,534 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-08-18T12:48:51",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.5",
+    "schematic_parity": [
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Polarized capacitor')",
+            "items": [
+                {
+                    "description": "封装 C1",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 27.0
+                    },
+                    "uuid": "af33ff22-3987-5d48-9901-702589fa7cf4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Unpolarized capacitor')",
+            "items": [
+                {
+                    "description": "封装 C2",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 21.5
+                    },
+                    "uuid": "01dd0536-e418-5e1e-b012-70a44f52996d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Resettable fuse, polymeric positive temperature coefficient')",
+            "items": [
+                {
+                    "description": "封装 F1",
+                    "pos": {
+                        "x": 37.5,
+                        "y": 22.0
+                    },
+                    "uuid": "2c114a26-9b7f-5903-9253-f41fde808023"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+            "items": [
+                {
+                    "description": "封装 J1",
+                    "pos": {
+                        "x": 44.0,
+                        "y": 30.0
+                    },
+                    "uuid": "8a8f9803-bbec-5cdc-bf70-7153e11dd774"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "焊盘网络 (LED_NEG) 与原理图 (Net-(J1-Pin_2)) 指定的网络不匹配",
+            "items": [
+                {
+                    "description": "J1 的PTH 焊盘 2 [LED_NEG]",
+                    "pos": {
+                        "x": 45.25,
+                        "y": 30.0
+                    },
+                    "uuid": "316c0031-7003-5108-9ad9-9d8569194156"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'N-MOSFET transistor, gate/source/drain')",
+            "items": [
+                {
+                    "description": "封装 Q1",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 33.5
+                    },
+                    "uuid": "2fa801ee-3467-57e7-bcc5-2c067448399e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "焊盘网络 (LED_NEG) 与原理图 (Net-(J1-Pin_2)) 指定的网络不匹配",
+            "items": [
+                {
+                    "description": "F.Cu 上 Q1 的焊盘 3 [LED_NEG]",
+                    "pos": {
+                        "x": 35.0,
+                        "y": 33.5
+                    },
+                    "uuid": "d3e9128b-f1d4-5634-aec8-9a23a83a99dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Resistor')",
+            "items": [
+                {
+                    "description": "封装 R1",
+                    "pos": {
+                        "x": 21.0,
+                        "y": 25.5
+                    },
+                    "uuid": "bc7fbd07-22f9-5978-b725-ed9ce92e1d36"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "焊盘网络 (LED_GATE) 与原理图 (Net-(U1-D6)) 指定的网络不匹配",
+            "items": [
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [LED_GATE]",
+                    "pos": {
+                        "x": 19.95,
+                        "y": 25.5
+                    },
+                    "uuid": "b9e32310-0504-588e-a421-3386b8dc656f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Resistor')",
+            "items": [
+                {
+                    "description": "封装 R2",
+                    "pos": {
+                        "x": 27.5,
+                        "y": 31.0
+                    },
+                    "uuid": "1c73dcea-1e43-553e-b8aa-1bb60181027f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'USB-C powered controller module on socket headers')",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D0-Pad1)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 1 [<no net>]",
+                    "pos": {
+                        "x": 32.62,
+                        "y": 2.88
+                    },
+                    "uuid": "303d7c97-6905-54eb-93c4-7010df21b636"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D2-Pad3)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 3 [<no net>]",
+                    "pos": {
+                        "x": 27.54,
+                        "y": 2.88
+                    },
+                    "uuid": "cd5a323b-a931-531a-b129-23009df37a9b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D3-Pad4)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 4 [<no net>]",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 2.88
+                    },
+                    "uuid": "5b20945b-2813-5542-88cc-c5746d4839da"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D4-Pad5)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 5 [<no net>]",
+                    "pos": {
+                        "x": 22.46,
+                        "y": 2.88
+                    },
+                    "uuid": "428f1be9-ea26-5173-a4fb-ed635805603e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D5-Pad6)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 6 [<no net>]",
+                    "pos": {
+                        "x": 19.92,
+                        "y": 2.88
+                    },
+                    "uuid": "9fdc3f18-371e-5b9e-8707-03804d397a7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘网络 (LED_GATE) 与原理图 (Net-(U1-D6)) 指定的网络不匹配",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 7 [LED_GATE]",
+                    "pos": {
+                        "x": 17.38,
+                        "y": 2.88
+                    },
+                    "uuid": "4f933fe9-d88d-505d-b348-fd4ea561ce63"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D7-Pad8)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 8 [<no net>]",
+                    "pos": {
+                        "x": 17.38,
+                        "y": 18.12
+                    },
+                    "uuid": "ce29b44e-eb17-5059-96e8-5e99c15989f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D8-Pad9)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 9 [<no net>]",
+                    "pos": {
+                        "x": 19.92,
+                        "y": 18.12
+                    },
+                    "uuid": "9baf45ea-92e5-5891-994b-819c1ce43c72"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D9{slash}BOOT-Pad10)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 10 [<no net>]",
+                    "pos": {
+                        "x": 22.46,
+                        "y": 18.12
+                    },
+                    "uuid": "e60d935b-7d41-5624-8a21-0ebf91d09b59"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U1-D10-Pad11)) 指定的网络",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 11 [<no net>]",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 18.12
+                    },
+                    "uuid": "0708fe2e-5feb-507a-a21d-c63ea05889d7"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 19 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 15 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 20 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 16 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 17 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 18 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 22 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "未找到原理图中引脚 21 对应的焊盘",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.5
+                    },
+                    "uuid": "7d2ae642-cd85-5470-9706-37b5a0eb5231"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "字段 'Description' 不一致: (PCB: '', 原理图: 'Signal-named interface; verify physical pin order on purchased module')",
+            "items": [
+                {
+                    "description": "封装 U2",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 29.0
+                    },
+                    "uuid": "e99deddc-567d-58ad-bbb1-7a65bd5c2788"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U2-Pin_4-Pad4)) 指定的网络",
+            "items": [
+                {
+                    "description": "U2 的PTH 焊盘 4 [<no net>]",
+                    "pos": {
+                        "x": 8.46,
+                        "y": 29.0
+                    },
+                    "uuid": "a2bcd415-467d-5107-9f8e-bacc18428202"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "焊盘缺少原理图 (unconnected-(U2-Pin_5-Pad5)) 指定的网络",
+            "items": [
+                {
+                    "description": "U2 的PTH 焊盘 5 [<no net>]",
+                    "pos": {
+                        "x": 5.92,
+                        "y": 29.0
+                    },
+                    "uuid": "ce17d1d4-6441-5aaa-8791-96eb802fad8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "voice_lamp.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "封装 'MAX9814_Header_1x05_P2.54mm' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 U2",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 29.0
+                    },
+                    "uuid": "e99deddc-567d-58ad-bbb1-7a65bd5c2788"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+  "i2c_sda_gpio": 6,
+  "i2c_sda_net": "I2C_SDA",
+  "i2c_scl_gpio": 7,
+  "i2c_scl_net": "I2C_SCL",
+  "sensor_sample_interval_ms": 2000,
+  "display_update_interval_ms": 1000,
+  "temperature_decimal_places": 1,
+  "humidity_decimal_places": 0,
+  "serial_baud": 115200
+}

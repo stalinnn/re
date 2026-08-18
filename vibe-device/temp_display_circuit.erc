@@ -1,0 +1,4 @@
+ERC WARNING: Only one pin (PASSIVE pin 14/VBUS of XIAO-ESP32-C3-SMD/U1) attached to net +5V_USB.
+ERC INFO: 1 warnings found while running ERC.
+ERC INFO: 0 errors found while running ERC.
+

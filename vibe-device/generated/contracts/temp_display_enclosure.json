@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "source_pcb": "hardware/kicad/temp_display.kicad_pcb",
+  "pcb": {
+    "bounds_mm": [
+      0,
+      0,
+      60,
+      46
+    ],
+    "size_mm": [
+      60,
+      46,
+      1.6
+    ]
+  },
+  "mounting_holes": [
+    {
+      "ref": "H1",
+      "center_mm": [
+        4.0,
+        4.0
+      ],
+      "diameter_mm": 3.2
+    },
+    {
+      "ref": "H2",
+      "center_mm": [
+        56.0,
+        4.0
+      ],
+      "diameter_mm": 3.2
+    },
+    {
+      "ref": "H3",
+      "center_mm": [
+        4.0,
+        42.0
+      ],
+      "diameter_mm": 3.2
+    },
+    {
+      "ref": "H4",
+      "center_mm": [
+        56.0,
+        42.0
+      ],
+      "diameter_mm": 3.2
+    }
+  ],
+  "placements": {
+    "C1": {
+      "center_mm": [
+        15,
+        8
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "100nF"
+    },
+    "H1": {
+      "center_mm": [
+        4,
+        4
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "H2": {
+      "center_mm": [
+        56,
+        4
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "H3": {
+      "center_mm": [
+        4,
+        42
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "H4": {
+      "center_mm": [
+        56,
+        42
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "R1": {
+      "center_mm": [
+        22,
+        37
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "2.2k"
+    },
+    "R2": {
+      "center_mm": [
+        30,
+        37
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "2.2k"
+    },
+    "U1": {
+      "center_mm": [
+        15,
+        21
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "Seeed XIAO ESP32-C3"
+    },
+    "U2": {
+      "center_mm": [
+        48,
+        30
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "Pin Header 1x04"
+    },
+    "U3": {
+      "center_mm": [
+        30,
+        30
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "Pin Header 1x04"
+    }
+  },
+  "interfaces": {
+    "display": {
+      "ref": "U3",
+      "center_mm": [
+        30.0,
+        33.81
+      ],
+      "opening_type": "top",
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "sensor": {
+      "ref": "U2",
+      "center_mm": [
+        48.0,
+        33.81
+      ],
+      "opening_type": "top",
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "usb_c": {
+      "ref": "U1",
+      "center_mm": [
+        15.0,
+        7.0
+      ],
+      "opening_type": "side",
+      "outward_normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    }
+  },
+  "controller_dimensions_mm": [
+    21.0,
+    17.8,
+    3.5
+  ],
+  "sensor_dimensions_mm": [
+    15.0,
+    15.0,
+    3.0
+  ],
+  "display_dimensions_mm": [
+    27.8,
+    27.8,
+    3.5
+  ],
+  "display_screen_size_mm": [
+    27.8,
+    15.26
+  ],
+  "wall_mm": 2.0,
+  "floor_mm": 2.0,
+  "pcb_clearance_xy_mm": 0.5,
+  "pcb_clearance_z_mm": 1.0,
+  "lid_clearance_mm": 0.25,
+  "standoff_height_mm": 4.0,
+  "standoff_outer_diameter_mm": 6.0,
+  "standoff_hole_diameter_mm": 3.0,
+  "lid_thickness_mm": 2.0,
+  "lid_lip_depth_mm": 3.0,
+  "lid_lip_wall_mm": 1.2,
+  "component_height_allowance_mm": 8.0,
+  "usb_cutout_mm": [
+    10.0,
+    5.0
+  ],
+  "display_window_mm": [
+    30.0,
+    17.0
+  ],
+  "sensor_vent_diameter_mm": 2.0,
+  "minimum_printable_wall_mm": 1.2
+}

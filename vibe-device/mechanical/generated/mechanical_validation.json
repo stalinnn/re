@@ -1,0 +1,73 @@
+{
+  "status": "pass",
+  "checks": {
+    "base_shape_valid": true,
+    "lid_shape_valid": true,
+    "base_positive_volume": true,
+    "lid_positive_volume": true,
+    "mounting_hole_count": true,
+    "usb_side_matches": true,
+    "led_side_matches": true,
+    "microphone_top_matches": true,
+    "controller_fits_pcb": true,
+    "microphone_module_fits_enclosure": true,
+    "wall_above_printable_minimum": true,
+    "lid_lip_clearance_positive": true,
+    "base_covers_component_height": true
+  },
+  "source_pcb": "hardware/kicad/voice_lamp.kicad_pcb",
+  "outer_dimensions_mm": [
+    55.0,
+    47.0,
+    16.6
+  ],
+  "base_volume_mm3": 11069.665,
+  "lid_volume_mm3": 5976.932,
+  "interfaces": {
+    "led_output": {
+      "ref": "J1",
+      "center_mm": [
+        44.0,
+        35.0
+      ],
+      "opening_type": "side",
+      "outward_normal": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "microphone": {
+      "ref": "U2",
+      "center_mm": [
+        13.0,
+        33.0
+      ],
+      "opening_type": "top",
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "usb_c": {
+      "ref": "U1",
+      "center_mm": [
+        37.05,
+        10.5
+      ],
+      "opening_type": "side",
+      "outward_normal": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "files": [
+    "mechanical/generated/voice_lamp_base.step",
+    "mechanical/generated/voice_lamp_base.stl",
+    "mechanical/generated/voice_lamp_lid.step",
+    "mechanical/generated/voice_lamp_lid.stl"
+  ]
+}

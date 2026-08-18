@@ -1,0 +1,34 @@
+{
+  "status": "design_verified_gerber_exported",
+  "source_pcb": "hardware/kicad/voice_lamp.kicad_pcb",
+  "source_circuit": "hardware/generated/circuit.json",
+  "bom": "hardware/generated/fab/voice_lamp_bom.csv",
+  "cpl": "hardware/generated/fab/voice_lamp_cpl.csv",
+  "component_count": 9,
+  "machine_placement_count": 5,
+  "manual_assembly_refs": [
+    "C1",
+    "J1",
+    "U1",
+    "U2"
+  ],
+  "mpn_bound": false,
+  "lcsc_bound": false,
+  "kicad_erc": {
+    "errors": 0,
+    "warnings": 30,
+    "report_path": "hardware/generated/fab/kicad-erc.json"
+  },
+  "kicad_drc": {
+    "errors": 0,
+    "warnings": 1,
+    "schematic_parity_warnings": 32,
+    "report_path": "hardware/generated/fab/kicad-drc.json"
+  },
+  "gerbers": {
+    "gerber_layers": 30,
+    "drill_files": 1,
+    "output_dir": "hardware/generated/fab/gerbers"
+  },
+  "note": "Populate MPN/LCSC after selecting purchasable parts; verify U2 module pin order against the actual module."
+}

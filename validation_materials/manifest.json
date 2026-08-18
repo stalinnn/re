@@ -1,0 +1,152 @@
+{
+  "real_skin": [
+    {
+      "base": "ff_Southeast Asian_013",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_Black_028",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_Black_006",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_White_009",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_Indian_010",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_Indian_002",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_East Asian_027",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "ff_East Asian_005",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    }
+  ],
+  "synth_skin": [
+    {
+      "base": "s0_f2_seed0",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "s0_f1_seed2",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "s0_f5_seed1",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "s0_f1_seed0",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    },
+    {
+      "base": "s0_f5_seed2",
+      "doses": [
+        -15,
+        0,
+        15
+      ]
+    }
+  ],
+  "body": [
+    {
+      "base": "b_s0_t2_seed2",
+      "gammas": [
+        "080",
+        "100",
+        "120"
+      ]
+    },
+    {
+      "base": "b_s0_t5_seed1",
+      "gammas": [
+        "080",
+        "100",
+        "120"
+      ]
+    },
+    {
+      "base": "b_s0_t5_seed2",
+      "gammas": [
+        "080",
+        "100",
+        "120"
+      ]
+    },
+    {
+      "base": "b_s1_t5_seed2",
+      "gammas": [
+        "080",
+        "100",
+        "120"
+      ]
+    },
+    {
+      "base": "b_s2_t1_seed2",
+      "gammas": [
+        "080",
+        "100",
+        "120"
+      ]
+    }
+  ]
+}

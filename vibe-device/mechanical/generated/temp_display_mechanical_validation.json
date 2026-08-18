@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "checks": {
+    "base_shape_valid": true,
+    "lid_shape_valid": true,
+    "base_positive_volume": true,
+    "lid_positive_volume": true,
+    "mounting_hole_count": true,
+    "usb_side_matches": true,
+    "display_top_matches": true,
+    "sensor_top_matches": true,
+    "controller_fits_pcb": true,
+    "sensor_fits_enclosure": true,
+    "display_window_within_lid": true,
+    "sensor_vent_within_lid": true,
+    "wall_above_printable_minimum": true,
+    "lid_lip_clearance_positive": true
+  },
+  "source_pcb": "hardware/kicad/temp_display.kicad_pcb",
+  "outer_dimensions_mm": [
+    65.0,
+    51.0,
+    16.6
+  ],
+  "base_volume_mm3": 13407.265,
+  "lid_volume_mm3": 6356.837,
+  "interfaces": {
+    "display": {
+      "ref": "U3",
+      "center_mm": [
+        30.0,
+        33.81
+      ],
+      "opening_type": "top",
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "sensor": {
+      "ref": "U2",
+      "center_mm": [
+        48.0,
+        33.81
+      ],
+      "opening_type": "top",
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "usb_c": {
+      "ref": "U1",
+      "center_mm": [
+        15.0,
+        7.0
+      ],
+      "opening_type": "side",
+      "outward_normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    }
+  },
+  "files": [
+    "mechanical/generated/temp_display_base.step",
+    "mechanical/generated/temp_display_base.stl",
+    "mechanical/generated/temp_display_lid.step",
+    "mechanical/generated/temp_display_lid.stl"
+  ]
+}

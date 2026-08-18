@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "source": "hardware/kicad/voice_lamp.kicad_pcb",
+  "board": {
+    "bounds_mm": [
+      0,
+      0,
+      50,
+      42
+    ],
+    "size_mm": [
+      50,
+      42,
+      1.6
+    ]
+  },
+  "mounting_holes": [
+    {
+      "ref": "H1",
+      "center_mm": [
+        4.0,
+        4.0
+      ],
+      "diameter_mm": 3.2
+    },
+    {
+      "ref": "H2",
+      "center_mm": [
+        46.0,
+        4.0
+      ],
+      "diameter_mm": 3.2
+    },
+    {
+      "ref": "H3",
+      "center_mm": [
+        4.0,
+        38.0
+      ],
+      "diameter_mm": 3.2
+    },
+    {
+      "ref": "H4",
+      "center_mm": [
+        46.0,
+        38.0
+      ],
+      "diameter_mm": 3.2
+    }
+  ],
+  "placements": {
+    "C1": {
+      "center_mm": [
+        35.5,
+        27
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "47uF 10V"
+    },
+    "C2": {
+      "center_mm": [
+        25,
+        21.5
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "100nF"
+    },
+    "F1": {
+      "center_mm": [
+        37.5,
+        22
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "PTC 0.35A hold"
+    },
+    "H1": {
+      "center_mm": [
+        4,
+        4
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "H2": {
+      "center_mm": [
+        46,
+        4
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "H3": {
+      "center_mm": [
+        4,
+        38
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "H4": {
+      "center_mm": [
+        46,
+        38
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "MountingHole_3.2mm"
+    },
+    "J1": {
+      "center_mm": [
+        44,
+        30
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "5V LED OUT <=300mA"
+    },
+    "Q1": {
+      "center_mm": [
+        34,
+        33.5
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "AO3400A"
+    },
+    "R1": {
+      "center_mm": [
+        21,
+        25.5
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "100R"
+    },
+    "R2": {
+      "center_mm": [
+        27.5,
+        31
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "100k"
+    },
+    "U1": {
+      "center_mm": [
+        25,
+        10.5
+      ],
+      "rotation_deg": 0.0,
+      "side": "top",
+      "value": "Seeed XIAO ESP32-C3"
+    },
+    "U2": {
+      "center_mm": [
+        11,
+        29
+      ],
+      "rotation_deg": 180.0,
+      "side": "top",
+      "value": "MAX9814 interface: VDD GND OUT GAIN AR"
+    }
+  },
+  "interfaces": {
+    "led_output": {
+      "ref": "J1",
+      "center_mm": [
+        44.0,
+        35.0
+      ],
+      "opening_type": "side",
+      "outward_normal": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "microphone": {
+      "ref": "U2",
+      "center_mm": [
+        13.0,
+        33.0
+      ],
+      "opening_type": "top",
+      "outward_normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "usb_c": {
+      "ref": "U1",
+      "center_mm": [
+        37.05,
+        10.5
+      ],
+      "opening_type": "side",
+      "outward_normal": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

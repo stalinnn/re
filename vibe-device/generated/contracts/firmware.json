@@ -1,0 +1,13 @@
+{
+  "microphone_adc_gpio": 3,
+  "microphone_net": "MIC_OUT",
+  "lamp_pwm_gpio": 21,
+  "lamp_net": "LED_GATE",
+  "sample_rate_hz": 4000,
+  "window_ms": 32,
+  "calibration_ms": 2000,
+  "trigger_above_baseline_mv": 180,
+  "refractory_ms": 800,
+  "lamp_brightness_percent": 70,
+  "serial_baud": 115200
+}

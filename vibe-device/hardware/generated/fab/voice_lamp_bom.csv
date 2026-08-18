@@ -1,0 +1,10 @@
+Reference,Value,Description,Footprint,Assembly,MPN,LCSC,Sourcing note
+C1,47uF 10V,Polarized capacitor,VoiceLamp:C_Radial_D5.0mm_P2.00mm,manual,,,"Manual assembly; select radial 47uF capacitor rated >=10V, D5mm, P2mm."
+C2,100nF,Unpolarized capacitor,VoiceLamp:C_0603_1608Metric,machine,,,Select component matching value 100nF and footprint.
+F1,PTC 0.35A hold,"Resettable fuse, polymeric positive temperature coefficient",VoiceLamp:Fuse_1206_3216Metric,machine,,,Select resettable fuse with 350mA hold current and matching 1206 footprint.
+J1,5V LED OUT <=300mA,"Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",VoiceLamp:JST_XH_1x02_P2.50mm_Horizontal,manual,,,Manual assembly; select mating JST XH 2-pin horizontal connector for <=300mA LED.
+Q1,AO3400A,"N-MOSFET transistor, gate/source/drain",VoiceLamp:SOT-23_GSD,machine,,,Select AO3400A-compatible SOT-23 NMOS with matching G/S/D pinout.
+R1,100R,Resistor,VoiceLamp:R_0603_1608Metric,machine,,,Select component matching value 100R and footprint.
+R2,100k,Resistor,VoiceLamp:R_0603_1608Metric,machine,,,Select component matching value 100k and footprint.
+U1,Seeed XIAO ESP32-C3,USB-C powered controller module on socket headers,VoiceLamp:XIAO-ESP32-C3-DIP,manual,,,Manual assembly; verify XIAO ESP32-C3 carrier and socket header dimensions.
+U2,MAX9814 interface: VDD GND OUT GAIN AR,Signal-named interface; verify physical pin order on purchased module,VoiceLamp:MAX9814_Header_1x05_P2.54mm,manual,,,Manual assembly; verify purchased MAX9814 module signal pin order before wiring.

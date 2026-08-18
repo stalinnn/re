@@ -1,0 +1,98 @@
+{
+  "revision": "A",
+  "board_size_mm": [
+    50.0,
+    42.0,
+    1.6
+  ],
+  "mounting_holes": {
+    "diameter_mm": 3.2,
+    "centers_mm": [
+      [
+        4.0,
+        4.0
+      ],
+      [
+        46.0,
+        4.0
+      ],
+      [
+        4.0,
+        38.0
+      ],
+      [
+        46.0,
+        38.0
+      ]
+    ]
+  },
+  "nets": {
+    "microphone": "MIC_OUT",
+    "lamp_gate": "LED_GATE"
+  },
+  "controller": {
+    "module": "seeed_xiao_esp32c3",
+    "platformio_board": "seeed_xiao_esp32c3",
+    "dimensions_mm": [
+      21.0,
+      17.8,
+      3.5
+    ],
+    "pins": {
+      "microphone_adc": {
+        "xiao_pin": "D1",
+        "gpio": 3,
+        "net": "MIC_OUT"
+      },
+      "lamp_pwm": {
+        "xiao_pin": "D6",
+        "gpio": 21,
+        "net": "LED_GATE"
+      }
+    }
+  },
+  "microphone": {
+    "module": "max9814_breakout",
+    "supply_v": 3.3,
+    "dimensions_mm": [
+      26.0,
+      14.0,
+      6.0
+    ],
+    "output_bias_v": 1.25,
+    "output_peak_to_peak_max_v": 2.0,
+    "header": {
+      "pitch_mm": 2.54,
+      "pins": [
+        "VDD",
+        "GND",
+        "OUT",
+        "GAIN",
+        "AR"
+      ]
+    },
+    "connections": {
+      "VDD": "+3V3",
+      "GND": "GND",
+      "OUT": "MIC_OUT",
+      "GAIN": "NC",
+      "AR": "NC"
+    }
+  },
+  "lamp_output": {
+    "supply_v": 5.0,
+    "maximum_current_ma": 300,
+    "driver": {
+      "mosfet": "AO3400A",
+      "gate_resistor_ohm": 100,
+      "gate_pulldown_ohm": 100000
+    },
+    "connector": {
+      "type": "JST_XH_2P",
+      "pins": [
+        "+5V",
+        "LED_NEG"
+      ]
+    }
+  }
+}

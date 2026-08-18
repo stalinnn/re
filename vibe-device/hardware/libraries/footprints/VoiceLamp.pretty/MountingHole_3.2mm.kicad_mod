@@ -1,0 +1,18 @@
+(footprint "MountingHole_3.2mm" (version 20211014) (generator kiutils)
+  (layer "F.Cu")
+  (tedit 0)
+  (attr board_only exclude_from_pos_files exclude_from_bom)
+  (fp_text reference "REF**" (at 0.0 -2.7) (layer "F.SilkS") hide
+    (effects (font (size 1.0 1.0) (thickness 0.15)))
+    (tstamp ecc39db8-4000-5e46-a342-ea7bb860941e)
+  )
+  (fp_text value "MountingHole_3.2mm" (at 0.0 0.0) (layer "F.Fab") hide
+    (effects (font (size 1.0 1.0) (thickness 0.15)))
+    (tstamp a9e5a909-ee9e-5ae8-bbd2-155881a3d6d9)
+  )
+  (fp_line (start -2.1 -2.1) (end 2.1 -2.1) (layer "F.CrtYd") (width 0.05) (tstamp c35e05e4-48eb-5d55-861c-279502b6cf4a))
+  (fp_line (start 2.1 -2.1) (end 2.1 2.1) (layer "F.CrtYd") (width 0.05) (tstamp 51f4b817-0763-59b8-b6aa-b81c5bc2449c))
+  (fp_line (start 2.1 2.1) (end -2.1 2.1) (layer "F.CrtYd") (width 0.05) (tstamp 03ad80ae-d4c7-5b81-be48-20272eb4174c))
+  (fp_line (start -2.1 2.1) (end -2.1 -2.1) (layer "F.CrtYd") (width 0.05) (tstamp e4ddbecb-ccad-56be-a332-601dd12f02f3))
+  (pad "" np_thru_hole circle (at 0.0 0.0) (size 3.2 3.2) (drill 3.2) (layers *.Cu *.Mask) (tstamp 394f24e8-cb7e-5510-a37d-e3be1e1e5254))
+)

@@ -1,0 +1,5 @@
+﻿{
+    "expected":  "failure",
+    "actual_exit_code":  1,
+    "check":  "GPIO2 strapping pin rejected"
+}

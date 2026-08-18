@@ -1,0 +1,504 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-08-18T16:32:14",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.5",
+    "schematic_parity": [],
+    "source": "temp_display.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U2 的PTH 焊盘 1 [+3V3]",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 30.0
+                    },
+                    "uuid": "11d9c53b-01ed-59ac-afb0-53353985a874"
+                },
+                {
+                    "description": "F.Cu 上 R1 的焊盘 2 [+3V3]",
+                    "pos": {
+                        "x": 20.8,
+                        "y": 35.0
+                    },
+                    "uuid": "b9420314-4f40-57d6-aab5-7313b7cefc6a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R1 的焊盘 2 [+3V3]",
+                    "pos": {
+                        "x": 20.8,
+                        "y": 35.0
+                    },
+                    "uuid": "b9420314-4f40-57d6-aab5-7313b7cefc6a"
+                },
+                {
+                    "description": "F.Cu 上 R2 的焊盘 2 [+3V3]",
+                    "pos": {
+                        "x": 30.8,
+                        "y": 35.0
+                    },
+                    "uuid": "d1e3833a-fc42-5f6c-b8b0-4575db497dac"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [+3V3]",
+                    "pos": {
+                        "x": 24.2,
+                        "y": 10.0
+                    },
+                    "uuid": "79bd05e7-80a6-59b2-a417-2a2f09a617b6"
+                },
+                {
+                    "description": "U2 的PTH 焊盘 1 [+3V3]",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 30.0
+                    },
+                    "uuid": "11d9c53b-01ed-59ac-afb0-53353985a874"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 12 [+3V3]",
+                    "pos": {
+                        "x": 28.81,
+                        "y": 7.3
+                    },
+                    "uuid": "711af8cb-5a0b-5000-9384-f297a633a0c2"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 1 [+3V3]",
+                    "pos": {
+                        "x": 24.2,
+                        "y": 10.0
+                    },
+                    "uuid": "79bd05e7-80a6-59b2-a417-2a2f09a617b6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R2 的焊盘 2 [+3V3]",
+                    "pos": {
+                        "x": 30.8,
+                        "y": 35.0
+                    },
+                    "uuid": "d1e3833a-fc42-5f6c-b8b0-4575db497dac"
+                },
+                {
+                    "description": "U3 的PTH 焊盘 2 [+3V3]",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 32.54
+                    },
+                    "uuid": "6f3e42f6-3159-5249-9f27-6788db593823"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U2 的PTH 焊盘 2 [GND]",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 32.54
+                    },
+                    "uuid": "7475141c-a65d-5a18-80bb-ec3131f912b9"
+                },
+                {
+                    "description": "U3 的PTH 焊盘 1 [GND]",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 30.0
+                    },
+                    "uuid": "d3e4b2d9-9151-5365-b09d-47360af54cbb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 13 [GND]",
+                    "pos": {
+                        "x": 28.81,
+                        "y": 9.84
+                    },
+                    "uuid": "b5135796-0a6d-52df-b92b-2602329b1efc"
+                },
+                {
+                    "description": "F.Cu 上 C1 的焊盘 2 [GND]",
+                    "pos": {
+                        "x": 25.8,
+                        "y": 10.0
+                    },
+                    "uuid": "ca355534-b42b-5097-8f6f-eac0bb2da434"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U3 的PTH 焊盘 1 [GND]",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 30.0
+                    },
+                    "uuid": "d3e4b2d9-9151-5365-b09d-47360af54cbb"
+                },
+                {
+                    "description": "U1 的PTH 焊盘 13 [GND]",
+                    "pos": {
+                        "x": 28.81,
+                        "y": 9.84
+                    },
+                    "uuid": "b5135796-0a6d-52df-b92b-2602329b1efc"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U1 的PTH 焊盘 6 [I2C_SCL]",
+                    "pos": {
+                        "x": 21.19,
+                        "y": 20.0
+                    },
+                    "uuid": "da6a622b-59d1-597d-8990-2671a8119680"
+                },
+                {
+                    "description": "F.Cu 上 R2 的焊盘 1 [I2C_SCL]",
+                    "pos": {
+                        "x": 29.2,
+                        "y": 35.0
+                    },
+                    "uuid": "2c51f99e-b2cc-5438-b72f-12e7c767da4e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R2 的焊盘 1 [I2C_SCL]",
+                    "pos": {
+                        "x": 29.2,
+                        "y": 35.0
+                    },
+                    "uuid": "2c51f99e-b2cc-5438-b72f-12e7c767da4e"
+                },
+                {
+                    "description": "U3 的PTH 焊盘 3 [I2C_SCL]",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 35.08
+                    },
+                    "uuid": "7dfb8869-ce10-5743-ab7e-9892becfc5f8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R2 的焊盘 1 [I2C_SCL]",
+                    "pos": {
+                        "x": 29.2,
+                        "y": 35.0
+                    },
+                    "uuid": "2c51f99e-b2cc-5438-b72f-12e7c767da4e"
+                },
+                {
+                    "description": "U2 的PTH 焊盘 4 [I2C_SCL]",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 37.62
+                    },
+                    "uuid": "844c2ab0-8cff-5dfd-9a33-bf4b85ab5610"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U2 的PTH 焊盘 3 [I2C_SDA]",
+                    "pos": {
+                        "x": 12.0,
+                        "y": 35.08
+                    },
+                    "uuid": "b1681221-dde9-5650-8956-0f983c798b31"
+                },
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [I2C_SDA]",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 35.0
+                    },
+                    "uuid": "2172db40-c857-5e27-b8cb-892765e5f95a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [I2C_SDA]",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 35.0
+                    },
+                    "uuid": "2172db40-c857-5e27-b8cb-892765e5f95a"
+                },
+                {
+                    "description": "U1 的PTH 焊盘 5 [I2C_SDA]",
+                    "pos": {
+                        "x": 21.19,
+                        "y": 17.46
+                    },
+                    "uuid": "28375e31-8fbf-58c7-9ad7-3dd72171cbff"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "U3 的PTH 焊盘 4 [I2C_SDA]",
+                    "pos": {
+                        "x": 38.0,
+                        "y": 37.62
+                    },
+                    "uuid": "5722b0a6-0297-5792-a347-01053e1adc5a"
+                },
+                {
+                    "description": "F.Cu 上 R1 的焊盘 1 [I2C_SDA]",
+                    "pos": {
+                        "x": 19.2,
+                        "y": 35.0
+                    },
+                    "uuid": "2172db40-c857-5e27-b8cb-892765e5f95a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "封装 'XIAO-ESP32-C3-DIP' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 U1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 20.0
+                    },
+                    "uuid": "07e8498a-9f13-5cfc-8405-add91b4f3016"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'C_0603_1608Metric' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 C1",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 10.0
+                    },
+                    "uuid": "20279003-a40b-59f5-82b4-271ff7caf916"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'R_0603_1608Metric' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 R1",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 35.0
+                    },
+                    "uuid": "ac0b2991-abf8-52bb-8591-137df188c60d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'R_0603_1608Metric' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 R2",
+                    "pos": {
+                        "x": 30.0,
+                        "y": 35.0
+                    },
+                    "uuid": "8a1f64b5-5925-5d33-8ef8-969f5ed553cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'MountingHole_3.2mm' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 H1",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 4.0
+                    },
+                    "uuid": "e2e6d538-9cd9-5470-bc8b-6b9276528774"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'MountingHole_3.2mm' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 H2",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 4.0
+                    },
+                    "uuid": "75b0e131-1660-5dda-bf0d-464ac56d8d67"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'MountingHole_3.2mm' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 H3",
+                    "pos": {
+                        "x": 4.0,
+                        "y": 38.0
+                    },
+                    "uuid": "26d898b0-35e2-5ed5-89e6-7c11410af81e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "封装 'MountingHole_3.2mm' 与库 'VoiceLamp' 中的副本不匹配",
+            "items": [
+                {
+                    "description": "封装 H4",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 38.0
+                    },
+                    "uuid": "51b4ee56-d354-521e-af34-458508c26db9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "F.Silkscreen 上的 PCB 文本 'USB 5V ONLY / I2C 3.3V'",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 6.0
+                    },
+                    "uuid": "12e797c8-0a8a-5d74-9792-49af55ebaf73"
+                },
+                {
+                    "description": "U1 的PTH 焊盘 12 [+3V3]",
+                    "pos": {
+                        "x": 28.81,
+                        "y": 7.3
+                    },
+                    "uuid": "711af8cb-5a0b-5000-9384-f297a633a0c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}

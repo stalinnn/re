@@ -1,0 +1,108 @@
+{
+  "revision": "A",
+  "board_size_mm": [
+    50.0,
+    42.0,
+    1.6
+  ],
+  "mounting_holes": {
+    "diameter_mm": 3.2,
+    "centers_mm": [
+      [
+        4.0,
+        4.0
+      ],
+      [
+        46.0,
+        4.0
+      ],
+      [
+        4.0,
+        38.0
+      ],
+      [
+        46.0,
+        38.0
+      ]
+    ]
+  },
+  "nets": {
+    "i2c_sda": "I2C_SDA",
+    "i2c_scl": "I2C_SCL"
+  },
+  "controller": {
+    "module": "seeed_xiao_esp32c3",
+    "platformio_board": "seeed_xiao_esp32c3",
+    "dimensions_mm": [
+      21.0,
+      17.8,
+      3.5
+    ],
+    "pins": {
+      "i2c_sda": {
+        "xiao_pin": "D4",
+        "gpio": 6,
+        "net": "I2C_SDA"
+      },
+      "i2c_scl": {
+        "xiao_pin": "D5",
+        "gpio": 7,
+        "net": "I2C_SCL"
+      }
+    }
+  },
+  "sensor": {
+    "module": "sht31_breakout",
+    "supply_v": 3.3,
+    "dimensions_mm": [
+      15.0,
+      15.0,
+      3.0
+    ],
+    "i2c_address": "0x44",
+    "header": {
+      "pitch_mm": 2.54,
+      "pins": [
+        "VCC",
+        "GND",
+        "SDA",
+        "SCL"
+      ]
+    },
+    "connections": {
+      "VCC": "+3V3",
+      "GND": "GND",
+      "SDA": "I2C_SDA",
+      "SCL": "I2C_SCL"
+    }
+  },
+  "display": {
+    "module": "ssd1306_oled_128x64",
+    "supply_v": 3.3,
+    "dimensions_mm": [
+      27.8,
+      27.8,
+      3.5
+    ],
+    "screen_size_mm": [
+      27.8,
+      15.26
+    ],
+    "i2c_address": "0x3C",
+    "header": {
+      "pitch_mm": 2.54,
+      "pins": [
+        "GND",
+        "VCC",
+        "SCL",
+        "SDA"
+      ]
+    },
+    "connections": {
+      "GND": "GND",
+      "VCC": "+3V3",
+      "SCL": "I2C_SCL",
+      "SDA": "I2C_SDA"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Connector_Generic")(type "KiCad")(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")(options "")(descr "KiCad generic connector symbols"))
+  (lib (name "Device")(type "KiCad")(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")(options "")(descr "KiCad device symbols"))
+  (lib (name "power")(type "KiCad")(uri "${KIPRJMOD}/../libraries/symbols/power.kicad_sym")(options "")(descr "Vendored KiCad power symbols"))
+  (lib (name "Seeed_Studio_XIAO_Series")(type "KiCad")(uri "${KIPRJMOD}/../libraries/symbols/Seeed_Studio_XIAO_Series.kicad_sym")(options "")(descr "Seeed Studio XIAO symbols"))
+  (lib (name "Transistor_FET")(type "KiCad")(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")(options "")(descr "KiCad FET symbols"))
+)

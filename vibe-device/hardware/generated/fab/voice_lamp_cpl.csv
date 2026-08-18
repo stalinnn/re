@@ -1,0 +1,6 @@
+Designator,Mid X (mm),Mid Y (mm),Rotation (deg),Layer,Value,Footprint
+C2,25,21.5,0.0,top,100nF,VoiceLamp:C_0603_1608Metric
+F1,37.5,22,0.0,top,PTC 0.35A hold,VoiceLamp:Fuse_1206_3216Metric
+Q1,34,33.5,0.0,top,AO3400A,VoiceLamp:SOT-23_GSD
+R1,21,25.5,0.0,top,100R,VoiceLamp:R_0603_1608Metric
+R2,27.5,31,0.0,top,100k,VoiceLamp:R_0603_1608Metric

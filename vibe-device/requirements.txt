@@ -1,0 +1,5 @@
+platformio
+build123d
+PyYAML
+skidl==2.3.0
+kiutils==1.4.8

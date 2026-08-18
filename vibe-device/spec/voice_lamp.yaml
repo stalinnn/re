@@ -1,0 +1,93 @@
+schema_version: 1
+project:
+  name: voice_lamp_mvp
+  revision: A
+  purpose: threshold-triggered low-voltage lamp controller
+
+controller:
+  module: seeed_xiao_esp32c3
+  platformio_board: seeed_xiao_esp32c3
+  dimensions_mm: [21.0, 17.8, 3.5]
+  pins:
+    microphone_adc:
+      xiao_pin: D1
+      gpio: 3
+      net: MIC_OUT
+    lamp_pwm:
+      xiao_pin: D6
+      gpio: 21
+      net: LED_GATE
+
+microphone:
+  module: max9814_breakout
+  supply_v: 3.3
+  dimensions_mm: [26.0, 14.0, 6.0]
+  output_bias_v: 1.25
+  output_peak_to_peak_max_v: 2.0
+  header:
+    pitch_mm: 2.54
+    pins: [VDD, GND, OUT, GAIN, AR]
+  connections:
+    VDD: +3V3
+    GND: GND
+    OUT: MIC_OUT
+    GAIN: NC
+    AR: NC
+
+lamp_output:
+  supply_v: 5.0
+  maximum_current_ma: 300
+  driver:
+    mosfet: AO3400A
+    gate_resistor_ohm: 100
+    gate_pulldown_ohm: 100000
+  connector:
+    type: JST_XH_2P
+    pins: [+5V, LED_NEG]
+
+firmware:
+  sample_rate_hz: 4000
+  window_ms: 32
+  calibration_ms: 2000
+  trigger_above_baseline_mv: 180
+  refractory_ms: 800
+  lamp_brightness_percent: 70
+  serial_baud: 115200
+
+pcb:
+  size_mm: [50.0, 42.0, 1.6]
+  copper_layers: 2
+  minimum_trace_mm: 0.25
+  minimum_clearance_mm: 0.20
+  mounting_holes:
+    diameter_mm: 3.2
+    centers_mm:
+      - [4.0, 4.0]
+      - [46.0, 4.0]
+      - [4.0, 38.0]
+      - [46.0, 38.0]
+
+enclosure:
+  wall_mm: 2.0
+  floor_mm: 2.0
+  pcb_clearance_xy_mm: 0.5
+  pcb_clearance_z_mm: 1.0
+  lid_clearance_mm: 0.25
+  standoff_height_mm: 4.0
+  standoff_outer_diameter_mm: 6.0
+  standoff_hole_diameter_mm: 3.0
+  lid_thickness_mm: 2.0
+  lid_lip_depth_mm: 3.0
+  lid_lip_wall_mm: 1.2
+  component_height_allowance_mm: 8.0
+  usb_cutout_mm: [10.0, 5.0]
+  led_cable_cutout_mm: [6.0, 5.0]
+  microphone_opening_diameter_mm: 4.0
+  vent_hole_diameter_mm: 2.0
+  minimum_printable_wall_mm: 1.2
+
+manufacturing:
+  assembly: module_carrier
+  units: mm
+  output_formats: [gerber, drill, bom_csv, cpl_csv, stl, step]
+  manual_assembly_refs: [U1, U2, J1, C1]

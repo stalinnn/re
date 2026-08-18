@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "VoiceLamp")(type "KiCad")(uri "${KIPRJMOD}/../libraries/footprints/VoiceLamp.pretty")(options "")(descr "Deterministically generated voice lamp footprints"))
+)
