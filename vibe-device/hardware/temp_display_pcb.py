@@ -420,37 +420,6 @@ def write_footprint_library(board: Board) -> None:
             )
 
 
-def extract_simplified_geometry(board: Board, spec: dict[str, Any]) -> dict[str, Any]:
-    # 简化版几何导出（仅板框、孔位、元件放置，无接口标记）
-    width, height, thickness = spec["pcb"]["size_mm"]
-    placements = {}
-    for footprint in board.footprints:
-        reference = next(
-            (item.text for item in footprint.graphicItems if isinstance(item, FpText) and item.type == "reference"),
-            "",
-        )
-        value = next(
-            (item.text for item in footprint.graphicItems if isinstance(item, FpText) and item.type == "value"),
-            "",
-        )
-        if reference and footprint.position:
-            placements[reference] = {
-                "center_mm": [round(footprint.position.X, 4), round(footprint.position.Y, 4)],
-                "rotation_deg": float(footprint.position.angle or 0.0),
-                "side": "top" if footprint.layer == "F.Cu" else "bottom",
-                "value": value,
-            }
-    return {
-        "schema_version": 1,
-        "source": str(BOARD_PATH.relative_to(ROOT)).replace("\\", "/"),
-        "board": {
-            "bounds_mm": [0.0, 0.0, float(width), float(height)],
-            "size_mm": [float(width), float(height), float(thickness)],
-        },
-        "placements": dict(sorted(placements.items())),
-    }
-
-
 def generate_board() -> dict[str, Any]:
     spec, circuit = load_inputs()
     board = build_board(spec, circuit)
@@ -461,7 +430,11 @@ def generate_board() -> dict[str, Any]:
     parsed = Board.from_file(str(BOARD_PATH), encoding="utf-8")
     validate_connectivity(parsed, circuit)
 
-    geometry = extract_simplified_geometry(parsed, spec)
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools.pcb_geometry_temp_display import write_geometry_contracts
+
+    geometry = write_geometry_contracts(BOARD_PATH, SPEC_PATH)
     return {
         "board": str(BOARD_PATH.relative_to(ROOT)).replace("\\", "/"),
         "footprints": len(parsed.footprints),

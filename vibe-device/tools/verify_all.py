@@ -15,6 +15,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+# 报告含 ✓/✗/→/•，在 GBK 等非 UTF-8 控制台上会 UnicodeEncodeError
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+
 RESULTS: dict[str, dict[str, Any]] = {}
 START_TIME = time.time()
 
@@ -83,6 +88,38 @@ def main() -> int:
         [sys.executable, "tests/mutation_benchmark.py"]
     )
 
+    section("8. Temp Display: Firmware Target Build")
+    RESULTS["temp_display_firmware_build"] = run_command(
+        "PlatformIO compile for temp display (I2C sensor + OLED)",
+        ["pio", "run", "-e", "temp_display"]
+    )
+
+    section("9. Temp Display: Circuit & PCB Generation")
+    RESULTS["temp_display_circuit"] = run_command(
+        "Generate temp display circuit, netlist, and run SKiDL ERC",
+        [sys.executable, "hardware/temp_display_circuit.py"]
+    )
+    RESULTS["temp_display_pcb"] = run_command(
+        "Generate temp display PCB layout from circuit",
+        [sys.executable, "hardware/temp_display_pcb.py"]
+    )
+    RESULTS["temp_display_enclosure"] = run_command(
+        "Generate temp display enclosure and mechanical report",
+        [sys.executable, "mechanical/temp_display_enclosure.py"]
+    )
+
+    section("10. Temp Display: Cross-Domain Validation")
+    RESULTS["temp_display_cross_domain"] = run_command(
+        "Validate temp display spec/firmware/circuit/PCB/mechanical consistency",
+        [sys.executable, "tools/cross_domain_temp_display.py"]
+    )
+
+    section("11. Temp Display: Mutation Benchmark")
+    RESULTS["temp_display_mutation_benchmark"] = run_command(
+        "Run 27 mutations across 9 classes with 4 ablation baselines",
+        [sys.executable, "tests/mutation_benchmark_temp_display.py"]
+    )
+
     elapsed = time.time() - START_TIME
     section("VERIFICATION SUMMARY")
 
@@ -119,19 +156,20 @@ def layered_conclusions() -> None:
 
     print("✓ CAN CLAIM:")
     print("  • Model tests pass (lamp control state machine)")
-    print("  • Target compiles (firmware for XIAO ESP32-C3)")
-    print("  • SKiDL ERC passes (0 errors, 0 warnings)")
-    print("  • Geometry checks pass (PCB extraction from .kicad_pcb)")
-    print("  • Cross-domain consistency (firmware/circuit/PCB/mechanical)")
+    print("  • Both targets compile (voice lamp + temp display, XIAO ESP32-C3)")
+    print("  • SKiDL ERC passes on both devices (0 errors)")
+    print("  • Geometry checks pass (PCB extraction from .kicad_pcb, both devices)")
+    print("  • Cross-domain consistency (firmware/circuit/PCB/mechanical, both devices)")
     print("  • KiCad native ERC/DRC (0 errors; warnings are environment noise)")
     print("  • Gerber/drill export successful (30 layers, 1 drill file)")
-    print("  • Mutation benchmark (36 mutations, 4 ablation baselines)")
+    print("  • Mutation benchmarks (36 + 27 mutations, 4 ablation baselines each)")
     print()
     print("✗ CANNOT CLAIM:")
     print("  • Physical firmware behavior (no actual device testing)")
     print("  • EMC/SI compliance (not validated)")
     print("  • Real manufacturing or assembly (design artifacts only)")
     print("  • Zero warnings (library resolution warnings remain)")
+    print("  • Temp display PCB routing complete (placement only, unconnected nets remain)")
     print()
 
 
