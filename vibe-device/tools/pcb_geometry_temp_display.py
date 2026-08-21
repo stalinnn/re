@@ -60,21 +60,25 @@ def edge_bounds(board: Board) -> list[float]:
     return [round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)]
 
 
+def relative_source(board_path: Path) -> str:
+    try:
+        return str(board_path.relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        return board_path.name
+
+
 def extract_geometry(
     board_path: Path = BOARD_PATH,
-    spec_path: Path = SPEC_PATH,
+    spec_path: Path | None = None,
 ) -> dict[str, Any]:
+    """Observe board geometry. Deliberately spec-free: comparing against the
+    specification is validate_cross_domain's job, not the extractor's."""
     board = Board.from_file(str(board_path), encoding="utf-8")
-    spec = load_spec(spec_path)
     bounds = edge_bounds(board)
     width = round(bounds[2] - bounds[0], 4)
     height = round(bounds[3] - bounds[1], 4)
 
-    expected_width, expected_height, expected_thickness = spec["pcb"]["size_mm"]
     actual_size = [width, height, float(board.general.thickness)]
-    expected_size = [float(expected_width), float(expected_height), float(expected_thickness)]
-    if actual_size != expected_size:
-        raise ValueError(f"PCB size {actual_size} does not match specification {expected_size}")
 
     placements: dict[str, Any] = {}
     holes: list[dict[str, Any]] = []
@@ -115,12 +119,6 @@ def extract_geometry(
             }
 
     holes.sort(key=lambda item: item["ref"])
-    expected_holes = sorted(
-        [list(map(float, center)) for center in spec["pcb"]["mounting_holes"]["centers_mm"]]
-    )
-    actual_holes = sorted([hole["center_mm"] for hole in holes])
-    if actual_holes != expected_holes:
-        raise ValueError(f"PCB mounting holes {actual_holes} do not match {expected_holes}")
 
     missing_interfaces = sorted({"usb_c", "display", "sensor"} - interfaces.keys())
     if missing_interfaces:
@@ -128,7 +126,7 @@ def extract_geometry(
 
     return {
         "schema_version": 1,
-        "source": str(board_path.relative_to(ROOT)).replace("\\", "/"),
+        "source": relative_source(board_path),
         "board": {
             "bounds_mm": bounds,
             "size_mm": actual_size,

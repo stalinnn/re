@@ -62,19 +62,16 @@ def edge_bounds(board: Board) -> list[float]:
 
 def extract_geometry(
     board_path: Path = DEFAULT_BOARD_PATH,
-    spec_path: Path = DEFAULT_SPEC_PATH,
+    spec_path: Path | None = None,
 ) -> dict[str, Any]:
+    """Observe board geometry. Deliberately spec-free: comparing against the
+    specification is validate_cross_domain's job, not the extractor's."""
     board = Board.from_file(str(board_path), encoding="utf-8")
-    spec = load_spec(spec_path)
     bounds = edge_bounds(board)
     width = round(bounds[2] - bounds[0], 4)
     height = round(bounds[3] - bounds[1], 4)
 
-    expected_width, expected_height, expected_thickness = spec["pcb"]["size_mm"]
     actual_size = [width, height, float(board.general.thickness)]
-    expected_size = [expected_width, expected_height, expected_thickness]
-    if actual_size != expected_size:
-        raise ValueError(f"PCB size {actual_size} does not match specification {expected_size}")
 
     placements: dict[str, Any] = {}
     holes: list[dict[str, Any]] = []
@@ -115,12 +112,6 @@ def extract_geometry(
             }
 
     holes.sort(key=lambda item: item["ref"])
-    expected_holes = sorted(
-        [list(map(float, center)) for center in spec["pcb"]["mounting_holes"]["centers_mm"]]
-    )
-    actual_holes = sorted([hole["center_mm"] for hole in holes])
-    if actual_holes != expected_holes:
-        raise ValueError(f"PCB mounting holes {actual_holes} do not match {expected_holes}")
 
     missing_interfaces = sorted({"usb_c", "led_output", "microphone"} - interfaces.keys())
     if missing_interfaces:
