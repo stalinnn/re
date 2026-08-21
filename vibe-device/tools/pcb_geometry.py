@@ -1,166 +1,68 @@
+"""Voice-lamp geometry: thin compatibility layer over tools.geometry.
+
+The implementation moved to tools/geometry.py, which is shared by every device.
+The spec_path parameter is accepted and ignored so existing callers keep working;
+extraction is noninterfering and never reads a specification. See
+tests/test_noninterference.py.
+"""
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
-import yaml
-from kiutils.board import Board
-from kiutils.footprint import Footprint
-from kiutils.items.fpitems import FpText
-from kiutils.items.gritems import GrLine
+from tools.devices import ROOT, VOICE_LAMP
+from tools.geometry import (
+    edge_bounds,
+    enclosure_contract as _enclosure_contract,
+    extract_geometry as _extract_geometry,
+    footprint_text,
+    load_spec,
+    relative_source,
+    transform,
+    write_geometry_contracts as _write_geometry_contracts,
+)
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BOARD_PATH = ROOT / "hardware" / "kicad" / "voice_lamp.kicad_pcb"
-DEFAULT_SPEC_PATH = ROOT / "spec" / "voice_lamp.yaml"
-GEOMETRY_PATH = ROOT / "hardware" / "generated" / "pcb_geometry.json"
-ENCLOSURE_CONTRACT_PATH = ROOT / "generated" / "contracts" / "enclosure.json"
+DEFAULT_BOARD_PATH = VOICE_LAMP.board_path
+DEFAULT_SPEC_PATH = VOICE_LAMP.spec_path
+GEOMETRY_PATH = VOICE_LAMP.geometry_path
+ENCLOSURE_CONTRACT_PATH = VOICE_LAMP.enclosure_contract_path
+INTERFACE_MARKERS = VOICE_LAMP.interface_markers
 
-INTERFACE_MARKERS = {
-    "MECH_USB_CUTOUT_SIDE_X_POS": ("usb_c", "side", [1.0, 0.0, 0.0]),
-    "MECH_LED_CABLE_EXIT_SIDE_Y_POS": ("led_output", "side", [0.0, 1.0, 0.0]),
-    "MECH_MIC_OPENING_TOP": ("microphone", "top", [0.0, 0.0, 1.0]),
-}
-
-
-def load_spec(path: Path = DEFAULT_SPEC_PATH) -> dict[str, Any]:
-    with path.open(encoding="utf-8") as stream:
-        return yaml.safe_load(stream)
-
-
-def transform(position: Iterable[float], footprint: Footprint) -> list[float]:
-    if footprint.position is None:
-        raise ValueError(f"footprint {footprint.libId} has no board position")
-    x, y = position
-    angle = math.radians(float(footprint.position.angle or 0.0))
-    return [
-        round(footprint.position.X + x * math.cos(angle) - y * math.sin(angle), 4),
-        round(footprint.position.Y + x * math.sin(angle) + y * math.cos(angle), 4),
-    ]
-
-
-def footprint_text(footprint: Footprint, text_type: str) -> str:
-    for item in footprint.graphicItems:
-        if isinstance(item, FpText) and item.type == text_type:
-            return item.text
-    return ""
-
-
-def edge_bounds(board: Board) -> list[float]:
-    edge_lines = [
-        item
-        for item in board.graphicItems
-        if isinstance(item, GrLine) and item.layer == "Edge.Cuts"
-    ]
-    if not edge_lines:
-        raise ValueError("PCB has no Edge.Cuts outline")
-    xs = [coordinate for line in edge_lines for coordinate in (line.start.X, line.end.X)]
-    ys = [coordinate for line in edge_lines for coordinate in (line.start.Y, line.end.Y)]
-    return [round(min(xs), 4), round(min(ys), 4), round(max(xs), 4), round(max(ys), 4)]
+__all__ = [
+    "DEFAULT_BOARD_PATH",
+    "DEFAULT_SPEC_PATH",
+    "ENCLOSURE_CONTRACT_PATH",
+    "GEOMETRY_PATH",
+    "INTERFACE_MARKERS",
+    "ROOT",
+    "edge_bounds",
+    "enclosure_contract",
+    "extract_geometry",
+    "footprint_text",
+    "load_spec",
+    "relative_source",
+    "transform",
+    "write_geometry_contracts",
+]
 
 
 def extract_geometry(
     board_path: Path = DEFAULT_BOARD_PATH,
     spec_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Observe board geometry. Deliberately spec-free: comparing against the
-    specification is validate_cross_domain's job, not the extractor's."""
-    board = Board.from_file(str(board_path), encoding="utf-8")
-    bounds = edge_bounds(board)
-    width = round(bounds[2] - bounds[0], 4)
-    height = round(bounds[3] - bounds[1], 4)
-
-    actual_size = [width, height, float(board.general.thickness)]
-
-    placements: dict[str, Any] = {}
-    holes: list[dict[str, Any]] = []
-    interfaces: dict[str, Any] = {}
-
-    for footprint in board.footprints:
-        reference = footprint_text(footprint, "reference")
-        value = footprint_text(footprint, "value")
-        if not reference or footprint.position is None:
-            continue
-        placements[reference] = {
-            "center_mm": [round(footprint.position.X, 4), round(footprint.position.Y, 4)],
-            "rotation_deg": float(footprint.position.angle or 0.0),
-            "side": "top" if footprint.layer == "F.Cu" else "bottom",
-            "value": value,
-        }
-
-        for pad in footprint.pads:
-            if pad.type != "np_thru_hole" or pad.drill is None:
-                continue
-            holes.append(
-                {
-                    "ref": reference,
-                    "center_mm": transform((pad.position.X, pad.position.Y), footprint),
-                    "diameter_mm": float(pad.drill.diameter),
-                }
-            )
-
-        for item in footprint.graphicItems:
-            if not isinstance(item, FpText) or item.text not in INTERFACE_MARKERS:
-                continue
-            name, opening_type, normal = INTERFACE_MARKERS[item.text]
-            interfaces[name] = {
-                "ref": reference,
-                "center_mm": transform((item.position.X, item.position.Y), footprint),
-                "opening_type": opening_type,
-                "outward_normal": normal,
-            }
-
-    holes.sort(key=lambda item: item["ref"])
-
-    missing_interfaces = sorted({"usb_c", "led_output", "microphone"} - interfaces.keys())
-    if missing_interfaces:
-        raise ValueError(f"PCB is missing mechanical interface markers: {missing_interfaces}")
-
-    return {
-        "schema_version": 1,
-        "source": str(board_path.relative_to(ROOT)).replace("\\", "/"),
-        "board": {
-            "bounds_mm": bounds,
-            "size_mm": actual_size,
-        },
-        "mounting_holes": holes,
-        "placements": dict(sorted(placements.items())),
-        "interfaces": dict(sorted(interfaces.items())),
-    }
+    return _extract_geometry(board_path, VOICE_LAMP)
 
 
 def enclosure_contract(spec: dict[str, Any], geometry: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "schema_version": 1,
-        "source_pcb": geometry["source"],
-        "pcb": geometry["board"],
-        "mounting_holes": geometry["mounting_holes"],
-        "placements": geometry["placements"],
-        "interfaces": geometry["interfaces"],
-        "controller_dimensions_mm": spec["controller"]["dimensions_mm"],
-        "microphone_dimensions_mm": spec["microphone"]["dimensions_mm"],
-        **spec["enclosure"],
-    }
+    return _enclosure_contract(spec, geometry, VOICE_LAMP)
 
 
 def write_geometry_contracts(
-    board_path: Path = DEFAULT_BOARD_PATH,
-    spec_path: Path = DEFAULT_SPEC_PATH,
+    board_path: Path | None = None,
+    spec_path: Path | None = None,
 ) -> dict[str, Any]:
-    geometry = extract_geometry(board_path, spec_path)
-    spec = load_spec(spec_path)
-    GEOMETRY_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ENCLOSURE_CONTRACT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    GEOMETRY_PATH.write_text(
-        json.dumps(geometry, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    ENCLOSURE_CONTRACT_PATH.write_text(
-        json.dumps(enclosure_contract(spec, geometry), indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    return geometry
+    return _write_geometry_contracts(VOICE_LAMP)
 
 
 if __name__ == "__main__":
