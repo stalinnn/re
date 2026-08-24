@@ -38,28 +38,6 @@ def load_spec(path: Path) -> dict[str, Any]:
         return yaml.safe_load(stream)
 
 
-def check_microphone_output_level(spec: Mapping[str, Any]) -> list[str]:
-    """The ADC cannot see more than its own supply rail."""
-    microphone = spec["microphone"]
-    peak_v = microphone["output_bias_v"] + microphone["output_peak_to_peak_max_v"] / 2
-    if peak_v > microphone["supply_v"]:
-        return ["microphone maximum output exceeds the controller ADC supply"]
-    return []
-
-
-def check_lamp_current_limit(spec: Mapping[str, Any]) -> list[str]:
-    if spec["lamp_output"]["maximum_current_ma"] > 300:
-        return ["revision A is limited to a 300 mA low-voltage LED load"]
-    return []
-
-
-# Device-specific spec checks, selected by name from the descriptor.
-SPEC_VALIDATORS: dict[str, Callable[[Mapping[str, Any]], list[str]]] = {
-    "microphone_output_level": check_microphone_output_level,
-    "lamp_current_limit": check_lamp_current_limit,
-}
-
-
 def validate_spec(spec: Mapping[str, Any], device: DeviceDescriptor) -> list[str]:
     errors: list[str] = []
     pins = spec["controller"]["pins"]
@@ -86,7 +64,7 @@ def validate_spec(spec: Mapping[str, Any], device: DeviceDescriptor) -> list[str
         errors.append("enclosure wall is below the printable minimum")
 
     for check in device.spec_validators:
-        errors.extend(SPEC_VALIDATORS[check](spec))
+        errors.extend(check(spec))
 
     return errors
 

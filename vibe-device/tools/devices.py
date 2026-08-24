@@ -13,9 +13,24 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def check_microphone_output_level(spec: Mapping[str, Any]) -> list[str]:
+    """ADC cannot see more than its own supply rail."""
+    mic = spec["microphone"]
+    peak_v = mic["output_bias_v"] + mic["output_peak_to_peak_max_v"] / 2
+    if peak_v > mic["supply_v"]:
+        return ["microphone maximum output exceeds the controller ADC supply"]
+    return []
+
+
+def check_lamp_current_limit(spec: Mapping[str, Any]) -> list[str]:
+    if spec["lamp_output"]["maximum_current_ma"] > 300:
+        return ["revision A is limited to a 300 mA low-voltage LED load"]
+    return []
 
 
 @dataclass(frozen=True)
@@ -90,8 +105,13 @@ class DeviceDescriptor:
     side_cuts: tuple[SideCut, ...] = ()
     top_openings: tuple[TopOpening, ...] = ()
     vent_arrays: tuple[VentArray, ...] = ()
-    additive_features: tuple[str, ...] = ()  # feature names, lookup in shared registry
-    spec_validators: tuple[str, ...] = ()  # device-specific spec validation checks
+    # Names, not callables, and only because the implementations need build123d
+    # geometry primitives that would make this module import mechanical.enclosure,
+    # which already imports this one. Resolved in ADDITIVE_FEATURES there.
+    additive_features: tuple[str, ...] = ()
+    # Callables. An earlier revision held names and looked them up in a registry,
+    # which bought nothing and cost type checking and IDE navigation.
+    spec_validators: tuple[Callable[[Mapping[str, Any]], list[str]], ...] = ()
     pcb_contract_fields: tuple[str, ...] = ()  # top-level peripheral keys for PCB contract
 
     def enclosure_extras(self, spec: dict[str, Any]) -> dict[str, Any]:
@@ -154,7 +174,7 @@ VOICE_LAMP = DeviceDescriptor(
         ),
     ),
     additive_features=("microphone_holder",),
-    spec_validators=("microphone_output_level", "lamp_current_limit"),
+    spec_validators=(check_microphone_output_level, check_lamp_current_limit),
     pcb_contract_fields=("microphone", "lamp_output"),
 )
 
