@@ -81,6 +81,7 @@ class DeviceDescriptor:
     required_interfaces: frozenset[str]
     enclosure_spec_fields: dict[str, tuple[str, ...]] = field(default_factory=dict)
     firmware_contract_path: Path | None = None
+    pcb_contract_path: Path | None = None
     firmware_header_path: Path | None = None
     circuit_path: Path | None = None
     mechanical_report_path: Path | None = None
@@ -90,6 +91,8 @@ class DeviceDescriptor:
     top_openings: tuple[TopOpening, ...] = ()
     vent_arrays: tuple[VentArray, ...] = ()
     additive_features: tuple[str, ...] = ()  # feature names, lookup in shared registry
+    spec_validators: tuple[str, ...] = ()  # device-specific spec validation checks
+    pcb_contract_fields: tuple[str, ...] = ()  # top-level peripheral keys for PCB contract
 
     def enclosure_extras(self, spec: dict[str, Any]) -> dict[str, Any]:
         """Pull the device-specific scalars the enclosure generator needs."""
@@ -119,6 +122,7 @@ VOICE_LAMP = DeviceDescriptor(
         "microphone_dimensions_mm": ("microphone", "dimensions_mm"),
     },
     firmware_contract_path=ROOT / "generated" / "contracts" / "firmware.json",
+    pcb_contract_path=ROOT / "generated" / "contracts" / "pcb.json",
     firmware_header_path=ROOT / "firmware" / "include" / "device_contract.hpp",
     circuit_path=ROOT / "hardware" / "generated" / "circuit.json",
     mechanical_report_path=(
@@ -150,6 +154,8 @@ VOICE_LAMP = DeviceDescriptor(
         ),
     ),
     additive_features=("microphone_holder",),
+    spec_validators=("microphone_output_level", "lamp_current_limit"),
+    pcb_contract_fields=("microphone", "lamp_output"),
 )
 
 TEMP_DISPLAY = DeviceDescriptor(
@@ -174,6 +180,9 @@ TEMP_DISPLAY = DeviceDescriptor(
     },
     firmware_contract_path=(
         ROOT / "generated" / "contracts" / "temp_display_firmware.json"
+    ),
+    pcb_contract_path=(
+        ROOT / "generated" / "contracts" / "temp_display_pcb.json"
     ),
     firmware_header_path=ROOT / "firmware" / "include" / "temp_display_contract.hpp",
     circuit_path=ROOT / "hardware" / "generated" / "temp_display_circuit.json",
@@ -211,6 +220,8 @@ TEMP_DISPLAY = DeviceDescriptor(
     ),
     vent_arrays=(),
     additive_features=(),
+    spec_validators=(),
+    pcb_contract_fields=("sensor", "display"),
 )
 
 DEVICES: dict[str, DeviceDescriptor] = {

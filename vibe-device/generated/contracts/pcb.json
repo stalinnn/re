@@ -27,8 +27,8 @@
     ]
   },
   "nets": {
-    "microphone": "MIC_OUT",
-    "lamp_gate": "LED_GATE"
+    "microphone_adc": "MIC_OUT",
+    "lamp_pwm": "LED_GATE"
   },
   "controller": {
     "module": "seeed_xiao_esp32c3",
