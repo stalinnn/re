@@ -19,6 +19,30 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @dataclass(frozen=True)
+class Role:
+    """One controller pin role, and the firmware keys that must agree with it.
+
+    firmware_net_key is explicit because the two devices do not share a naming
+    rule: the lamp uses microphone_net / lamp_net while the display uses
+    i2c_sda_net / i2c_scl_net. Deriving it would silently break one of them.
+    """
+
+    key: str
+    firmware_gpio_key: str
+    firmware_net_key: str
+
+
+@dataclass(frozen=True)
+class BusMember:
+    """A component pad that must sit on the net belonging to a role."""
+
+    role_key: str
+    ref: str
+    pin: str
+    label: str
+
+
+@dataclass(frozen=True)
 class DeviceDescriptor:
     name: str
     board_path: Path
@@ -28,6 +52,12 @@ class DeviceDescriptor:
     interface_markers: dict[str, tuple[str, str, list[float]]]
     required_interfaces: frozenset[str]
     enclosure_spec_fields: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    firmware_contract_path: Path | None = None
+    firmware_header_path: Path | None = None
+    circuit_path: Path | None = None
+    mechanical_report_path: Path | None = None
+    roles: tuple[Role, ...] = ()
+    bus_members: tuple[BusMember, ...] = ()
 
     def enclosure_extras(self, spec: dict[str, Any]) -> dict[str, Any]:
         """Pull the device-specific scalars the enclosure generator needs."""
@@ -56,6 +86,19 @@ VOICE_LAMP = DeviceDescriptor(
         "controller_dimensions_mm": ("controller", "dimensions_mm"),
         "microphone_dimensions_mm": ("microphone", "dimensions_mm"),
     },
+    firmware_contract_path=ROOT / "generated" / "contracts" / "firmware.json",
+    firmware_header_path=ROOT / "firmware" / "include" / "device_contract.hpp",
+    circuit_path=ROOT / "hardware" / "generated" / "circuit.json",
+    mechanical_report_path=(
+        ROOT / "mechanical" / "generated" / "mechanical_validation.json"
+    ),
+    roles=(
+        Role("microphone_adc", "microphone_adc_gpio", "microphone_net"),
+        Role("lamp_pwm", "lamp_pwm_gpio", "lamp_net"),
+    ),
+    # Point-to-point topology: each net terminates at the controller only, which
+    # the shared role check already covers, so there are no extra members.
+    bus_members=(),
 )
 
 TEMP_DISPLAY = DeviceDescriptor(
@@ -78,6 +121,30 @@ TEMP_DISPLAY = DeviceDescriptor(
         "display_dimensions_mm": ("display", "dimensions_mm"),
         "display_screen_size_mm": ("display", "screen_size_mm"),
     },
+    firmware_contract_path=(
+        ROOT / "generated" / "contracts" / "temp_display_firmware.json"
+    ),
+    firmware_header_path=ROOT / "firmware" / "include" / "temp_display_contract.hpp",
+    circuit_path=ROOT / "hardware" / "generated" / "temp_display_circuit.json",
+    mechanical_report_path=(
+        ROOT / "mechanical" / "generated" / "temp_display_mechanical_validation.json"
+    ),
+    roles=(
+        Role("i2c_sda", "i2c_sda_gpio", "i2c_sda_net"),
+        Role("i2c_scl", "i2c_scl_gpio", "i2c_scl_net"),
+    ),
+    # Shared-bus topology: sensor, display and both pull-ups hang off the same
+    # two nets, so each pad must be asserted individually.
+    bus_members=(
+        BusMember("i2c_sda", "U2", "3", "sensor U2 pin 3 (SDA)"),
+        BusMember("i2c_scl", "U2", "4", "sensor U2 pin 4 (SCL)"),
+        BusMember("i2c_sda", "U3", "4", "display U3 pin 4 (SDA)"),
+        BusMember("i2c_scl", "U3", "3", "display U3 pin 3 (SCL)"),
+        BusMember("i2c_sda", "R1", "1", "I2C SDA pull-up R1"),
+        BusMember("i2c_scl", "R2", "1", "I2C SCL pull-up R2"),
+    ),
 )
 
-DEVICES = {device.name: device for device in (VOICE_LAMP, TEMP_DISPLAY)}
+DEVICES: dict[str, DeviceDescriptor] = {
+    device.name: device for device in (VOICE_LAMP, TEMP_DISPLAY)
+}
