@@ -1,0 +1,99 @@
+schema_version: 1
+project:
+  name: pressure_light
+  revision: A
+  purpose: barometric pressure sensor driving WS2812 RGB LED strip color
+
+controller:
+  module: seeed_xiao_esp32c3
+  platformio_board: seeed_xiao_esp32c3
+  dimensions_mm: [21.0, 17.8, 3.5]
+  pins:
+    i2c_sda:
+      xiao_pin: D4
+      gpio: 6
+      net: I2C_SDA
+    i2c_scl:
+      xiao_pin: D5
+      gpio: 7
+      net: I2C_SCL
+    led_data:
+      xiao_pin: D10
+      gpio: 21
+      net: LED_DATA
+
+sensor:
+  module: bmp280_breakout
+  type: i2c
+  supply_v: 3.3
+  dimensions_mm: [12.0, 10.0, 2.5]
+  i2c_address: "0x76"
+  header:
+    pitch_mm: 2.54
+    pins: [VCC, GND, SCL, SDA]
+  connections:
+    VCC: +3V3
+    GND: GND
+    SCL: I2C_SCL
+    SDA: I2C_SDA
+
+led_strip:
+  module: ws2812_strip
+  type: gpio_output
+  supply_v: 5.0
+  pixel_count: 8
+  max_current_ma: 480
+  connector:
+    type: JST_XH_1x03
+    pitch_mm: 2.50
+    pins: [+5V, DATA, GND]
+  connections:
+    "+5V": +5V_FUSED
+    DATA: LED_DATA
+    GND: GND
+
+power:
+  input_voltage: 5.0
+  input_current_max_ma: 600
+  fuse:
+    type: ptc_polyfuse
+    hold_current_ma: 500
+    trip_current_ma: 1000
+
+firmware:
+  sensor_sample_interval_ms: 1000
+  pressure_range_hpa: [950, 1050]
+  color_map:
+    low_pressure: [255, 0, 0]
+    normal_pressure: [0, 255, 0]
+    high_pressure: [0, 0, 255]
+  serial_baud: 115200
+
+pcb:
+  size_mm: [55.0, 40.0, 1.6]
+  copper_layers: 2
+  minimum_trace_mm: 0.25
+  minimum_clearance_mm: 0.20
+  minimum_via_diameter_mm: 0.50
+  board_color: green
+  edge_cuts_line_width_mm: 0.15
+  mounting_holes:
+    diameter_mm: 3.2
+    centers_mm: [[4.0, 4.0], [51.0, 4.0], [4.0, 36.0], [51.0, 36.0]]
+
+enclosure:
+  wall_mm: 2.0
+  minimum_printable_wall_mm: 1.2
+  lid_overlap_mm: 3.0
+  base_depth_mm: 12.0
+  top_openings:
+    - name: sensor_window
+      position_mm: [27.5, 20.0]
+      dimensions_mm: [14.0, 12.0]
+      shape: box
+  side_cuts:
+    - name: led_strip_exit
+      face: X+
+      center_height_mm: 6.0
+      dimensions_mm: [10.0, 4.0]
+      shape: box

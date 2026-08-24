@@ -1,20 +1,20 @@
 {
   "status": "pass",
+  "device": "temp_display",
   "checks": {
     "base_shape_valid": true,
     "lid_shape_valid": true,
     "base_positive_volume": true,
     "lid_positive_volume": true,
     "mounting_hole_count": true,
-    "usb_side_matches": true,
-    "display_top_matches": true,
-    "sensor_top_matches": true,
     "controller_fits_pcb": true,
-    "sensor_fits_enclosure": true,
-    "display_window_within_lid": true,
-    "sensor_vent_within_lid": true,
     "wall_above_printable_minimum": true,
-    "lid_lip_clearance_positive": true
+    "lid_lip_clearance_positive": true,
+    "usb_c_normal_matches": true,
+    "display_normal_matches": true,
+    "sensor_normal_matches": true,
+    "display_within_lid": true,
+    "sensor_within_lid": true
   },
   "source_pcb": "hardware/kicad/temp_display.kicad_pcb",
   "outer_dimensions_mm": [
@@ -66,9 +66,9 @@
     }
   },
   "files": [
-    "mechanical/generated/temp_display_base.step",
-    "mechanical/generated/temp_display_base.stl",
-    "mechanical/generated/temp_display_lid.step",
-    "mechanical/generated/temp_display_lid.stl"
+    "generated\\temp_display_enclosure_base.stl",
+    "generated\\temp_display_enclosure_lid.stl",
+    "generated\\temp_display_enclosure_base.step",
+    "generated\\temp_display_enclosure_lid.step"
   ]
 }

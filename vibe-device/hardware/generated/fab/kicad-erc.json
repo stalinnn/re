@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-08-18T12:48:50",
+    "date": "2026-08-21T17:50:49",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -29,7 +29,7 @@
     "sheets": [
         {
             "path": "/",
-            "uuid_path": "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6",
+            "uuid_path": "/38e045b7-b24c-436d-9e89-abea87226c96",
             "violations": [
                 {
                     "description": "当前配置中不包含封装库 'VoiceLamp'",
@@ -65,40 +65,10 @@
                     "description": "当前配置不包含符号库 'power'",
                     "items": [
                         {
-                            "description": "符号 #FLG02 [PWR_FLAG]",
-                            "pos": {
-                                "x": 1.3081,
-                                "y": 0.6096
-                            },
-                            "uuid": "95642562-d6c1-5af0-8110-556e3b3cd168"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "当前配置不包含符号库 'power'",
-                    "items": [
-                        {
-                            "description": "符号 #PWR010 [GND]",
-                            "pos": {
-                                "x": 1.3081,
-                                "y": 0.6096
-                            },
-                            "uuid": "e2392db3-555f-538a-8a7d-47de599db9a5"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "当前配置不包含符号库 'power'",
-                    "items": [
-                        {
                             "description": "符号 #FLG01 [PWR_FLAG]",
                             "pos": {
-                                "x": 1.3843,
-                                "y": 0.5969
+                                "x": 1.3081,
+                                "y": 0.6096
                             },
                             "uuid": "3e1364e5-9fd3-5ecf-9992-990ff457ee9a"
                         }
@@ -112,10 +82,40 @@
                         {
                             "description": "符号 #PWR009 [+3V3]",
                             "pos": {
-                                "x": 1.3843,
-                                "y": 0.5969
+                                "x": 1.3081,
+                                "y": 0.6096
                             },
-                            "uuid": "cb60690d-061a-52cc-98d8-8f0a161afcd7"
+                            "uuid": "d84a4d94-0b16-58d9-884f-f942a0e9af50"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'power'",
+                    "items": [
+                        {
+                            "description": "符号 #PWR010 [GND]",
+                            "pos": {
+                                "x": 1.3716,
+                                "y": 0.6223
+                            },
+                            "uuid": "30a29e0c-fa88-57c5-a644-205ef6d96f2a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'power'",
+                    "items": [
+                        {
+                            "description": "符号 #FLG02 [PWR_FLAG]",
+                            "pos": {
+                                "x": 1.3716,
+                                "y": 0.6223
+                            },
+                            "uuid": "95642562-d6c1-5af0-8110-556e3b3cd168"
                         }
                     ],
                     "severity": "warning",
@@ -128,9 +128,9 @@
                             "description": "符号 #PWR003 [+3V3]",
                             "pos": {
                                 "x": 1.4605,
-                                "y": 0.8128
+                                "y": 0.8255
                             },
-                            "uuid": "50a6eb61-1e44-5b70-a7c0-300efa9d5e4c"
+                            "uuid": "141f0367-5907-5566-b6ef-6fb78d503fcd"
                         }
                     ],
                     "severity": "warning",
@@ -143,9 +143,9 @@
                             "description": "符号 #PWR004 [GND]",
                             "pos": {
                                 "x": 1.4605,
-                                "y": 0.8382
+                                "y": 0.8509
                             },
-                            "uuid": "fa830294-6cdb-59cb-b3c6-c9afadffa359"
+                            "uuid": "b6361e6f-1205-5b15-8ebd-a1998094dd18"
                         }
                     ],
                     "severity": "warning",
@@ -188,7 +188,7 @@
                             "description": "符号 U2 [Conn_01x05]",
                             "pos": {
                                 "x": 1.5113,
-                                "y": 0.8636
+                                "y": 0.8763
                             },
                             "uuid": "7a03e947-39e7-5554-99eb-b5f6bb184fae"
                         }
@@ -203,7 +203,7 @@
                             "description": "符号 U2 [Conn_01x05]",
                             "pos": {
                                 "x": 1.5113,
-                                "y": 0.8636
+                                "y": 0.8763
                             },
                             "uuid": "7a03e947-39e7-5554-99eb-b5f6bb184fae"
                         }
@@ -218,7 +218,7 @@
                             "description": "符号 J1 [Conn_01x02]",
                             "pos": {
                                 "x": 1.6256,
-                                "y": 0.762
+                                "y": 0.7747
                             },
                             "uuid": "d7608689-a7d2-514c-aa16-0f8bde5cf213"
                         }
@@ -233,54 +233,9 @@
                             "description": "符号 J1 [Conn_01x02]",
                             "pos": {
                                 "x": 1.6256,
-                                "y": 0.762
+                                "y": 0.7747
                             },
                             "uuid": "d7608689-a7d2-514c-aa16-0f8bde5cf213"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "当前配置中不包含封装库 'VoiceLamp'",
-                    "items": [
-                        {
-                            "description": "符号 C1 [C_Polarized]",
-                            "pos": {
-                                "x": 1.6256,
-                                "y": 0.8509
-                            },
-                            "uuid": "b514d237-c153-5f6d-afe2-53badf97a864"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "当前配置不包含符号库 'Device'",
-                    "items": [
-                        {
-                            "description": "符号 C1 [C_Polarized]",
-                            "pos": {
-                                "x": 1.6256,
-                                "y": 0.8509
-                            },
-                            "uuid": "b514d237-c153-5f6d-afe2-53badf97a864"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "当前配置不包含符号库 'power'",
-                    "items": [
-                        {
-                            "description": "符号 #PWR007 [GND]",
-                            "pos": {
-                                "x": 1.6256,
-                                "y": 0.889
-                            },
-                            "uuid": "b0cd005b-becb-5bfd-ad64-c3e92373ceab"
                         }
                     ],
                     "severity": "warning",
@@ -323,7 +278,7 @@
                             "description": "符号 Q1 [Q_NMOS_GSD]",
                             "pos": {
                                 "x": 1.7018,
-                                "y": 0.8382
+                                "y": 0.8509
                             },
                             "uuid": "9699dfdd-a6d3-59e3-8793-7f24db869fba"
                         }
@@ -338,7 +293,7 @@
                             "description": "符号 Q1 [Q_NMOS_GSD]",
                             "pos": {
                                 "x": 1.7018,
-                                "y": 0.8382
+                                "y": 0.8509
                             },
                             "uuid": "9699dfdd-a6d3-59e3-8793-7f24db869fba"
                         }
@@ -353,7 +308,7 @@
                             "description": "符号 R2 [R]",
                             "pos": {
                                 "x": 1.7018,
-                                "y": 0.9271
+                                "y": 0.9398
                             },
                             "uuid": "91c587b0-c855-58aa-84a9-2ba4ce88549e"
                         }
@@ -368,7 +323,7 @@
                             "description": "符号 R2 [R]",
                             "pos": {
                                 "x": 1.7018,
-                                "y": 0.9271
+                                "y": 0.9398
                             },
                             "uuid": "91c587b0-c855-58aa-84a9-2ba4ce88549e"
                         }
@@ -383,9 +338,9 @@
                             "description": "符号 #PWR006 [GND]",
                             "pos": {
                                 "x": 1.7018,
-                                "y": 0.9652
+                                "y": 0.9779
                             },
-                            "uuid": "f3922fb6-1436-5b70-83bf-22fbfa30a5f0"
+                            "uuid": "226c2ce9-0683-553a-8d60-4762ab1829fe"
                         }
                     ],
                     "severity": "warning",
@@ -398,9 +353,9 @@
                             "description": "符号 #PWR005 [GND]",
                             "pos": {
                                 "x": 1.7526,
-                                "y": 0.8128
+                                "y": 0.8255
                             },
-                            "uuid": "ffbf350f-3ecf-57a7-88c7-40f5e2df954d"
+                            "uuid": "c9d7d9c3-405d-58ab-942e-b593d0b8de10"
                         }
                     ],
                     "severity": "warning",
@@ -476,6 +431,51 @@
                                 "y": 1.2954
                             },
                             "uuid": "d1f3d6a1-0d9b-5a11-bfdb-3e512cd63e83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置中不包含封装库 'VoiceLamp'",
+                    "items": [
+                        {
+                            "description": "符号 C1 [C_Polarized]",
+                            "pos": {
+                                "x": 1.8415,
+                                "y": 1.2192
+                            },
+                            "uuid": "b514d237-c153-5f6d-afe2-53badf97a864"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'Device'",
+                    "items": [
+                        {
+                            "description": "符号 C1 [C_Polarized]",
+                            "pos": {
+                                "x": 1.8415,
+                                "y": 1.2192
+                            },
+                            "uuid": "b514d237-c153-5f6d-afe2-53badf97a864"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "当前配置不包含符号库 'power'",
+                    "items": [
+                        {
+                            "description": "符号 #PWR007 [GND]",
+                            "pos": {
+                                "x": 1.8796,
+                                "y": 1.2192
+                            },
+                            "uuid": "8129b98c-eb3d-5a54-8850-f3554f4c1a3f"
                         }
                     ],
                     "severity": "warning",

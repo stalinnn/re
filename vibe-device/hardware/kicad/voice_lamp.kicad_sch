@@ -2,11 +2,11 @@
   (version 20230409)
   (generator "skidl")
   (generator_version "2.3.0")
-  (uuid dfd7b5d8-9e62-44d9-abcc-392d6f79aab6)
+  (uuid 1f2e362b-b701-435c-b79f-746c66fd5fc1)
   (paper "A4")
   (title_block
     (title "Voice Lamp Controller Rev A - USB 5V Only")
-    (date "2026-08-18")
+    (date "2026-08-24")
     (company "")
     (comment 1 "Generated with SKiDL")
     (comment 2 "")
@@ -1607,12 +1607,12 @@
       (uuid c8629ff3-942d-5b8f-b0b0-36b46d3e12a2))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "U1")
           (unit 1)))))
   (symbol
     (lib_id "Connector_Generic:Conn_01x05")
-    (at 151.13 86.36 0)
+    (at 151.13 87.63 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1621,31 +1621,31 @@
     (fields_autoplaced yes)
     (uuid 7a03e947-39e7-5554-99eb-b5f6bb184fae)
     (property "Reference" "U2"
-      (at 151.13 83.82 0)
+      (at 151.13 85.08999999999999 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "MAX9814 interface: VDD GND OUT GAIN AR"
-      (at 151.13 88.9 0)
+      (at 151.13 90.17 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "VoiceLamp:MAX9814_Header_1x05_P2.54mm"
-      (at 151.13 86.36 0)
+      (at 151.13 87.63 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 151.13 86.36 0)
+      (at 151.13 87.63 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Signal-named interface; verify physical pin order on purchased module"
-      (at 151.13 86.36 0)
+      (at 151.13 87.63 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -1662,7 +1662,7 @@
       (uuid 63c2afff-fad2-5a02-ba23-91ab31823ef4))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "U2")
           (unit 1)))))
   (symbol
@@ -1711,7 +1711,7 @@
       (uuid 9d641c4f-9676-5993-9f47-3496f0c483e9))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "J1")
           (unit 1)))))
   (symbol
@@ -1762,7 +1762,7 @@
       (uuid 73de6b6e-94c3-56ac-b6ac-c2b648626792))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "Q1")
           (unit 1)))))
   (symbol
@@ -1811,7 +1811,7 @@
       (uuid af1579b0-1060-540f-a855-b50b54978d21))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "R1")
           (unit 1)))))
   (symbol
@@ -1860,12 +1860,12 @@
       (uuid 195394c9-7ce9-58ed-99fb-76306ffc3957))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "R2")
           (unit 1)))))
   (symbol
     (lib_id "Device:C_Polarized")
-    (at 162.56 85.09 0)
+    (at 184.15 121.92 90)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -1874,31 +1874,31 @@
     (fields_autoplaced yes)
     (uuid b514d237-c153-5f6d-afe2-53badf97a864)
     (property "Reference" "C1"
-      (at 162.56 82.55 0)
+      (at 184.15 119.38 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "47uF 10V"
-      (at 162.56 87.63000000000001 0)
+      (at 184.15 124.46000000000001 90)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" "VoiceLamp:C_Radial_D5.0mm_P2.00mm"
-      (at 162.56 85.09 0)
+      (at 184.15 121.92 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 162.56 85.09 0)
+      (at 184.15 121.92 90)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Polarized capacitor"
-      (at 162.56 85.09 0)
+      (at 184.15 121.92 90)
       (effects
         (font
           (size 1.27 1.27))
@@ -1909,7 +1909,7 @@
       (uuid ccb8ddea-67d0-502e-ad49-e98c963ccac0))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "C1")
           (unit 1)))))
   (symbol
@@ -1958,7 +1958,7 @@
       (uuid 4455f5a6-410c-5381-968c-c29caefaf990))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "C2")
           (unit 1)))))
   (symbol
@@ -2007,12 +2007,12 @@
       (uuid 60b02e22-e052-50ad-a852-5a81613bc42d))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "F1")
           (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
-    (at 138.43 59.69 0)
+    (at 138.43 60.96 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2021,31 +2021,31 @@
     (fields_autoplaced yes)
     (uuid 3e1364e5-9fd3-5ecf-9992-990ff457ee9a)
     (property "Reference" "#FLG01"
-      (at 138.43 57.15 0)
+      (at 138.43 58.42 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "PWR_FLAG"
-      (at 138.43 62.23 0)
+      (at 138.43 63.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" ""
-      (at 138.43 59.69 0)
+      (at 138.43 60.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 138.43 59.69 0)
+      (at 138.43 60.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Special symbol for telling ERC where power comes from"
-      (at 138.43 59.69 0)
+      (at 138.43 60.96 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2054,12 +2054,12 @@
       (uuid dcd6f14d-d5e9-5d71-825c-1391bd96e080))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "#FLG01")
           (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
-    (at 130.81 60.96 0)
+    (at 130.81 62.23 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -2068,31 +2068,31 @@
     (fields_autoplaced yes)
     (uuid 95642562-d6c1-5af0-8110-556e3b3cd168)
     (property "Reference" "#FLG02"
-      (at 130.81 58.42 0)
+      (at 130.81 59.69 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Value" "PWR_FLAG"
-      (at 130.81 63.5 0)
+      (at 130.81 64.77 0)
       (effects
         (font
           (size 1.27 1.27))
         (justify left)))
     (property "Footprint" ""
-      (at 130.81 60.96 0)
+      (at 130.81 62.23 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" "~"
-      (at 130.81 60.96 0)
+      (at 130.81 62.23 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Description" "Special symbol for telling ERC where power comes from"
-      (at 130.81 60.96 0)
+      (at 130.81 62.23 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -2101,7 +2101,7 @@
       (uuid 9d3e0d42-4a59-56c2-9d19-cf4f98ed3046))
     (instances
       (project "SKiDL-Generated"
-        (path "/dfd7b5d8-9e62-44d9-abcc-392d6f79aab6"
+        (path "/1f2e362b-b701-435c-b79f-746c66fd5fc1"
           (reference "#FLG02")
           (unit 1)))))
   (wire
@@ -2127,7 +2127,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid c303f390-40c4-5085-b54e-bf0420e9b331))
+    (uuid 25842331-a8e1-5d6c-bdc7-e06cdd7d06d7))
   (symbol
     (lib_id "power:+3V3")
     (at 167.64 129.54 270.0)
@@ -2215,42 +2215,42 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid de1a0465-7db0-5760-8d7e-c671d4fa91dd))
+    (uuid 31330017-d0b1-533f-b08d-6b5f39fe4257))
   (symbol
     (lib_id "power:+3V3")
-    (at 146.05 81.28 90.0)
+    (at 146.05 82.55 90.0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 50a6eb61-1e44-5b70-a7c0-300efa9d5e4c)
+    (uuid 141f0367-5907-5566-b6ef-6fb78d503fcd)
     (property "Reference" "#PWR003"
-      (at 146.05 80.01 0)
+      (at 146.05 81.28 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+3V3"
-      (at 146.05 77.47 0)
+      (at 146.05 78.74 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 146.05 81.28 0)
+      (at 146.05 82.55 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 146.05 81.28 0)
+      (at 146.05 82.55 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 0cbbfbba-18b5-52d3-90ba-b8031acea51e))
+      (uuid 55beb086-721e-5375-8d49-fe34179607e8))
     (instances
       (project "SKiDL-Generated"
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
@@ -2258,39 +2258,39 @@
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 146.05 83.82 270.0)
+    (at 146.05 85.09 270.0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid fa830294-6cdb-59cb-b3c6-c9afadffa359)
+    (uuid b6361e6f-1205-5b15-8ebd-a1998094dd18)
     (property "Reference" "#PWR004"
-      (at 146.05 82.55 0)
+      (at 146.05 83.82000000000001 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 146.05 80.00999999999999 0)
+      (at 146.05 81.28 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 146.05 83.82 0)
+      (at 146.05 85.09 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 146.05 83.82 0)
+      (at 146.05 85.09 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid b41c3823-3216-5c15-bfa0-2f7f808fc672))
+      (uuid 7f070766-e69c-524f-89e3-f676a1aef28f))
     (instances
       (project "SKiDL-Generated"
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
@@ -2298,12 +2298,12 @@
           (unit 1)))))
   (global_label "MIC_OUT"
     (shape bidirectional)
-    (at 146.05 86.36 180)
+    (at 146.05 87.63 180)
     (effects
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid 439a6713-f4c6-5d48-a96d-135bd8cb0447))
+    (uuid feee2cfb-3247-5483-8441-13b825f82143))
   (global_label "+5V_FUSED"
     (shape bidirectional)
     (at 162.56 81.28 270)
@@ -2311,7 +2311,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid fd8aa4c8-5d10-591f-bdc2-848c79343d6b))
+    (uuid 5b7125de-c139-5e22-b29e-271e03d9b3c6))
   (symbol
     (lib_id "power:GND")
     (at 175.26 81.28 90.0)
@@ -2359,7 +2359,7 @@
       (font
         (size 1.27 1.27))
       (justify right))
-    (uuid d9df2bd9-8333-51b5-8fe0-af86ba22f335))
+    (uuid 2cf626e0-3114-5e07-8af6-0e6fe25a79b0))
   (global_label "MOSFET_GATE"
     (shape bidirectional)
     (at 170.18 88.9 90)
@@ -2367,7 +2367,7 @@
       (font
         (size 1.27 1.27))
       (justify left))
-    (uuid b91832f2-563e-5335-acdd-50d4aa12a99d))
+    (uuid c53ed257-0b3d-5240-abb2-90b6eaf69862))
   (symbol
     (lib_id "power:GND")
     (at 170.18 96.52 0.0)
@@ -2408,41 +2408,49 @@
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
           (reference "#PWR006")
           (unit 1)))))
+  (global_label "+5V_FUSED"
+    (shape bidirectional)
+    (at 180.34 121.92 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 7e15a011-1c43-57ec-9318-0db670c5eb92))
   (symbol
     (lib_id "power:GND")
-    (at 162.56 88.9 0.0)
+    (at 187.96 121.92 90.0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b0cd005b-becb-5bfd-ad64-c3e92373ceab)
+    (uuid 8129b98c-eb3d-5a54-8850-f3554f4c1a3f)
     (property "Reference" "#PWR007"
-      (at 162.56 87.63000000000001 0)
+      (at 187.96 120.65 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 162.56 85.09 0)
+      (at 187.96 118.11 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 162.56 88.9 0)
+      (at 187.96 121.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 162.56 88.9 0)
+      (at 187.96 121.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid a7fee2f0-e839-5d56-9e9f-163da4d94e03))
+      (uuid 1ac192d9-2b5c-50a8-88be-308bee0336db))
     (instances
       (project "SKiDL-Generated"
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
@@ -2488,49 +2496,41 @@
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
           (reference "#PWR008")
           (unit 1)))))
-  (global_label "+5V_FUSED"
-    (shape bidirectional)
-    (at 180.34 121.92 0)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left))
-    (uuid d91b9a7d-1afd-5cdc-b80b-183e1a1a0f81))
   (symbol
     (lib_id "power:+3V3")
-    (at 138.43 59.69 180.0)
+    (at 138.43 60.96 180.0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid cb60690d-061a-52cc-98d8-8f0a161afcd7)
+    (uuid 435f06d8-cf5c-5b3c-896c-fda731f9110c)
     (property "Reference" "#PWR009"
-      (at 138.43 58.419999999999995 0)
+      (at 138.43 59.69 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "+3V3"
-      (at 138.43 55.879999999999995 0)
+      (at 138.43 57.15 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 138.43 59.69 0)
+      (at 138.43 60.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 138.43 59.69 0)
+      (at 138.43 60.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid ee90c152-ac79-591b-9c33-b5d83c3401fd))
+      (uuid 5efa7ea8-5e5d-5856-a52f-059b38403339))
     (instances
       (project "SKiDL-Generated"
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
@@ -2538,39 +2538,39 @@
           (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 130.81 60.96 0.0)
+    (at 130.81 62.23 0.0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid e2392db3-555f-538a-8a7d-47de599db9a5)
+    (uuid bfc60ba3-f3e0-526f-b0c3-99d9d9ba1d73)
     (property "Reference" "#PWR010"
-      (at 130.81 59.69 0)
+      (at 130.81 60.959999999999994 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Value" "GND"
-      (at 130.81 57.15 0)
+      (at 130.81 58.419999999999995 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 130.81 60.96 0)
+      (at 130.81 62.23 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 130.81 60.96 0)
+      (at 130.81 62.23 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 6d47c299-fe42-5547-b27e-bc7987dac3bf))
+      (uuid 5ae087e4-5b01-5cee-bfbe-9a4581fdce95))
     (instances
       (project "SKiDL-Generated"
         (path "/218b5f90-a139-55d3-a988-331ecbe7ee0c"
@@ -2578,58 +2578,58 @@
           (unit 1)))))
   (no_connect
     (at 125.73 121.92)
-    (uuid 7ed3306f-b36c-5f97-b039-6a191b99284d))
+    (uuid 4b5627e1-cadd-54ed-885d-7d255ab39f51))
   (no_connect
     (at 125.73 129.54)
-    (uuid a5c13052-dbd9-5a7d-b6a9-50ff92479259))
+    (uuid 17340868-86d0-51b4-b3ae-c51eeff1c589))
   (no_connect
     (at 125.73 133.35)
-    (uuid 64123b51-0162-585b-ad33-ea6c4a9f34fa))
+    (uuid d15afd0e-27f6-520c-b847-43d3dea2ba3f))
   (no_connect
     (at 125.73 137.16)
-    (uuid 5a20dcb9-9346-55c6-9e85-e697836e4699))
+    (uuid 82910b08-edc2-591b-8376-240427fff15e))
   (no_connect
     (at 125.73 140.97)
-    (uuid d2924e6a-5df9-5882-b727-a75acbe8c392))
+    (uuid 6b74b2d4-dd90-5962-ae0a-87486ef2b8fa))
   (no_connect
     (at 167.64 144.78)
-    (uuid 32dad27c-5dca-59a5-97bf-2a33bdcfab95))
+    (uuid 1dcbbf9f-d074-59cf-95f5-e35165b703f3))
   (no_connect
     (at 167.64 140.97)
-    (uuid ae3b15ea-1899-5071-8dc3-93364d7af2fd))
+    (uuid 7ce3ff8c-c41f-5875-81ba-48f0f27afb9c))
   (no_connect
     (at 167.64 137.16)
-    (uuid 1e9d1493-59d3-51a4-8798-df1bf7192e3b))
+    (uuid a05d962f-f96b-542a-8d01-032fbf3f45b4))
   (no_connect
     (at 167.64 133.35)
-    (uuid 7054c799-a359-5bf8-8ffd-5aabf3cf3407))
+    (uuid 96fe7e8b-743a-5114-b349-1695d0b0de24))
   (no_connect
     (at 137.16 109.22)
-    (uuid d247e0b2-b1a6-5840-8bb8-8f3217a74b4d))
+    (uuid 2396e484-daa2-51c5-b098-f75edd07bec3))
   (no_connect
     (at 140.97 109.22)
-    (uuid c0de144d-2c3c-58e7-bf98-6640cafed2e0))
+    (uuid 92ded88d-ad81-51c4-8c45-e81f2ad39271))
   (no_connect
     (at 144.78 109.22)
-    (uuid 4e46b02c-d209-56c0-ada0-342d487d71f2))
+    (uuid 2d55c5fd-d45a-5d75-8fc1-82009f4e2f99))
   (no_connect
     (at 148.59 109.22)
-    (uuid 198aca95-1f04-51cc-b81f-56b9b88d1be8))
+    (uuid a3348748-bdb6-50fc-89e6-5ea7b62ad153))
   (no_connect
     (at 152.4 109.22)
-    (uuid 7ee8396f-cad8-5017-868b-4a0ba5bbbe20))
+    (uuid 012a92ab-0515-5bca-9232-77d30cdcfdd3))
   (no_connect
     (at 156.21 109.22)
-    (uuid 3ee7d760-e6a8-52b0-8f4f-53d8f131917c))
+    (uuid c0958771-9ff3-5dec-9438-58110f5772d1))
   (no_connect
     (at 144.78 153.67)
-    (uuid fd6ada8e-9cea-5996-9922-eb6f67578207))
+    (uuid 12b7b371-71e4-592c-90a4-3e3459cac353))
   (no_connect
     (at 148.59 153.67)
-    (uuid 03939241-e36f-5af9-8b4f-2a0f63484abe))
+    (uuid debbca6e-cd65-5310-9911-1daa36679cb5))
   (no_connect
-    (at 146.05 88.9)
-    (uuid 425fa515-4b2f-5bdd-aba0-04e12fd98f6a))
+    (at 146.05 90.17)
+    (uuid a559ca0a-9b61-560f-8d60-d3ec7d640749))
   (no_connect
-    (at 146.05 91.44)
-    (uuid 49a388ef-b4e0-551e-9050-4b23d2d1ad43)))
+    (at 146.05 92.71)
+    (uuid 23b09c00-0fc0-5023-8bfb-3a64cab319e3)))
