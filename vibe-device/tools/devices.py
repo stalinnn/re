@@ -43,6 +43,34 @@ class BusMember:
 
 
 @dataclass(frozen=True)
+class SideCut:
+    """A side-wall cutout (e.g., LED cable exit, USB)."""
+
+    interface_key: str
+    size_spec_key: tuple[str, ...] #width and height from spec
+    wall: str  # "X+", "X-", "Y+", "Y-"
+    z_reference: str = "controller_top"  # "controller_top" or "floor"
+
+
+@dataclass(frozen=True)
+class TopOpening:
+    """A lid opening: circular or rectangular."""
+
+    shape: str  # "circle" or "box"
+    interface_key: str
+    size_spec_key: tuple[str, ...]  # diameter for circle, (width, height) for box
+
+
+@dataclass(frozen=True)
+class VentArray:
+    """An array of circular vents, positioned relative to a placement."""
+
+    diameter_spec_key: tuple[str, ...]
+    placement_ref: str
+    offsets_mm: tuple[tuple[float, float], ...]  # relative to placement center
+
+
+@dataclass(frozen=True)
 class DeviceDescriptor:
     name: str
     board_path: Path
@@ -58,6 +86,10 @@ class DeviceDescriptor:
     mechanical_report_path: Path | None = None
     roles: tuple[Role, ...] = ()
     bus_members: tuple[BusMember, ...] = ()
+    side_cuts: tuple[SideCut, ...] = ()
+    top_openings: tuple[TopOpening, ...] = ()
+    vent_arrays: tuple[VentArray, ...] = ()
+    additive_features: tuple[str, ...] = ()  # feature names, lookup in shared registry
 
     def enclosure_extras(self, spec: dict[str, Any]) -> dict[str, Any]:
         """Pull the device-specific scalars the enclosure generator needs."""
@@ -99,6 +131,25 @@ VOICE_LAMP = DeviceDescriptor(
     # Point-to-point topology: each net terminates at the controller only, which
     # the shared role check already covers, so there are no extra members.
     bus_members=(),
+    side_cuts=(
+        SideCut(interface_key="usb_c", size_spec_key=("usb_cutout_mm",), wall="X+"),
+        SideCut(interface_key="led_output", size_spec_key=("led_cable_cutout_mm",), wall="Y+"),
+    ),
+    top_openings=(
+        TopOpening(
+            shape="circle",
+            interface_key="microphone",
+            size_spec_key=("microphone_opening_diameter_mm",),
+        ),
+    ),
+    vent_arrays=(
+        VentArray(
+            diameter_spec_key=("vent_hole_diameter_mm",),
+            placement_ref="Q1",
+            offsets_mm=((-4.5, -2.0), (-1.5, -2.0), (1.5, -2.0), (4.5, -2.0)),
+        ),
+    ),
+    additive_features=("microphone_holder",),
 )
 
 TEMP_DISPLAY = DeviceDescriptor(
@@ -143,6 +194,23 @@ TEMP_DISPLAY = DeviceDescriptor(
         BusMember("i2c_sda", "R1", "1", "I2C SDA pull-up R1"),
         BusMember("i2c_scl", "R2", "1", "I2C SCL pull-up R2"),
     ),
+    side_cuts=(
+        SideCut(interface_key="usb_c", size_spec_key=("usb_cutout_mm",), wall="Y-"),
+    ),
+    top_openings=(
+        TopOpening(
+            shape="box",
+            interface_key="display",
+            size_spec_key=("display_window_mm",),
+        ),
+        TopOpening(
+            shape="circle",
+            interface_key="sensor",
+            size_spec_key=("sensor_vent_diameter_mm",),
+        ),
+    ),
+    vent_arrays=(),
+    additive_features=(),
 )
 
 DEVICES: dict[str, DeviceDescriptor] = {
